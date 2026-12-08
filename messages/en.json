@@ -102,10 +102,10 @@
   },
   "home": {
     "heroEyebrow": "The Morocco journal",
-    "destinationsNote": "10 destinations · over 30 experiences",
+    "destinationsNote": "15 destinations · 50 experiences",
     "heroAlt": "Terraces and ochre architecture in Marrakech",
     "heroCaption": "Marrakech, the red city",
-    "cityEyebrow": "Ten cities, endless stories",
+    "cityEyebrow": "Fifteen cities, endless stories",
     "categoryEyebrow": "Experiences that stay with you",
     "planEyebrow": "Your trip, your pace",
     "footerTagline": "Made with care in Morocco",
@@ -118,7 +118,8 @@
     "Casablanca-Settat": "Casablanca-Settat",
     "Rabat-Salé": "Rabat-Salé",
     "Drâa-Tafilalet": "Drâa-Tafilalet",
-    "Souss-Massa": "Souss-Massa"
+    "Souss-Massa": "Souss-Massa",
+    "Dakhla-Oued Ed-Dahab": "Dakhla-Oued Ed-Dahab"
   },
   "categories": {
     "Monuments": "Monuments",

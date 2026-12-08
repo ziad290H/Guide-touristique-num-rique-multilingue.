@@ -102,10 +102,10 @@
   },
   "home": {
     "heroEyebrow": "دفتر المغرب",
-    "destinationsNote": "١٠ وجهات · أكثر من ٣٠ تجربة",
+    "destinationsNote": "١٥ وجهة · ٥٠ تجربة",
     "heroAlt": "شرفات وعمارة بلون المغرة في مراكش",
     "heroCaption": "مراكش، المدينة الحمراء",
-    "cityEyebrow": "عشر مدن وحكايات لا تنتهي",
+    "cityEyebrow": "خمس عشرة مدينة وحكايات لا تنتهي",
     "categoryEyebrow": "تجارب لا تُنسى",
     "planEyebrow": "رحلتك، على إيقاعك",
     "footerTagline": "صُنع بعناية في المغرب",
@@ -118,7 +118,8 @@
     "Casablanca-Settat": "الدار البيضاء سطات",
     "Rabat-Salé": "الرباط سلا",
     "Drâa-Tafilalet": "درعة تافيلالت",
-    "Souss-Massa": "سوس ماسة"
+    "Souss-Massa": "سوس ماسة",
+    "Dakhla-Oued Ed-Dahab": "الداخلة وادي الذهب"
   },
   "categories": {
     "Monuments": "معالم",

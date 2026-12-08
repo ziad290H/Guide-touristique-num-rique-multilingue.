@@ -102,10 +102,10 @@
   },
   "home": {
     "heroEyebrow": "Le carnet du Maroc",
-    "destinationsNote": "10 destinations · plus de 30 expériences",
+    "destinationsNote": "15 destinations · 50 expériences",
     "heroAlt": "Terrasses et architecture ocre de Marrakech",
     "heroCaption": "Marrakech, la ville rouge",
-    "cityEyebrow": "Dix villes, infiniment d’histoires",
+    "cityEyebrow": "Quinze villes, infiniment d’histoires",
     "categoryEyebrow": "Des expériences qui restent",
     "planEyebrow": "Votre voyage, votre tempo",
     "footerTagline": "Fait avec soin, au Maroc",
@@ -118,7 +118,8 @@
     "Casablanca-Settat": "Casablanca-Settat",
     "Rabat-Salé": "Rabat-Salé",
     "Drâa-Tafilalet": "Drâa-Tafilalet",
-    "Souss-Massa": "Souss-Massa"
+    "Souss-Massa": "Souss-Massa",
+    "Dakhla-Oued Ed-Dahab": "Dakhla-Oued Ed-Dahab"
   },
   "categories": {
     "Monuments": "Monuments",

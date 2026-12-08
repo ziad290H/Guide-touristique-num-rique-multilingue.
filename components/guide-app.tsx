@@ -120,7 +120,7 @@ function Footer({ t, locale, setView, onNotify }: { t: Record<string, string>; l
           <li>{ft("creditsOsm")}</li>
           <li>{ft("creditsWeather")}</li>
           <li>{ft("creditsUnsplash")}</li>
-          <li>Wikimedia Commons (CC BY / CC BY-SA / CC0 / PD): Schorle (Marrakech), Yair Haklai (Fès), Mark Fischer (Chefchaouen), Nabil Elminaoui (Casablanca), Alllexxxis (Rabat), Dahbi fatima zahrae (Essaouira), Travel4Brews (Tangier), Jerzy Strzelecki (Meknès), C messier (Ouarzazate), Csörföly D (Agadir).</li>
+          <li>Wikimedia Commons (CC BY / CC BY-SA / CC0 / PD): Schorle (Marrakech), Yair Haklai (Fès), Mark Fischer (Chefchaouen), Nabil Elminaoui (Casablanca), Alllexxxis (Rabat), Dahbi fatima zahrae (Essaouira), Travel4Brews (Tangier), Jerzy Strzelecki (Meknès), C messier (Ouarzazate), Csörföly D (Agadir), Snowmanstudios / Johannes K Becker / Withkarim (Merzouga), Nomadz / Lärchenholz / Bachir khalfi / Rossella Piccinno (Dakhla), Ideophagous / Maciej Poltorak / Degeefe (Tétouan), Sharon Hahn Darlin / R Prazeres / M.Rais / Mustang Joe (El Jadida), Anass Sedrati / Bernard Gagnon / Mounir Neddi (Ifrane &amp; Chefchaouen), Niciariccio / Helmut Seger (Habous), High Contrast / Dorieo (Volubilis).</li>
         </ul>
       </Dialog>
 
@@ -195,7 +195,7 @@ function Home({ t, locale, setView, openCity, openSearch, openNearby, openPlace,
           <div className="arch">
             <Image src="/images/cities/marrakech.webp" alt={cityById("marrakech")?.imageAlt[locale] || copy.heroAlt} width={1200} height={800} priority sizes="(max-width: 900px) 90vw, 44vw" placeholder="blur" blurDataURL={cityBlur.marrakech} />
           </div>
-          <div className="photo-caption"><span>01 / 10</span><strong>{copy.heroCaption}</strong></div>
+          <div className="photo-caption"><span>{`01 / ${String(cities.length).padStart(2, "0")}`}</span><strong>{copy.heroCaption}</strong></div>
         </div>
         <div className="hero-stamp" aria-hidden="true"><Compass /><span>{t.stamp}</span></div>
       </section>
