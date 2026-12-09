@@ -102,10 +102,10 @@
   },
   "home": {
     "heroEyebrow": "The Morocco journal",
-    "destinationsNote": "15 destinations · 50 experiences",
+    "destinationsNote": "20 destinations · 70 experiences",
     "heroAlt": "Terraces and ochre architecture in Marrakech",
     "heroCaption": "Marrakech, the red city",
-    "cityEyebrow": "Fifteen cities, endless stories",
+    "cityEyebrow": "Twenty cities, endless stories",
     "categoryEyebrow": "Experiences that stay with you",
     "planEyebrow": "Your trip, your pace",
     "footerTagline": "Made with care in Morocco",
@@ -119,7 +119,8 @@
     "Rabat-Salé": "Rabat-Salé",
     "Drâa-Tafilalet": "Drâa-Tafilalet",
     "Souss-Massa": "Souss-Massa",
-    "Dakhla-Oued Ed-Dahab": "Dakhla-Oued Ed-Dahab"
+    "Dakhla-Oued Ed-Dahab": "Dakhla-Oued Ed-Dahab",
+    "Oriental": "Oriental"
   },
   "categories": {
     "Monuments": "Monuments",
