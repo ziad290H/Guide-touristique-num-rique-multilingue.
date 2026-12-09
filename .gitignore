@@ -2,12 +2,14 @@
 
 # Dependencies
 /node_modules/
+services/*/node_modules/
 
 # Next.js and build output
 /.next/
 /out/
 /build/
 /dist/
+services/*/dist/
 
 # Package manager logs
 npm-debug.log*

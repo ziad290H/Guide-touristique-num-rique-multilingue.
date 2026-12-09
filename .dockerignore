@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+AGENTS.md
+*.tsbuildinfo
+next-env.d.ts
+services/*/node_modules
+services/*/dist
+maroc-guide.zip

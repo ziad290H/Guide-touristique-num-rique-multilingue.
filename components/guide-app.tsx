@@ -10,6 +10,7 @@ import { categories, cities, cityById, places, type Locale } from "@/lib/api"
 import { cityBlur } from "@/lib/image-data"
 import { formatDistance, withDistance } from "@/lib/geo.mjs"
 import { readStored, writeStored } from "@/lib/storage"
+import { loginWithBackend, pushFavoritesToBackend, registerWithBackend, submitFeedbackToBackend, syncFavoritesFromBackend } from "@/lib/backend-client"
 import { hasPermission } from "@/lib/permissions"
 import { useTheme } from "@/lib/preferences"
 import { usePathname, useRouter } from "@/i18n/navigation"
@@ -76,6 +77,7 @@ function Footer({ t, locale, setView, onNotify }: { t: Record<string, string>; l
     }
     const existing = readStored<Array<{ email: string; message: string; at: string }>>("maroc-footer-feedback", [])
     writeStored("maroc-footer-feedback", [{ ...parsed.data, at: new Date().toISOString() }, ...existing])
+    void submitFeedbackToBackend(parsed.data.email, parsed.data.message)
     setContactError("")
     setContactOpen(false)
     onNotify(ft("contactSaved"))
@@ -416,20 +418,26 @@ function Favorites({ t, locale, saved, toggleSave, open, setView }: {
   )
 }
 
-function Login({ t, setView }: { t: Record<string, string>; setView: (view: string) => void }) {
+function Login({ t, setView, onAuthenticated }: { t: Record<string, string>; setView: (view: string) => void; onAuthenticated: (role: Role) => void }) {
   const [register, setRegister] = useState(false)
   const [error, setError] = useState("")
   return (
     <div className="login-wrap">
       <form
         className="login-card"
-        onSubmit={(e) => {
+        onSubmit={async (e) => {
           e.preventDefault()
           const f = new FormData(e.currentTarget)
-          if (!loginSchema.safeParse({ email: String(f.get("email") || ""), password: String(f.get("password") || "") }).success) {
+          const email = String(f.get("email") || "")
+          const password = String(f.get("password") || "")
+          if (!loginSchema.safeParse({ email, password }).success) {
             setError(t.invalid)
             return
           }
+          const result = register
+            ? await registerWithBackend({ name: email.split("@")[0] || "Traveler", email, password })
+            : await loginWithBackend({ email, password })
+          if (result?.user?.role) onAuthenticated(result.user.role)
           setError("")
           setView("home")
         }}
@@ -489,6 +497,7 @@ function GuideShell({ initialLocale = "fr", initialView }: { initialLocale?: Loc
   const updateRole = (next: Role) => {
     setRole(next)
     writeStored("maroc-demo-role", next)
+    void loginWithBackend({ demoRole: next })
   }
 
   /** Changes view, records a history entry, and resets scroll and focus like a real page load. */
@@ -568,6 +577,12 @@ function GuideShell({ initialLocale = "fr", initialView }: { initialLocale?: Loc
     defaultTitle.current = document.title
     applyUrl()
     setSaved(readStored("maroc-favorites", []))
+    void syncFavoritesFromBackend().then((remote) => {
+      if (remote && remote.length > 0) {
+        setSaved(remote)
+        writeStored("maroc-favorites", remote)
+      }
+    })
     setRole(readStored<Role>("maroc-demo-role", "visitor"))
     const onPopState = () => { applyUrl(); window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior }) }
     const onOpen = (event: Event) => openPlace((event as CustomEvent<string>).detail)
@@ -606,6 +621,7 @@ function GuideShell({ initialLocale = "fr", initialView }: { initialLocale?: Loc
       const adding = !current.includes(id)
       const next = adding ? [...current, id] : current.filter((x) => x !== id)
       writeStored("maroc-favorites", next)
+      void pushFavoritesToBackend(next)
       setToastMessage(adding ? t.favoriteAdded : t.favoriteRemoved)
       return next
     })
@@ -656,7 +672,7 @@ function GuideShell({ initialLocale = "fr", initialView }: { initialLocale?: Loc
         ) : view === "favorites" ? (
           <Favorites t={t} locale={locale} saved={saved} toggleSave={toggleSave} open={openPlace} setView={navigateView} />
         ) : view === "login" ? (
-          <Login t={t} setView={navigateView} />
+          <Login t={t} setView={navigateView} onAuthenticated={(nextRole) => { setRole(nextRole); writeStored("maroc-demo-role", nextRole) }} />
         ) : view === "contribute" && hasPermission(role, "contributions", "create") ? (
           <ContributorWorkspace t={t} locale={locale} />
         ) : view === "contributions" && hasPermission(role, "contributions", "read") && role !== "visitor" ? (

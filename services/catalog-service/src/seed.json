@@ -1,0 +1,3016 @@
+{
+  "cities": [
+    {
+      "id": "marrakech",
+      "imageKey": "marrakech",
+      "name": "Marrakech",
+      "arabic": "مراكش",
+      "image": "/images/cities/marrakech.webp",
+      "imageAlt": {
+        "fr": "Minaret de la mosquée Koutoubia dominant les toits de Marrakech",
+        "en": "Minaret of the Koutoubia Mosque rising above Marrakech rooftops",
+        "ar": "صومعة مسجد الكتبية تطل على أسطح مدينة مراكش"
+      },
+      "region": "Marrakech-Safi",
+      "description": "Ville impériale au pied du Haut Atlas, célèbre pour sa médina, la Koutoubia et la place Jemaa el-Fna.",
+      "descriptions": {
+        "fr": "Ville impériale au pied du Haut Atlas, célèbre pour sa médina, la Koutoubia et la place Jemaa el-Fna.",
+        "en": "Imperial city at the foot of the High Atlas, known for its medina, the Koutoubia Mosque, and Jemaa el-Fna.",
+        "ar": "مدينة إمبراطورية عند سفح الأطلس الكبير، تشتهر بمدينتها العتيقة ومسجد الكتبية وساحة جامع الفنا."
+      },
+      "lat": 31.6295,
+      "lng": -7.9811
+    },
+    {
+      "id": "fes",
+      "imageKey": "fes",
+      "name": "Fès",
+      "arabic": "فاس",
+      "image": "/images/cities/fes.webp",
+      "imageAlt": {
+        "fr": "Porte Bab Bou Jeloud ornée de zellige bleu à l'entrée de la médina de Fès",
+        "en": "Bab Bou Jeloud gate decorated with blue zellige tilework at the entrance to Fès medina",
+        "ar": "باب أبي الجنود المزخرف بالزليج الأزرق عند مدخل المدينة العتيقة لفاس"
+      },
+      "region": "Fès-Meknès",
+      "description": "Capitale spirituelle et artisanale du Maroc, abritant la médina historique de Fès el-Bali et l'université Al Quaraouiyine.",
+      "descriptions": {
+        "fr": "Capitale spirituelle et artisanale du Maroc, abritant la médina historique de Fès el-Bali et l'université Al Quaraouiyine.",
+        "en": "Morocco's spiritual and craft capital, home to the historic medina of Fès el-Bali and Al Quaraouiyine.",
+        "ar": "العاصمة الروحية والحرفية للمغرب، وتضم المدينة العتيقة لفاس البالي وجامعة القرويين."
+      },
+      "lat": 34.0331,
+      "lng": -5.0003
+    },
+    {
+      "id": "chefchaouen",
+      "imageKey": "chefchaouen",
+      "name": "Chefchaouen",
+      "arabic": "شفشاون",
+      "image": "/images/cities/chefchaouen.webp",
+      "imageAlt": {
+        "fr": "Ruelle peinte en bleu dans la médina de Chefchaouen",
+        "en": "Blue-painted narrow street in the medina of Chefchaouen",
+        "ar": "زقاق مطلي باللون الأزرق في المدينة العتيقة لشفشاون"
+      },
+      "region": "Tanger-Tétouan",
+      "description": "Ville perchée dans les montagnes du Rif, reconnue pour ses ruelles chaulées de bleu et son artisanat montagnard.",
+      "descriptions": {
+        "fr": "Ville perchée dans les montagnes du Rif, reconnue pour ses ruelles chaulées de bleu et son artisanat montagnard.",
+        "en": "Mountain town nestled in the Rif range, recognized for its blue-washed alleys and local crafts.",
+        "ar": "مدينة جبلية في جبال الريف، تشتهر بأزقتها المطلية بالأزرق وحرفها التقليدية."
+      },
+      "lat": 35.1688,
+      "lng": -5.2636
+    },
+    {
+      "id": "casablanca",
+      "imageKey": "casablanca",
+      "name": "Casablanca",
+      "arabic": "الدار البيضاء",
+      "image": "/images/cities/casablanca.webp",
+      "imageAlt": {
+        "fr": "Mosquée Hassan II au bord de l'océan Atlantique à Casablanca",
+        "en": "Hassan II Mosque overlooking the Atlantic Ocean in Casablanca",
+        "ar": "مسجد الحسن الثاني المطل على المحيط الأطلسي في الدار البيضاء"
+      },
+      "region": "Casablanca-Settat",
+      "description": "Métropole économique sur la côte atlantique, mêlant patrimoine Art déco et la monumentale mosquée Hassan II.",
+      "descriptions": {
+        "fr": "Métropole économique sur la côte atlantique, mêlant patrimoine Art déco et la monumentale mosquée Hassan II.",
+        "en": "Economic metropolis on the Atlantic coast, combining Art Deco heritage with the monumental Hassan II Mosque.",
+        "ar": "الحاضرة الاقتصادية على الساحل الأطلسي، تجمع بين عمارة الآرت ديكو ومسجد الحسن الثاني."
+      },
+      "lat": 33.5731,
+      "lng": -7.5898
+    },
+    {
+      "id": "rabat",
+      "imageKey": "rabat",
+      "name": "Rabat",
+      "arabic": "الرباط",
+      "image": "/images/cities/rabat.webp",
+      "imageAlt": {
+        "fr": "Ruelle bleue et blanche à l'intérieur de la kasbah des Oudayas à Rabat",
+        "en": "Blue-and-white alley inside the Kasbah of the Udayas in Rabat",
+        "ar": "زقاق أزرق وأبيض داخل قصبة الأوداية في الرباط"
+      },
+      "region": "Rabat-Salé",
+      "description": "Capitale administrative du Maroc à l'embouchure du Bouregreg, entre la kasbah des Oudayas, jardins et avenues modernes.",
+      "descriptions": {
+        "fr": "Capitale administrative du Maroc à l'embouchure du Bouregreg, entre la kasbah des Oudayas, jardins et avenues modernes.",
+        "en": "Administrative capital of Morocco at the Bouregreg estuary, uniting the Kasbah of the Udayas, gardens, and modern avenues.",
+        "ar": "العاصمة الإدارية للمغرب عند مصب نهر أبي رقراق، بين قصبة الأوداية والحدائق والشوارع الحديثة."
+      },
+      "lat": 34.0209,
+      "lng": -6.8416
+    },
+    {
+      "id": "essaouira",
+      "imageKey": "essaouira",
+      "name": "Essaouira",
+      "arabic": "الصويرة",
+      "image": "/images/cities/essaouira.webp",
+      "imageAlt": {
+        "fr": "Port de pêche d'Essaouira vu à travers les remparts de la Sqala",
+        "en": "Essaouira fishing harbor seen through the historic Sqala ramparts",
+        "ar": "ميناء الصيد في الصويرة كما يظهر من خلال أسوار السقالة التاريخية"
+      },
+      "region": "Marrakech-Safi",
+      "description": "Cité portuaire fortifiée sur l'Atlantique, appréciée pour ses remparts du XVIIIe siècle, son port de pêche et les alizés.",
+      "descriptions": {
+        "fr": "Cité portuaire fortifiée sur l'Atlantique, appréciée pour ses remparts du XVIIIe siècle, son port de pêche et les alizés.",
+        "en": "Fortified Atlantic port town valued for its 18th-century ramparts, fishing harbor, and steady trade winds.",
+        "ar": "مدينة ساحلية محصنة على الأطلسي، تشتهر بأسوارها التاريخية وميناء الصيد ورياحها اللطيفة."
+      },
+      "lat": 31.5085,
+      "lng": -9.7595
+    },
+    {
+      "id": "tangier",
+      "imageKey": "tangier",
+      "name": "Tangier",
+      "arabic": "طنجة",
+      "image": "/images/cities/tangier.webp",
+      "imageAlt": {
+        "fr": "Vue sur les maisons et ruelles de la médina de Tanger",
+        "en": "View over the whitewashed houses and lanes of Tangier's medina",
+        "ar": "إطلالة على بيوت وأزقة المدينة العتيقة في طنجة"
+      },
+      "region": "Tanger-Tétouan",
+      "description": "Porte maritime sur le détroit de Gibraltar, marquée par sa kasbah perchée, sa médina et une longue histoire cosmopolite.",
+      "descriptions": {
+        "fr": "Porte maritime sur le détroit de Gibraltar, marquée par sa kasbah perchée, sa médina et une longue histoire cosmopolite.",
+        "en": "Maritime gateway on the Strait of Gibraltar, shaped by its hilltop kasbah, medina, and cosmopolitan heritage.",
+        "ar": "بوابة بحرية على مضيق جبل طارق، تتميز بقصبتها المرتفعة ومدينتها العتيقة وتاريخها العريق."
+      },
+      "lat": 35.7595,
+      "lng": -5.834
+    },
+    {
+      "id": "meknes",
+      "imageKey": "meknes",
+      "name": "Meknès",
+      "arabic": "مكناس",
+      "image": "/images/cities/meknes.webp",
+      "imageAlt": {
+        "fr": "Porte monumentale Bab Mansour à Meknès",
+        "en": "Monumental Bab Mansour gateway in Meknès",
+        "ar": "بوابة باب المنصور الأثرية في مكناس"
+      },
+      "region": "Fès-Meknès",
+      "description": "Ancienne capitale impériale de Moulay Ismaïl, connue pour ses portes monumentales, ses greniers et la proximité de Volubilis.",
+      "descriptions": {
+        "fr": "Ancienne capitale impériale de Moulay Ismaïl, connue pour ses portes monumentales, ses greniers et la proximité de Volubilis.",
+        "en": "Former imperial capital of Moulay Ismaïl, known for monumental gates, historic granaries, and nearby Volubilis.",
+        "ar": "عاصمة إمبراطورية سابقة في عهد المولى إسماعيل، تشتهر بأبوابها الضخمة ومآثرها التاريخية وقربها من وليلي."
+      },
+      "lat": 33.8935,
+      "lng": -5.5473
+    },
+    {
+      "id": "ouarzazate",
+      "imageKey": "ouarzazate",
+      "name": "Ouarzazate",
+      "arabic": "ورزازات",
+      "image": "/images/cities/ouarzazate.webp",
+      "imageAlt": {
+        "fr": "Ksar en terre d'Aït Benhaddou près de Ouarzazate",
+        "en": "Earthen ksar of Aït Benhaddou near Ouarzazate",
+        "ar": "قصر آيت بن حدو الطيني قرب ورزازات"
+      },
+      "region": "Drâa-Tafilalet",
+      "description": "Carrefour des vallées présahariennes, célèbre pour ses kasbahs en terre crue, Aït Benhaddou et ses studios de cinéma.",
+      "descriptions": {
+        "fr": "Carrefour des vallées présahariennes, célèbre pour ses kasbahs en terre crue, Aït Benhaddou et ses studios de cinéma.",
+        "en": "Crossroads of pre-Saharan valleys, noted for earthen kasbahs, nearby Aït Benhaddou, and film studios.",
+        "ar": "ملتقى الواحات والوديان الجنوبية، تشتهر بقصباتها الطينية وقصر آيت بن حدو واستوديوهات السينما."
+      },
+      "lat": 30.9335,
+      "lng": -6.937
+    },
+    {
+      "id": "agadir",
+      "imageKey": "agadir",
+      "name": "Agadir",
+      "arabic": "أكادير",
+      "image": "/images/cities/agadir.webp",
+      "imageAlt": {
+        "fr": "Plage et baie d'Agadir dominées par la colline de la Kasbah",
+        "en": "Agadir beach and bay overlooked by the Kasbah hill",
+        "ar": "شاطئ وخليج أكادير وتطل عليهما تلة القصبة"
+      },
+      "region": "Souss-Massa",
+      "description": "Grande station balnéaire de la côte du Souss, dotée d'une large baie sableuse, de la colline d'Oufella et du Souk El Had.",
+      "descriptions": {
+        "fr": "Grande station balnéaire de la côte du Souss, dotée d'une large baie sableuse, de la colline d'Oufella et du Souk El Had.",
+        "en": "Major coastal city in the Souss region, featuring a wide sandy bay, the Oufella hilltop kasbah, and Souk El Had.",
+        "ar": "مدينة ساحلية في جهة سوس ماسة، تتميز بشاطئها الرملي الواسع وتلة قصبة أكادير أوفلا وسوق الأحد."
+      },
+      "lat": 30.4278,
+      "lng": -9.5981
+    },
+    {
+      "id": "merzouga",
+      "imageKey": "merzouga",
+      "name": "Merzouga",
+      "arabic": "مرزوكة",
+      "image": "/images/cities/merzouga.webp",
+      "imageAlt": {
+        "fr": "Coucher de soleil sur les dunes dorées d'Erg Chebbi à Merzouga",
+        "en": "Sunset over the golden sand dunes of Erg Chebbi in Merzouga",
+        "ar": "غروب الشمس فوق الكثبان الرملية الذهبية لعرق الشبي في مرزوكة"
+      },
+      "region": "Drâa-Tafilalet",
+      "description": "Porte du Sahara aux pieds des grandes dunes dorées de l'Erg Chebbi, réputée pour les bivouacs, la musique gnaoua et les ciels étoilés.",
+      "descriptions": {
+        "fr": "Porte du Sahara aux pieds des grandes dunes dorées de l'Erg Chebbi, réputée pour les bivouacs, la musique gnaoua et les ciels étoilés.",
+        "en": "Saharan gateway at the edge of Erg Chebbi's towering golden dunes, renowned for desert camps, Gnawa music, and starlit skies.",
+        "ar": "بوابة الصحراء عند سفوح الكثبان الذهبية لعرق الشبي، وتشتهر بالمخيمات الصحراوية وموسيقى كناوة وسمائها المرصعة بالنجوم."
+      },
+      "lat": 31.0802,
+      "lng": -4.0134
+    },
+    {
+      "id": "dakhla",
+      "imageKey": "dakhla",
+      "name": "Dakhla",
+      "arabic": "الداخلة",
+      "image": "/images/cities/dakhla.webp",
+      "imageAlt": {
+        "fr": "Kitesurf sur la lagune turquoise de Dakhla face aux dunes",
+        "en": "Kitesurfers gliding across Dakhla's turquoise lagoon framed by desert dunes",
+        "ar": "التزلج الشراعي فوق بحيرة الداخلة الفيروزية أمام الكثبان الرملية"
+      },
+      "region": "Dakhla-Oued Ed-Dahab",
+      "description": "Presqu'île du Grand Sud entre océan Atlantique et dunes sahariennes, célèbre pour sa lagune turquoise et les sports de glisse.",
+      "descriptions": {
+        "fr": "Presqu'île du Grand Sud entre océan Atlantique et dunes sahariennes, célèbre pour sa lagune turquoise et les sports de glisse.",
+        "en": "Southern peninsula meeting the Atlantic Ocean and Saharan dunes, celebrated for its turquoise lagoon and wind sports.",
+        "ar": "شبه جزيرة في الجنوب المغربي حيث يلتقي المحيط الأطلسي بالكثبان الصحراوية، وتشتهر ببحيرتها الفيروزية والرياضات البحرية."
+      },
+      "lat": 23.6848,
+      "lng": -15.957
+    },
+    {
+      "id": "tetouan",
+      "imageKey": "tetouan",
+      "name": "Tétouan",
+      "arabic": "تطوان",
+      "image": "/images/cities/tetouan.webp",
+      "imageAlt": {
+        "fr": "Toits blancs de la médina de Tétouan avec les montagnes du Rif en toile de fond",
+        "en": "Whitewashed rooftops of Tétouan's medina backed by the Rif mountains",
+        "ar": "الأسطح البيضاء للمدينة العتيقة لتطوان مع جبال الريف في الخلفية"
+      },
+      "region": "Tanger-Tétouan",
+      "description": "La Colombe blanche adossée au Rif, connue pour sa médina classée à l'UNESCO, son héritage andalou et la place El Feddan.",
+      "descriptions": {
+        "fr": "La Colombe blanche adossée au Rif, connue pour sa médina classée à l'UNESCO, son héritage andalou et la place El Feddan.",
+        "en": "The White Dove set against the Rif mountains, noted for its UNESCO medina, Andalusian heritage, and El Feddan square.",
+        "ar": "الحمامة البيضاء المتكئة على جبال الريف، وتشتهر بمدينتها العتيقة المصنفة تراثًا عالميًا وإرثها الأندلسي وساحة الفدان."
+      },
+      "lat": 35.5889,
+      "lng": -5.3626
+    },
+    {
+      "id": "el-jadida",
+      "imageKey": "el-jadida",
+      "name": "El Jadida",
+      "arabic": "الجديدة",
+      "image": "/images/cities/el-jadida.webp",
+      "imageAlt": {
+        "fr": "Porte fortifiée des remparts de la Cité Portugaise de Mazagan à El Jadida",
+        "en": "Fortified sea gate in the Portuguese Citadel of Mazagan in El Jadida",
+        "ar": "البوابة المحصنة في أسوار الحي البرتغالي مازاغان بالجديدة"
+      },
+      "region": "Casablanca-Settat",
+      "description": "Cité atlantique fortifiée abritant l'ancienne cité portugaise de Mazagan, ses remparts maritimes et sa célèbre citerne souterraine.",
+      "descriptions": {
+        "fr": "Cité atlantique fortifiée abritant l'ancienne cité portugaise de Mazagan, ses remparts maritimes et sa célèbre citerne souterraine.",
+        "en": "Fortified Atlantic town housing the former Portuguese city of Mazagan, maritime ramparts, and vaulted underground cistern.",
+        "ar": "مدينة أطلسية محصنة تحتضن الحي البرتغالي التاريخي مازاغان وأسوارها البحرية ومسقاتها البرتغالية الشهيرة."
+      },
+      "lat": 33.2316,
+      "lng": -8.5007
+    },
+    {
+      "id": "ifrane",
+      "imageKey": "ifrane",
+      "name": "Ifrane",
+      "arabic": "إفران",
+      "image": "/images/cities/ifrane.webp",
+      "imageAlt": {
+        "fr": "Bâtiments aux toits en tuiles rouges et jardins verts à Ifrane",
+        "en": "Red-tiled pitched roofs and manicured gardens in the mountain town of Ifrane",
+        "ar": "مبانٍ ذات أسقف قرميدية حمراء وحدائق خضراء في مدينة إفران"
+      },
+      "region": "Fès-Meknès",
+      "description": "Station d'altitude du Moyen Atlas entourée de forêts de cèdres, de sources fraîches et d'architecture aux toits pentus.",
+      "descriptions": {
+        "fr": "Station d'altitude du Moyen Atlas entourée de forêts de cèdres, de sources fraîches et d'architecture aux toits pentus.",
+        "en": "High-altitude Middle Atlas town surrounded by cedar forests, mountain springs, and distinctive pitched-roof architecture.",
+        "ar": "مدينة جبلية في الأطلس المتوسط تحيط بها غابات الأرز والينابيع العذبة وتتميز بعمارتها ذات الأسقف المائلة."
+      },
+      "lat": 33.5228,
+      "lng": -5.111
+    },
+    {
+      "id": "tiznit",
+      "imageKey": "tiznit",
+      "name": "Tiznit",
+      "arabic": "تيزنيت",
+      "image": "/images/cities/tiznit.webp",
+      "imageAlt": {
+        "fr": "Place arborée et minaret ocre au cœur de Tiznit",
+        "en": "Palm-lined square and ochre minaret in the center of Tiznit",
+        "ar": "ساحة تيزنيت المليئة بالنخيل ومئذنتها بلون المغرة"
+      },
+      "region": "Souss-Massa",
+      "description": "Cité fortifiée aux remparts ocre et capitale marocaine de l'orfèvrerie d'argent, à quinze kilomètres de la plage d'Aglou.",
+      "descriptions": {
+        "fr": "Cité fortifiée aux remparts ocre et capitale marocaine de l'orfèvrerie d'argent, à quinze kilomètres de la plage d'Aglou.",
+        "en": "Ochre-walled southern town celebrated as Morocco's capital of silver jewelry, fifteen kilometers from Aglou Beach.",
+        "ar": "مدينة تاريخية بأسوارها الحمراء وعاصمة الفضة التقليدية بالمغرب، تبعد خمسة عشر كيلومترًا عن شاطئ أكلو."
+      },
+      "lat": 29.6974,
+      "lng": -9.7316
+    },
+    {
+      "id": "al-hoceima",
+      "imageKey": "al-hoceima",
+      "name": "Al Hoceïma",
+      "arabic": "الحسيمة",
+      "image": "/images/cities/al-hoceima.webp",
+      "imageAlt": {
+        "fr": "Vue panoramique sur les maisons d'Al Hoceïma et la Méditerranée",
+        "en": "Panoramic view of Al Hoceïma overlooking the Rif headland and Mediterranean Sea",
+        "ar": "إطلالة بانورامية على مدينة الحسيمة والبحر الأبيض المتوسط"
+      },
+      "region": "Tanger-Tétouan",
+      "description": "Perle méditerranéenne posée sur les falaises du Rif, reconnue pour la baie de Quemado, Cala Iris et son parc national marin.",
+      "descriptions": {
+        "fr": "Perle méditerranéenne posée sur les falaises du Rif, reconnue pour la baie de Quemado, Cala Iris et son parc national marin.",
+        "en": "Mediterranean coastal town perched along the Rif cliffs, noted for Quemado Bay, Cala Iris, and its marine national park.",
+        "ar": "جوهرة المتوسط على منحدرات جبال الريف، تشتهر بخليج كيمادو وكالا إيريس ومنتزهها الوطني البحري."
+      },
+      "lat": 35.2517,
+      "lng": -3.9372
+    },
+    {
+      "id": "taroudant",
+      "imageKey": "taroudant",
+      "name": "Taroudant",
+      "arabic": "تارودانت",
+      "image": "/images/cities/taroudant.webp",
+      "imageAlt": {
+        "fr": "Remparts en pisé doré et palmiers le long des murailles de Taroudant",
+        "en": "Golden rammed-earth ramparts and palm trees along Taroudant's city walls",
+        "ar": "الأسوار الطينية الذهبية وأشجار النخيل بمحاذاة مدينة تارودانت"
+      },
+      "region": "Souss-Massa",
+      "description": "Cité millénaire de la plaine du Souss entourée de sept kilomètres de remparts en pisé doré, entre souks vivants et palmeraie de Tiout.",
+      "descriptions": {
+        "fr": "Cité millénaire de la plaine du Souss entourée de sept kilomètres de remparts en pisé doré, entre souks vivants et palmeraie de Tiout.",
+        "en": "Ancient Souss Valley town encircled by seven kilometers of golden rammed-earth ramparts, lively souks, and nearby Tiout oasis.",
+        "ar": "مدينة عريقة في سهل سوس محاطة بسبعة كيلومترات من الأسوار الطينية الذهبية، بين أسواقها الأصيلة وواحة تيوت."
+      },
+      "lat": 30.4703,
+      "lng": -8.877
+    },
+    {
+      "id": "asilah",
+      "imageKey": "asilah",
+      "name": "Asilah",
+      "arabic": "أصيلة",
+      "image": "/images/cities/asilah.webp",
+      "imageAlt": {
+        "fr": "Remparts maritimes et maisons blanches de la médina d'Asilah face à l'Atlantique",
+        "en": "Coastal stone ramparts and whitewashed medina houses of Asilah facing the Atlantic",
+        "ar": "الأسوار البحرية والبيوت البيضاء للمدينة العتيقة بأصيلة المطلة على الأطلسي"
+      },
+      "region": "Tanger-Tétouan",
+      "description": "Ville côtière atlantique célèbre pour sa médina blanche peinte de fresques murales, ses bastions maritimes et ses plages paisibles.",
+      "descriptions": {
+        "fr": "Ville côtière atlantique célèbre pour sa médina blanche peinte de fresques murales, ses bastions maritimes et ses plages paisibles.",
+        "en": "Atlantic coastal town prized for its whitewashed medina adorned with seasonal murals, sea bastions, and quiet sandy coves.",
+        "ar": "مدينة ساحلية أطلسية تشتهر بمدينتها العتيقة البيضاء وجدارياتها الفنية وأسوارها البحرية وشواطئها الهادئة."
+      },
+      "lat": 35.4652,
+      "lng": -6.0341
+    },
+    {
+      "id": "oujda",
+      "imageKey": "oujda",
+      "name": "Oujda",
+      "arabic": "وجدة",
+      "image": "/images/cities/oujda.webp",
+      "imageAlt": {
+        "fr": "Porte historique Bab Sidi Abdelwahab à l'entrée de la médina d'Oujda",
+        "en": "Historic Bab Sidi Abdelwahab gateway entering the medina of Oujda",
+        "ar": "بوابة باب سيدي عبد الوهاب التاريخية عند مدخل المدينة العتيقة بوجدة"
+      },
+      "region": "Oriental",
+      "description": "Métropole de l'Oriental marocain alliant médina millénaire, porte Bab Sidi Abdelwahab, grands parcs et gorges de Zegzel à proximité.",
+      "descriptions": {
+        "fr": "Métropole de l'Oriental marocain alliant médina millénaire, porte Bab Sidi Abdelwahab, grands parcs et gorges de Zegzel à proximité.",
+        "en": "Capital of Morocco's Oriental region uniting an ancient medina, Bab Sidi Abdelwahab gate, leafy parks, and nearby Zegzel gorges.",
+        "ar": "حاضرة جهة الشرق المغربية، تجمع بين مدينتها العتيقة وباب سيدي عبد الوهاب ومنتزهاتها ومضائق زكزل المجاورة."
+      },
+      "lat": 34.6814,
+      "lng": -1.9086
+    }
+  ],
+  "places": [
+    {
+      "id": "place-1",
+      "city": "marrakech",
+      "category": "Activities",
+      "name": {
+        "fr": "Jardin Majorelle",
+        "en": "Majorelle Garden",
+        "ar": "حديقة ماجوريل"
+      },
+      "description": {
+        "fr": "Jardin botanique conçu par Jacques Majorelle dans les années 1920, célèbre pour ses façades bleu cobalt et sa collection de cactus.",
+        "en": "Botanical garden created by Jacques Majorelle in the 1920s, known for its cobalt-blue pavilions and desert flora.",
+        "ar": "حديقة نباتية أنشأها جاك ماجوريل في عشرينيات القرن الماضي، تشتهر بمبانيها الزرقاء ومجموعتها الغنية من الصبار."
+      },
+      "lat": 31.641,
+      "lng": -8.003,
+      "price": 150,
+      "duration": 90,
+      "hours": "09:00–18:00",
+      "popularity": 96,
+      "images": [
+        "/images/places/place-1-a.webp",
+        "/images/places/place-1-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Jardin Majorelle — vue principale",
+          "en": "Majorelle Garden — main view",
+          "ar": "حديقة ماجوريل — المنظر الرئيسي"
+        },
+        {
+          "fr": "Jardin Majorelle — détail du site",
+          "en": "Majorelle Garden — site detail",
+          "ar": "حديقة ماجوريل — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-2",
+      "city": "marrakech",
+      "category": "Monuments",
+      "name": {
+        "fr": "Palais Bahia",
+        "en": "Bahia Palace",
+        "ar": "قصر الباهية"
+      },
+      "description": {
+        "fr": "Palais du XIXe siècle édifié pour les vizirs de Marrakech, remarquable par ses patios de marbre et ses plafonds en cèdre peint.",
+        "en": "19th-century palace built for Marrakech viziers, notable for marble courtyards and painted cedarwood ceilings.",
+        "ar": "قصر من القرن التاسع عشر بُني لوزراء مراكش، يتميز بأفنيته الرخامية وأسقفه الخشبية المنقوشة."
+      },
+      "lat": 31.621,
+      "lng": -7.986,
+      "price": 70,
+      "duration": 100,
+      "hours": "10:00–19:00",
+      "popularity": 94,
+      "images": [
+        "/images/places/place-2-a.webp",
+        "/images/places/place-2-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Palais Bahia — vue principale",
+          "en": "Bahia Palace — main view",
+          "ar": "قصر الباهية — المنظر الرئيسي"
+        },
+        {
+          "fr": "Palais Bahia — détail du site",
+          "en": "Bahia Palace — site detail",
+          "ar": "قصر الباهية — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-3",
+      "city": "marrakech",
+      "category": "Neighborhoods",
+      "name": {
+        "fr": "Médina & souks",
+        "en": "Medina & Souks",
+        "ar": "المدينة والأسواق"
+      },
+      "description": {
+        "fr": "Cœur historique de Marrakech classé à l'UNESCO, organisé en quartiers d'artisans du cuir, du cuivre, des épices et du textile.",
+        "en": "UNESCO-listed historic core of Marrakech, organized into traditional guilds for leather, metalwork, spices, and textiles.",
+        "ar": "القلب التاريخي لمراكش المصنف ضمن التراث العالمي، يضم أسواقًا متخصصة في الجلد والنحاس والتوابل والنسيج."
+      },
+      "lat": 31.63,
+      "lng": -7.99,
+      "price": 0,
+      "duration": 120,
+      "hours": "10:00–19:00",
+      "popularity": 92,
+      "images": [
+        "/images/places/place-3-a.webp",
+        "/images/places/place-3-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Médina & souks — vue principale",
+          "en": "Medina & Souks — main view",
+          "ar": "المدينة والأسواق — المنظر الرئيسي"
+        },
+        {
+          "fr": "Médina & souks — détail du site",
+          "en": "Medina & Souks — site detail",
+          "ar": "المدينة والأسواق — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-4",
+      "city": "fes",
+      "category": "Museums",
+      "name": {
+        "fr": "Médersa Bou Inania",
+        "en": "Bou Inania Madrasa",
+        "ar": "مدرسة بو عنانية"
+      },
+      "description": {
+        "fr": "École coranique mérinide achevée en 1357, ornée de stuc ciselé, de zellige géométrique et de boiseries en cèdre.",
+        "en": "Marinid theological college completed in 1357, decorated with carved stucco, geometric zellige, and cedar woodwork.",
+        "ar": "مدرسة مرينية أُنشئت سنة ١٣٥٧، تتزين بالجبس المنحوت والزليج الهندسي والخشب المنقوش."
+      },
+      "lat": 34.064,
+      "lng": -4.973,
+      "price": 30,
+      "duration": 75,
+      "hours": "10:00–19:00",
+      "popularity": 90,
+      "images": [
+        "/images/places/place-4-a.webp",
+        "/images/places/place-4-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Médersa Bou Inania — vue principale",
+          "en": "Bou Inania Madrasa — main view",
+          "ar": "مدرسة بو عنانية — المنظر الرئيسي"
+        },
+        {
+          "fr": "Médersa Bou Inania — détail du site",
+          "en": "Bou Inania Madrasa — site detail",
+          "ar": "مدرسة بو عنانية — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-5",
+      "city": "fes",
+      "category": "Activities",
+      "name": {
+        "fr": "Tanneries Chouara",
+        "en": "Chouara Tannery",
+        "ar": "دباغة الشوارة"
+      },
+      "description": {
+        "fr": "Atelier traditionnel de teinture du cuir en plein air datant du XIe siècle, visible depuis les terrasses environnantes.",
+        "en": "Traditional open-air leather dyeing pits operating since the 11th century, viewed from surrounding terraces.",
+        "ar": "مدابغ تقليدية في الهواء الطلق تعود للقرن الحادي عشر، يمكن مشاهدتها من الشرفات المطلة عليها."
+      },
+      "lat": 34.065,
+      "lng": -4.999,
+      "price": 0,
+      "duration": 45,
+      "hours": "09:00–18:00",
+      "popularity": 88,
+      "images": [
+        "/images/places/place-5-a.webp",
+        "/images/places/place-5-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Tanneries Chouara — vue principale",
+          "en": "Chouara Tannery — main view",
+          "ar": "دباغة الشوارة — المنظر الرئيسي"
+        },
+        {
+          "fr": "Tanneries Chouara — détail du site",
+          "en": "Chouara Tannery — site detail",
+          "ar": "دباغة الشوارة — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-6",
+      "city": "fes",
+      "category": "Museums",
+      "name": {
+        "fr": "Fondouk Nejjarine",
+        "en": "Fondouk el-Nejjarine",
+        "ar": "فندق النجارين"
+      },
+      "description": {
+        "fr": "Ancien caravansérail du XVIIIe siècle restauré en musée consacré aux arts et outils traditionnels du travail du bois.",
+        "en": "Restored 18th-century caravanserai housing a museum dedicated to traditional Moroccan woodworking arts and tools.",
+        "ar": "خان تاريخي من القرن الثامن عشر جرى ترميمه ليصبح متحفًا لفنون وأدوات النجارة التقليدية."
+      },
+      "lat": 34.055,
+      "lng": -4.978,
+      "price": 20,
+      "duration": 60,
+      "hours": "10:00–19:00",
+      "popularity": 86,
+      "images": [
+        "/images/places/place-6-a.webp",
+        "/images/places/place-6-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Fondouk Nejjarine — vue principale",
+          "en": "Fondouk el-Nejjarine — main view",
+          "ar": "فندق النجارين — المنظر الرئيسي"
+        },
+        {
+          "fr": "Fondouk Nejjarine — détail du site",
+          "en": "Fondouk el-Nejjarine — site detail",
+          "ar": "فندق النجارين — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-7",
+      "city": "chefchaouen",
+      "category": "Neighborhoods",
+      "name": {
+        "fr": "Place Outa el Hammam",
+        "en": "Outa el Hammam Square",
+        "ar": "ساحة وطاء الحمام"
+      },
+      "description": {
+        "fr": "Place centrale pavée de Chefchaouen bordée de cafés, face à la Grande Mosquée et aux murs de la kasbah.",
+        "en": "Central cobbled square of Chefchaouen lined with cafés, facing the Great Mosque and the kasbah walls.",
+        "ar": "الساحة الرئيسية المرصوفة في شفشاون، تحيط بها المقاهي وتواجه المسجد الأعظم وأسوار القصبة."
+      },
+      "lat": 35.168,
+      "lng": -5.263,
+      "price": 0,
+      "duration": 60,
+      "hours": "10:00–19:00",
+      "popularity": 84,
+      "images": [
+        "/images/places/place-7-a.webp",
+        "/images/places/place-7-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Place Outa el Hammam — vue principale",
+          "en": "Outa el Hammam Square — main view",
+          "ar": "ساحة وطاء الحمام — المنظر الرئيسي"
+        },
+        {
+          "fr": "Place Outa el Hammam — détail du site",
+          "en": "Outa el Hammam Square — site detail",
+          "ar": "ساحة وطاء الحمام — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-8",
+      "city": "chefchaouen",
+      "category": "Monuments",
+      "name": {
+        "fr": "Kasbah de Chefchaouen",
+        "en": "Chefchaouen Kasbah",
+        "ar": "قصبة شفشاون"
+      },
+      "description": {
+        "fr": "Forteresse en pisé du XVe siècle abritant des jardins ombragés, d'anciennes cellules et un petit musée ethnographique.",
+        "en": "15th-century rammed-earth fortress enclosing shaded gardens, historic towers, and a small ethnographic museum.",
+        "ar": "حصن تاريخي من القرن الخامس عشر يضم حدائق ظليلة وأبراجًا قديمة ومتحفًا إثنوغرافيًا صغيرًا."
+      },
+      "lat": 35.17,
+      "lng": -5.269,
+      "price": 60,
+      "duration": 60,
+      "hours": "10:00–19:00",
+      "popularity": 82,
+      "images": [
+        "/images/places/place-8-a.webp",
+        "/images/places/place-8-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Kasbah de Chefchaouen — vue principale",
+          "en": "Chefchaouen Kasbah — main view",
+          "ar": "قصبة شفشاون — المنظر الرئيسي"
+        },
+        {
+          "fr": "Kasbah de Chefchaouen — détail du site",
+          "en": "Chefchaouen Kasbah — site detail",
+          "ar": "قصبة شفشاون — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-9",
+      "city": "casablanca",
+      "category": "Monuments",
+      "name": {
+        "fr": "Mosquée Hassan II",
+        "en": "Hassan II Mosque",
+        "ar": "مسجد الحسن الثاني"
+      },
+      "description": {
+        "fr": "Édifice religieux inauguré en 1993 sur un promontoire de l'Atlantique, doté d'un minaret de 210 mètres et d'un toit ouvrant.",
+        "en": "Monumental mosque inaugurated in 1993 on an Atlantic promontory, featuring a 210-meter minaret and retractable roof.",
+        "ar": "صرح ديني افتُتح سنة ١٩٩٣ على حافة المحيط الأطلسي، يتميز بمئذنته الشاهقة التي يبلغ ارتفاعها ٢١٠ أمتار."
+      },
+      "lat": 33.608,
+      "lng": -7.632,
+      "price": 140,
+      "duration": 120,
+      "hours": "09:00–18:00",
+      "popularity": 80,
+      "images": [
+        "/images/places/place-9-a.webp",
+        "/images/places/place-9-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Mosquée Hassan II — vue principale",
+          "en": "Hassan II Mosque — main view",
+          "ar": "مسجد الحسن الثاني — المنظر الرئيسي"
+        },
+        {
+          "fr": "Mosquée Hassan II — détail du site",
+          "en": "Hassan II Mosque — site detail",
+          "ar": "مسجد الحسن الثاني — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-10",
+      "city": "casablanca",
+      "category": "Museums",
+      "name": {
+        "fr": "Villa des Arts",
+        "en": "Villa des Arts",
+        "ar": "فيلا الفنون"
+      },
+      "description": {
+        "fr": "Résidence Art déco de 1934 transformée en espace d'exposition dédié à l'art contemporain et moderne marocain.",
+        "en": "1934 Art Deco villa converted into an exhibition gallery focused on modern and contemporary Moroccan art.",
+        "ar": "فيلا على طراز الآرت ديكو تعود لعام ١٩٣٤، تحولت إلى فضاء لمعارض الفن المغربي الحديث والمعاصر."
+      },
+      "lat": 33.588,
+      "lng": -7.624,
+      "price": 20,
+      "duration": 60,
+      "hours": "10:00–19:00",
+      "popularity": 78,
+      "images": [
+        "/images/places/place-10-a.webp",
+        "/images/places/place-10-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Villa des Arts — vue principale",
+          "en": "Villa des Arts — main view",
+          "ar": "فيلا الفنون — المنظر الرئيسي"
+        },
+        {
+          "fr": "Villa des Arts — détail du site",
+          "en": "Villa des Arts — site detail",
+          "ar": "فيلا الفنون — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-11",
+      "city": "rabat",
+      "category": "Monuments",
+      "name": {
+        "fr": "Kasbah des Oudayas",
+        "en": "Kasbah of the Udayas",
+        "ar": "قصبة الأوداية"
+      },
+      "description": {
+        "fr": "Citadelle almohade du XIIe siècle dominant l'Atlantique, connue pour ses ruelles bleues et le jardin andalou.",
+        "en": "12th-century Almohad citadel overlooking the Atlantic, known for its blue-and-white lanes and Andalusian garden.",
+        "ar": "قلعة موحدية من القرن الثاني عشر تطل على المحيط، تشتهر بأزقتها الزرقاء والبيضاء وحديقتها الأندلسية."
+      },
+      "lat": 34.032,
+      "lng": -6.836,
+      "price": 0,
+      "duration": 75,
+      "hours": "10:00–19:00",
+      "popularity": 76,
+      "images": [
+        "/images/places/place-11-a.webp",
+        "/images/places/place-11-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Kasbah des Oudayas — vue principale",
+          "en": "Kasbah of the Udayas — main view",
+          "ar": "قصبة الأوداية — المنظر الرئيسي"
+        },
+        {
+          "fr": "Kasbah des Oudayas — détail du site",
+          "en": "Kasbah of the Udayas — site detail",
+          "ar": "قصبة الأوداية — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-12",
+      "city": "rabat",
+      "category": "Monuments",
+      "name": {
+        "fr": "Tour Hassan",
+        "en": "Hassan Tower",
+        "ar": "صومعة حسان"
+      },
+      "description": {
+        "fr": "Minaret inachevé en grès rouge commencé au XIIe siècle, entouré d'une esplanade de colonnes face au mausolée Mohammed V.",
+        "en": "Unfinished 12th-century red-sandstone minaret surrounded by a forest of columns opposite the Mohammed V Mausoleum.",
+        "ar": "صومعة غير مكتملة من الحجر الرملي الأحمر تعود للقرن الثاني عشر، تحيط بها أعمدة أثرية قرب ضريح محمد الخامس."
+      },
+      "lat": 34.024,
+      "lng": -6.822,
+      "price": 0,
+      "duration": 45,
+      "hours": "10:00–19:00",
+      "popularity": 74,
+      "images": [
+        "/images/places/place-12-a.webp",
+        "/images/places/place-12-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Tour Hassan — vue principale",
+          "en": "Hassan Tower — main view",
+          "ar": "صومعة حسان — المنظر الرئيسي"
+        },
+        {
+          "fr": "Tour Hassan — détail du site",
+          "en": "Hassan Tower — site detail",
+          "ar": "صومعة حسان — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-13",
+      "city": "essaouira",
+      "category": "Monuments",
+      "name": {
+        "fr": "Skala de la Ville",
+        "en": "Skala de la Ville",
+        "ar": "سقالة المدينة"
+      },
+      "description": {
+        "fr": "Bastion d'artillerie du XVIIIe siècle face à l'océan Atlantique, ponctué de canons anciens et d'échoppes de marqueterie.",
+        "en": "18th-century coastal artillery bastion facing the Atlantic, lined with historic cannons and wood-inlay workshops.",
+        "ar": "حصن ساحلي من القرن الثامن عشر يواجه المحيط الأطلسي، يضم مدافع قديمة وورشًا لصناعة الخشب."
+      },
+      "lat": 31.513,
+      "lng": -9.77,
+      "price": 0,
+      "duration": 60,
+      "hours": "09:00–18:00",
+      "popularity": 72,
+      "images": [
+        "/images/places/place-13-a.webp",
+        "/images/places/place-13-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Skala de la Ville — vue principale",
+          "en": "Skala de la Ville — main view",
+          "ar": "سقالة المدينة — المنظر الرئيسي"
+        },
+        {
+          "fr": "Skala de la Ville — détail du site",
+          "en": "Skala de la Ville — site detail",
+          "ar": "سقالة المدينة — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-14",
+      "city": "essaouira",
+      "category": "Food",
+      "name": {
+        "fr": "Port & marché aux poissons",
+        "en": "Fishing Port & Fish Market",
+        "ar": "ميناء السمك"
+      },
+      "description": {
+        "fr": "Port de pêche actif aux barques bleues où l'on achète le poisson frais du jour pour le faire griller sur place.",
+        "en": "Working fishing harbor with blue wooden boats where fresh daily catch can be bought and grilled nearby.",
+        "ar": "ميناء صيد نشط بقواربه الزرقاء حيث يمكن شراء السمك الطازج وشويه في المطاعم المجاورة."
+      },
+      "lat": 31.51,
+      "lng": -9.766,
+      "price": 100,
+      "duration": 75,
+      "hours": "10:00–19:00",
+      "popularity": 70,
+      "images": [
+        "/images/places/place-14-a.webp",
+        "/images/places/place-14-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Port & marché aux poissons — vue principale",
+          "en": "Fishing Port & Fish Market — main view",
+          "ar": "ميناء السمك — المنظر الرئيسي"
+        },
+        {
+          "fr": "Port & marché aux poissons — détail du site",
+          "en": "Fishing Port & Fish Market — site detail",
+          "ar": "ميناء السمك — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-15",
+      "city": "essaouira",
+      "category": "Neighborhoods",
+      "name": {
+        "fr": "Médina d'Essaouira",
+        "en": "Medina of Essaouira",
+        "ar": "مدينة الصويرة"
+      },
+      "description": {
+        "fr": "Médina fortifiée au plan régulier du XVIIIe siècle, classée à l'UNESCO pour ses façades blanches et ses volets bleus.",
+        "en": "18th-century walled medina laid out on a grid plan, UNESCO-listed for its whitewashed facades and blue shutters.",
+        "ar": "مدينة عتيقة محصنة تعود للقرن الثامن عشر، مصنفة ضمن التراث العالمي بواجهاتها البيضاء ونوافذها الزرقاء."
+      },
+      "lat": 31.512,
+      "lng": -9.761,
+      "price": 0,
+      "duration": 90,
+      "hours": "10:00–19:00",
+      "popularity": 68,
+      "images": [
+        "/images/places/place-15-a.webp",
+        "/images/places/place-15-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Médina d'Essaouira — vue principale",
+          "en": "Medina of Essaouira — main view",
+          "ar": "مدينة الصويرة — المنظر الرئيسي"
+        },
+        {
+          "fr": "Médina d'Essaouira — détail du site",
+          "en": "Medina of Essaouira — site detail",
+          "ar": "مدينة الصويرة — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-16",
+      "city": "tangier",
+      "category": "Activities",
+      "name": {
+        "fr": "Cap Spartel",
+        "en": "Cape Spartel",
+        "ar": "رأس سبارتيل"
+      },
+      "description": {
+        "fr": "Promontoire rocheux à l'extrême nord-ouest du Maroc marquant la rencontre entre l'océan Atlantique et la Méditerranée.",
+        "en": "Rocky headland at Morocco's northwestern tip marking the meeting point of the Atlantic Ocean and Mediterranean Sea.",
+        "ar": "رأس صخري في أقصى شمال غرب المغرب يشير إلى نقطة التقاء المحيط الأطلسي بالبحر الأبيض المتوسط."
+      },
+      "lat": 35.7889,
+      "lng": -5.924,
+      "price": 30,
+      "duration": 60,
+      "hours": "10:00–19:00",
+      "popularity": 66,
+      "images": [
+        "/images/places/place-16-a.webp",
+        "/images/places/place-16-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Cap Spartel — vue principale",
+          "en": "Cape Spartel — main view",
+          "ar": "رأس سبارتيل — المنظر الرئيسي"
+        },
+        {
+          "fr": "Cap Spartel — détail du site",
+          "en": "Cape Spartel — site detail",
+          "ar": "رأس سبارتيل — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-17",
+      "city": "tangier",
+      "category": "Museums",
+      "name": {
+        "fr": "Musée de la Kasbah",
+        "en": "Kasbah Museum",
+        "ar": "متحف القصبة"
+      },
+      "description": {
+        "fr": "Ancien palais du sultan Dar el Makhzen présentant des collections archéologiques de la région du détroit de Tanger.",
+        "en": "Former Dar el Makhzen sultan's palace displaying archaeological and cultural collections from the Tangier region.",
+        "ar": "قصر دار المخزن السابق الذي يعرض مجموعات أثرية وتاريخية من منطقة طنجة والشمال."
+      },
+      "lat": 35.787,
+      "lng": -5.811,
+      "price": 30,
+      "duration": 60,
+      "hours": "09:00–18:00",
+      "popularity": 64,
+      "images": [
+        "/images/places/place-17-a.webp",
+        "/images/places/place-17-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Musée de la Kasbah — vue principale",
+          "en": "Kasbah Museum — main view",
+          "ar": "متحف القصبة — المنظر الرئيسي"
+        },
+        {
+          "fr": "Musée de la Kasbah — détail du site",
+          "en": "Kasbah Museum — site detail",
+          "ar": "متحف القصبة — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-18",
+      "city": "tangier",
+      "category": "Neighborhoods",
+      "name": {
+        "fr": "Grand Socco",
+        "en": "Grand Socco",
+        "ar": "السوق الكبير"
+      },
+      "description": {
+        "fr": "Place historique reliant la médina de Tanger à la ville nouvelle, bordée par le cinéma Rif et les jardins de la Mendoubia.",
+        "en": "Historic plaza linking Tangier's medina with the modern town, bordered by the Cinémathèque and Mendoubia Gardens.",
+        "ar": "ساحة تاريخية تربط المدينة العتيقة لطنجة بالمدينة الحديثة، وتجاورها سينما الريف وحدائق المندوبية."
+      },
+      "lat": 35.778,
+      "lng": -5.811,
+      "price": 0,
+      "duration": 45,
+      "hours": "10:00–19:00",
+      "popularity": 62,
+      "images": [
+        "/images/places/place-18-a.webp",
+        "/images/places/place-18-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Grand Socco — vue principale",
+          "en": "Grand Socco — main view",
+          "ar": "السوق الكبير — المنظر الرئيسي"
+        },
+        {
+          "fr": "Grand Socco — détail du site",
+          "en": "Grand Socco — site detail",
+          "ar": "السوق الكبير — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-19",
+      "city": "meknes",
+      "category": "Monuments",
+      "name": {
+        "fr": "Bab Mansour",
+        "en": "Bab Mansour Gate",
+        "ar": "باب المنصور"
+      },
+      "description": {
+        "fr": "Porte impériale achevée en 1732, ornée de colonnes de marbre réemployées et de panneaux de zellige vert et blanc.",
+        "en": "Imperial gateway completed in 1732, decorated with marble columns and intricate green-and-white zellige panels.",
+        "ar": "بوابة إمبراطورية اكتمل بناؤها عام ١٧٣٢، تتزين بأعمدة رخامية ولوحات زليج خضراء وبيضاء دقيقة."
+      },
+      "lat": 33.895,
+      "lng": -5.554,
+      "price": 0,
+      "duration": 30,
+      "hours": "10:00–19:00",
+      "popularity": 60,
+      "images": [
+        "/images/places/place-19-a.webp",
+        "/images/places/place-19-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Bab Mansour — vue principale",
+          "en": "Bab Mansour Gate — main view",
+          "ar": "باب المنصور — المنظر الرئيسي"
+        },
+        {
+          "fr": "Bab Mansour — détail du site",
+          "en": "Bab Mansour Gate — site detail",
+          "ar": "باب المنصور — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-20",
+      "city": "meknes",
+      "category": "Monuments",
+      "name": {
+        "fr": "Mausolée Moulay Ismaïl",
+        "en": "Mausoleum of Moulay Ismail",
+        "ar": "ضريح مولاي إسماعيل"
+      },
+      "description": {
+        "fr": "Complexe funéraire du XVIIIe siècle dédié au sultan bâtisseur de Meknès, doté de cours calmes et de fontaines en zellige.",
+        "en": "18th-century mausoleum complex honoring the sultan who built Meknès, featuring quiet courtyards and zellige fountains.",
+        "ar": "مجمع ضريح من القرن الثامن عشر مخصص للسلطان المولى إسماعيل، يضم أفنية هادئة ونوافير من الزليج."
+      },
+      "lat": 33.883,
+      "lng": -5.56,
+      "price": 0,
+      "duration": 60,
+      "hours": "10:00–19:00",
+      "popularity": 58,
+      "images": [
+        "/images/places/place-20-a.webp",
+        "/images/places/place-20-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Mausolée Moulay Ismaïl — vue principale",
+          "en": "Mausoleum of Moulay Ismail — main view",
+          "ar": "ضريح مولاي إسماعيل — المنظر الرئيسي"
+        },
+        {
+          "fr": "Mausolée Moulay Ismaïl — détail du site",
+          "en": "Mausoleum of Moulay Ismail — site detail",
+          "ar": "ضريح مولاي إسماعيل — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-21",
+      "city": "meknes",
+      "category": "Museums",
+      "name": {
+        "fr": "Musée Dar Jamai",
+        "en": "Dar Jamai Museum",
+        "ar": "متحف دار الجامعي"
+      },
+      "description": {
+        "fr": "Demeure bourgeoise de 1882 abritant des collections de céramiques, bijoux, tapis et boiseries traditionnelles du Moyen Atlas.",
+        "en": "1882 aristocratic residence housing collections of ceramics, jewelry, carpets, and traditional Middle Atlas woodwork.",
+        "ar": "إقامة تاريخية من عام ١٨٨٢ تحتضن مجموعات من الخزف والحلي والسجاد والخشب التقليدي للأطلس المتوسط."
+      },
+      "lat": 33.893,
+      "lng": -5.545,
+      "price": 20,
+      "duration": 60,
+      "hours": "09:00–18:00",
+      "popularity": 56,
+      "images": [
+        "/images/places/place-21-a.webp",
+        "/images/places/place-21-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Musée Dar Jamai — vue principale",
+          "en": "Dar Jamai Museum — main view",
+          "ar": "متحف دار الجامعي — المنظر الرئيسي"
+        },
+        {
+          "fr": "Musée Dar Jamai — détail du site",
+          "en": "Dar Jamai Museum — site detail",
+          "ar": "متحف دار الجامعي — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-22",
+      "city": "ouarzazate",
+      "category": "Monuments",
+      "name": {
+        "fr": "Aït Ben Haddou",
+        "en": "Aït Benhaddou",
+        "ar": "آيت بن حدو"
+      },
+      "description": {
+        "fr": "Ksar fortifié en terre crue sur l'ancienne route caravanière entre le Sahara et Marrakech, classé au patrimoine mondial.",
+        "en": "Fortified earthen village along the historic caravan route between the Sahara and Marrakech, a UNESCO World Heritage site.",
+        "ar": "قصر طيني محصن على طريق القوافل القديم بين الصحراء ومراكش، ومصنف ضمن التراث العالمي لليونسكو."
+      },
+      "lat": 31.0472,
+      "lng": -7.1297,
+      "price": 20,
+      "duration": 120,
+      "hours": "10:00–19:00",
+      "popularity": 54,
+      "images": [
+        "/images/places/place-22-a.webp",
+        "/images/places/place-22-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Aït Ben Haddou — vue principale",
+          "en": "Aït Benhaddou — main view",
+          "ar": "آيت بن حدو — المنظر الرئيسي"
+        },
+        {
+          "fr": "Aït Ben Haddou — détail du site",
+          "en": "Aït Benhaddou — site detail",
+          "ar": "آيت بن حدو — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-23",
+      "city": "ouarzazate",
+      "category": "Monuments",
+      "name": {
+        "fr": "Kasbah Taourirt",
+        "en": "Taourirt Kasbah",
+        "ar": "قصبة تاوريرت"
+      },
+      "description": {
+        "fr": "Citadelle en pisé du XIXe siècle au cœur de Ouarzazate, reconnaissable à ses tours crénelées et ses couloirs labyrinthiques.",
+        "en": "19th-century rammed-earth citadel in central Ouarzazate, recognizable by its crenellated towers and labyrinthine halls.",
+        "ar": "قصبة من الطين المدكوك تعود للقرن التاسع عشر وسط ورزازات، تتميز بأبراجها المزخرفة وممراتها المتشابكة."
+      },
+      "lat": 30.919,
+      "lng": -6.901,
+      "price": 20,
+      "duration": 75,
+      "hours": "10:00–19:00",
+      "popularity": 52,
+      "images": [
+        "/images/places/place-23-a.webp",
+        "/images/places/place-23-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Kasbah Taourirt — vue principale",
+          "en": "Taourirt Kasbah — main view",
+          "ar": "قصبة تاوريرت — المنظر الرئيسي"
+        },
+        {
+          "fr": "Kasbah Taourirt — détail du site",
+          "en": "Taourirt Kasbah — site detail",
+          "ar": "قصبة تاوريرت — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-24",
+      "city": "ouarzazate",
+      "category": "Museums",
+      "name": {
+        "fr": "Musée du cinéma",
+        "en": "Cinema Museum",
+        "ar": "متحف السينما"
+      },
+      "description": {
+        "fr": "Espace exposant décors, costumes et accessoires issus des grands tournages internationaux réalisés dans la région.",
+        "en": "Museum displaying film sets, costumes, and props from international productions shot in the Ouarzazate region.",
+        "ar": "متحف يعرض ديكورات وأزياء ومعدات تصوير من الأفلام العالمية التي صُوّرت في منطقة ورزازات."
+      },
+      "lat": 30.925,
+      "lng": -6.912,
+      "price": 30,
+      "duration": 60,
+      "hours": "10:00–19:00",
+      "popularity": 50,
+      "images": [
+        "/images/places/place-24-a.webp",
+        "/images/places/place-24-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Musée du cinéma — vue principale",
+          "en": "Cinema Museum — main view",
+          "ar": "متحف السينما — المنظر الرئيسي"
+        },
+        {
+          "fr": "Musée du cinéma — détail du site",
+          "en": "Cinema Museum — site detail",
+          "ar": "متحف السينما — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-25",
+      "city": "agadir",
+      "category": "Food",
+      "name": {
+        "fr": "Souk El Had",
+        "en": "Souk El Had",
+        "ar": "سوق الأحد"
+      },
+      "description": {
+        "fr": "Grand marché urbain ceint de remparts réunissant des milliers d'étals d'épices, d'huile d'argan, d'agrumes et d'artisanat.",
+        "en": "Large walled urban market gathering thousands of stalls selling spices, argan oil, citrus fruit, and local crafts.",
+        "ar": "سوق حضري كبير محاط بأسوار يضم آلاف المتاجر لبيع التوابل وزيت الأركان والحوامض والصناعة التقليدية."
+      },
+      "lat": 30.421,
+      "lng": -9.598,
+      "price": 0,
+      "duration": 90,
+      "hours": "09:00–18:00",
+      "popularity": 48,
+      "images": [
+        "/images/places/place-25-a.webp",
+        "/images/places/place-25-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Souk El Had — vue principale",
+          "en": "Souk El Had — main view",
+          "ar": "سوق الأحد — المنظر الرئيسي"
+        },
+        {
+          "fr": "Souk El Had — détail du site",
+          "en": "Souk El Had — site detail",
+          "ar": "سوق الأحد — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-26",
+      "city": "agadir",
+      "category": "Monuments",
+      "name": {
+        "fr": "Kasbah Agadir Oufella",
+        "en": "Agadir Oufella Kasbah",
+        "ar": "قصبة أكادير أوفلا"
+      },
+      "description": {
+        "fr": "Site fortifié du XVIe siècle perché à 236 mètres au-dessus de l'océan, offrant un panorama complet sur la baie d'Agadir.",
+        "en": "16th-century hilltop fortress perched 236 meters above the ocean, offering a sweeping panorama of Agadir Bay.",
+        "ar": "حصن تاريخي من القرن السادس عشر يرتفع ٢٣٦ مترًا فوق سطح البحر، ويوفر إطلالة بانورامية على خليج أكادير."
+      },
+      "lat": 30.427,
+      "lng": -9.589,
+      "price": 0,
+      "duration": 60,
+      "hours": "10:00–19:00",
+      "popularity": 46,
+      "images": [
+        "/images/places/place-26-a.webp",
+        "/images/places/place-26-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Kasbah Agadir Oufella — vue principale",
+          "en": "Agadir Oufella Kasbah — main view",
+          "ar": "قصبة أكادير أوفلا — المنظر الرئيسي"
+        },
+        {
+          "fr": "Kasbah Agadir Oufella — détail du site",
+          "en": "Agadir Oufella Kasbah — site detail",
+          "ar": "قصبة أكادير أوفلا — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-27",
+      "city": "agadir",
+      "category": "Activities",
+      "name": {
+        "fr": "Vallée des Oiseaux",
+        "en": "Valley of the Birds",
+        "ar": "وادي الطيور"
+      },
+      "description": {
+        "fr": "Parc urbain ombragé traversant le centre d'Agadir jusqu'au front de mer, peuplé d'oiseaux exotiques et d'essences locales.",
+        "en": "Shaded urban park running through central Agadir toward the seafront, home to exotic birds and local plant species.",
+        "ar": "حديقة حضرية ظليلة تمتد وسط أكادير نحو الواجهة البحرية، وتضم طيورًا متنوعة ونباتات محلية."
+      },
+      "lat": 30.416,
+      "lng": -9.598,
+      "price": 0,
+      "duration": 45,
+      "hours": "10:00–19:00",
+      "popularity": 44,
+      "images": [
+        "/images/places/place-27-a.webp",
+        "/images/places/place-27-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Vallée des Oiseaux — vue principale",
+          "en": "Valley of the Birds — main view",
+          "ar": "وادي الطيور — المنظر الرئيسي"
+        },
+        {
+          "fr": "Vallée des Oiseaux — détail du site",
+          "en": "Valley of the Birds — site detail",
+          "ar": "وادي الطيور — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-28",
+      "city": "marrakech",
+      "category": "Food",
+      "name": {
+        "fr": "Jemaa el-Fna",
+        "en": "Jemaa el-Fna",
+        "ar": "جامع الفنا"
+      },
+      "description": {
+        "fr": "Place emblématique de Marrakech animée du matin à la nuit par conteurs, musiciens et stands de cuisine de rue.",
+        "en": "Iconic Marrakech square animated from morning until late night by storytellers, musicians, and open-air food stalls.",
+        "ar": "ساحة مراكش الشهيرة التي تنبض بالحياة من الصباح حتى الليل بالحكواتيين والموسيقيين وأكشاك الطعام."
+      },
+      "lat": 31.625,
+      "lng": -7.989,
+      "price": 50,
+      "duration": 90,
+      "hours": "10:00–19:00",
+      "popularity": 42,
+      "images": [
+        "/images/places/place-28-a.webp",
+        "/images/places/place-28-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Jemaa el-Fna — vue principale",
+          "en": "Jemaa el-Fna — main view",
+          "ar": "جامع الفنا — المنظر الرئيسي"
+        },
+        {
+          "fr": "Jemaa el-Fna — détail du site",
+          "en": "Jemaa el-Fna — site detail",
+          "ar": "جامع الفنا — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-29",
+      "city": "marrakech",
+      "category": "Museums",
+      "name": {
+        "fr": "Musée Yves Saint Laurent",
+        "en": "Yves Saint Laurent Museum",
+        "ar": "متحف إيف سان لوران"
+      },
+      "description": {
+        "fr": "Bâtiment contemporain en brique de terre cuite consacré à l'œuvre du couturier et à son lien durable avec Marrakech.",
+        "en": "Contemporary terracotta-brick museum dedicated to the designer's work and his lasting connection to Marrakech.",
+        "ar": "متحف معاصر من الآجر الطيني مخصص لأعمال المصمم إيف سان لوران وعلاقته الوثيقة بمدينة مراكش."
+      },
+      "lat": 31.641,
+      "lng": -8.002,
+      "price": 140,
+      "duration": 75,
+      "hours": "09:00–18:00",
+      "popularity": 40,
+      "images": [
+        "/images/places/place-29-a.webp",
+        "/images/places/place-29-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Musée Yves Saint Laurent — vue principale",
+          "en": "Yves Saint Laurent Museum — main view",
+          "ar": "متحف إيف سان لوران — المنظر الرئيسي"
+        },
+        {
+          "fr": "Musée Yves Saint Laurent — détail du site",
+          "en": "Yves Saint Laurent Museum — site detail",
+          "ar": "متحف إيف سان لوران — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-30",
+      "city": "marrakech",
+      "category": "Monuments",
+      "name": {
+        "fr": "Palais El Badi",
+        "en": "El Badi Palace",
+        "ar": "قصر البديع"
+      },
+      "description": {
+        "fr": "Vestiges monumentaux du palais construit à la fin du XVIe siècle par le sultan saadien Ahmed al-Mansour.",
+        "en": "Monumental ruins of the late-16th-century palace built by Saadian Sultan Ahmad al-Mansur.",
+        "ar": "أطلال ضخمة لقصر بناه السلطان السعدي أحمد المنصور الذهبي أواخر القرن السادس عشر."
+      },
+      "lat": 31.62,
+      "lng": -7.992,
+      "price": 70,
+      "duration": 75,
+      "hours": "10:00–19:00",
+      "popularity": 38,
+      "images": [
+        "/images/places/place-30-a.webp",
+        "/images/places/place-30-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Palais El Badi — vue principale",
+          "en": "El Badi Palace — main view",
+          "ar": "قصر البديع — المنظر الرئيسي"
+        },
+        {
+          "fr": "Palais El Badi — détail du site",
+          "en": "El Badi Palace — site detail",
+          "ar": "قصر البديع — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-31",
+      "city": "merzouga",
+      "category": "Activities",
+      "name": {
+        "fr": "Dunes d'Erg Chebbi",
+        "en": "Erg Chebbi Dunes",
+        "ar": "كثبان عرق الشبي"
+      },
+      "description": {
+        "fr": "Immense massif de dunes ocre pouvant atteindre 150 mètres de haut à l'orée de Merzouga, idéal au lever et au coucher du soleil.",
+        "en": "Expansive desert erg rising up to 150 meters outside Merzouga, prized for sunrise and sunset walks across the sand.",
+        "ar": "سلسلة ضخمة من الكثبان الرملية الذهبية يصل ارتفاعها إلى ١٥٠ مترًا عند تخوم مرزوكة، مثالية عند الشروق والغروب."
+      },
+      "lat": 31.1494,
+      "lng": -3.97,
+      "price": 0,
+      "duration": 150,
+      "hours": "10:00–19:00",
+      "popularity": 90,
+      "images": [
+        "/images/places/place-31-a.webp",
+        "/images/places/place-31-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Dunes d'Erg Chebbi — vue principale",
+          "en": "Erg Chebbi Dunes — main view",
+          "ar": "كثبان عرق الشبي — المنظر الرئيسي"
+        },
+        {
+          "fr": "Dunes d'Erg Chebbi — détail du site",
+          "en": "Erg Chebbi Dunes — site detail",
+          "ar": "كثبان عرق الشبي — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-32",
+      "city": "merzouga",
+      "category": "Neighborhoods",
+      "name": {
+        "fr": "Village de Khamlia",
+        "en": "Khamlia Gnawa Village",
+        "ar": "قرية خملية"
+      },
+      "description": {
+        "fr": "Village saharien près de Merzouga reconnu pour ses ensembles de musique gnaoua, son accueil autour du thé et son mode de vie oasien.",
+        "en": "Saharan village near Merzouga celebrated for its Gnawa music ensembles, tea hospitality, and oasis traditions.",
+        "ar": "قرية صحراوية قرب مرزوكة تشتهر بفرق موسيقى كناوة وكرم الضيافة بالشاي الصحراوي."
+      },
+      "lat": 31.0289,
+      "lng": -4.0069,
+      "price": 0,
+      "duration": 60,
+      "hours": "10:00–19:00",
+      "popularity": 89,
+      "images": [
+        "/images/places/place-32-a.webp",
+        "/images/places/place-32-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Village de Khamlia — vue principale",
+          "en": "Khamlia Gnawa Village — main view",
+          "ar": "قرية خملية — المنظر الرئيسي"
+        },
+        {
+          "fr": "Village de Khamlia — détail du site",
+          "en": "Khamlia Gnawa Village — site detail",
+          "ar": "قرية خملية — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-33",
+      "city": "merzouga",
+      "category": "Activities",
+      "name": {
+        "fr": "Lac Dayet Srji",
+        "en": "Dayet Srji Oasis Lake",
+        "ar": "بحيرة ضاية السرج"
+      },
+      "description": {
+        "fr": "Lac saisonnier bordant les dunes de Merzouga qui attire flamants roses et oiseaux migrateurs après les pluies.",
+        "en": "Seasonal desert lake beside Merzouga's dunes that draws flamingos and migratory birds after winter rains.",
+        "ar": "بحيرة موسمية على أطراف كثبان مرزوكة تجذب طيور النحام الوردي والطيور المهاجرة بعد الأمطار."
+      },
+      "lat": 31.0894,
+      "lng": -4.0419,
+      "price": 0,
+      "duration": 60,
+      "hours": "09:00–18:00",
+      "popularity": 87,
+      "images": [
+        "/images/places/place-33-a.webp",
+        "/images/places/place-33-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Lac Dayet Srji — vue principale",
+          "en": "Dayet Srji Oasis Lake — main view",
+          "ar": "بحيرة ضاية السرج — المنظر الرئيسي"
+        },
+        {
+          "fr": "Lac Dayet Srji — détail du site",
+          "en": "Dayet Srji Oasis Lake — site detail",
+          "ar": "بحيرة ضاية السرج — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-34",
+      "city": "dakhla",
+      "category": "Activities",
+      "name": {
+        "fr": "Lagune de Dakhla",
+        "en": "Dakhla Lagoon",
+        "ar": "بحيرة الداخلة"
+      },
+      "description": {
+        "fr": "Plan d'eau protégé de 40 kilomètres bordé par le désert, spot mondial de kitesurf et de planche à voile.",
+        "en": "Sheltered 40-kilometer lagoon bordered by desert cliffs, recognized globally for kitesurfing and windsurfing.",
+        "ar": "بحيرة محمية تمتد على طول ٤٠ كيلومترًا محاطة بالصحراء، وتُعد وجهة عالمية للتزلج الشراعي."
+      },
+      "lat": 23.79,
+      "lng": -15.86,
+      "price": 0,
+      "duration": 120,
+      "hours": "10:00–19:00",
+      "popularity": 86,
+      "images": [
+        "/images/places/place-34-a.webp",
+        "/images/places/place-34-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Lagune de Dakhla — vue principale",
+          "en": "Dakhla Lagoon — main view",
+          "ar": "بحيرة الداخلة — المنظر الرئيسي"
+        },
+        {
+          "fr": "Lagune de Dakhla — détail du site",
+          "en": "Dakhla Lagoon — site detail",
+          "ar": "بحيرة الداخلة — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-35",
+      "city": "dakhla",
+      "category": "Activities",
+      "name": {
+        "fr": "Île du Dragon",
+        "en": "Dragon Island",
+        "ar": "جزيرة التنين"
+      },
+      "description": {
+        "fr": "Îlot sableux accessible à pied à marée basse ou en bateau au milieu de la baie de Dakhla, offrant une vue panoramique sur la lagune.",
+        "en": "Sandy islet reachable by boat or at low tide in the middle of Dakhla Bay, offering sweeping views across the lagoon.",
+        "ar": "جزيرة رملية وسط خليج الداخلة يمكن بلوغها بالقارب أو سيرًا عند الجزر، وتوفر إطلالة بانورامية على البحيرة."
+      },
+      "lat": 23.733,
+      "lng": -15.908,
+      "price": 150,
+      "duration": 120,
+      "hours": "10:00–19:00",
+      "popularity": 84,
+      "images": [
+        "/images/places/place-35-a.webp",
+        "/images/places/place-35-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Île du Dragon — vue principale",
+          "en": "Dragon Island — main view",
+          "ar": "جزيرة التنين — المنظر الرئيسي"
+        },
+        {
+          "fr": "Île du Dragon — détail du site",
+          "en": "Dragon Island — site detail",
+          "ar": "جزيرة التنين — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-36",
+      "city": "dakhla",
+      "category": "Activities",
+      "name": {
+        "fr": "La Dune Blanche",
+        "en": "White Dune of Dakhla",
+        "ar": "الكثيب الأبيض"
+      },
+      "description": {
+        "fr": "Grande dune de sable pâle plongeant directement dans les eaux turquoise de la lagune de Dakhla.",
+        "en": "Striking pale sand dune descending straight into the turquoise waters of Dakhla Lagoon.",
+        "ar": "كثيب رملي أبيض مرتفع ينحدر مباشرة نحو المياه الفيروزية لبحيرة الداخلة."
+      },
+      "lat": 23.8165,
+      "lng": -15.8875,
+      "price": 0,
+      "duration": 90,
+      "hours": "10:00–19:00",
+      "popularity": 83,
+      "images": [
+        "/images/places/place-36-a.webp",
+        "/images/places/place-36-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "La Dune Blanche — vue principale",
+          "en": "White Dune of Dakhla — main view",
+          "ar": "الكثيب الأبيض — المنظر الرئيسي"
+        },
+        {
+          "fr": "La Dune Blanche — détail du site",
+          "en": "White Dune of Dakhla — site detail",
+          "ar": "الكثيب الأبيض — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-37",
+      "city": "tetouan",
+      "category": "Neighborhoods",
+      "name": {
+        "fr": "Médina de Tétouan",
+        "en": "Medina of Tétouan",
+        "ar": "المدينة العتيقة لتطوان"
+      },
+      "description": {
+        "fr": "Médina blanche classée à l'UNESCO, structurée autour de sept portes historiques, d'échoppes d'artisans et de patios andalous.",
+        "en": "UNESCO-listed whitewashed medina structured around seven historic gates, artisan workshops, and Andalusian courtyards.",
+        "ar": "مدينة عتيقة بيضاء مصنفة ضمن التراث العالمي، تمتد عبر سبعة أبواب تاريخية وأزقة حرفية وأفنية أندلسية."
+      },
+      "lat": 35.5714,
+      "lng": -5.3622,
+      "price": 0,
+      "duration": 90,
+      "hours": "09:00–18:00",
+      "popularity": 81,
+      "images": [
+        "/images/places/place-37-a.webp",
+        "/images/places/place-37-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Médina de Tétouan — vue principale",
+          "en": "Medina of Tétouan — main view",
+          "ar": "المدينة العتيقة لتطوان — المنظر الرئيسي"
+        },
+        {
+          "fr": "Médina de Tétouan — détail du site",
+          "en": "Medina of Tétouan — site detail",
+          "ar": "المدينة العتيقة لتطوان — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-38",
+      "city": "tetouan",
+      "category": "Museums",
+      "name": {
+        "fr": "Musée Archéologique",
+        "en": "Tétouan Archaeological Museum",
+        "ar": "المتحف الأثري بتطوان"
+      },
+      "description": {
+        "fr": "Musée présentant les mosaïques romaines de Lixus, amphores et collections préhistoriques du nord marocain.",
+        "en": "Museum showcasing Roman mosaics from Lixus, ancient amphorae, and prehistoric finds from northern Morocco.",
+        "ar": "متحف يعرض فسيفساء ليكسوس الرومانية والجرار الأثرية ومقتنيات من تاريخ شمال المغرب."
+      },
+      "lat": 35.5738,
+      "lng": -5.3688,
+      "price": 20,
+      "duration": 60,
+      "hours": "10:00–19:00",
+      "popularity": 80,
+      "images": [
+        "/images/places/place-38-a.webp",
+        "/images/places/place-38-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Musée Archéologique — vue principale",
+          "en": "Tétouan Archaeological Museum — main view",
+          "ar": "المتحف الأثري بتطوان — المنظر الرئيسي"
+        },
+        {
+          "fr": "Musée Archéologique — détail du site",
+          "en": "Tétouan Archaeological Museum — site detail",
+          "ar": "المتحف الأثري بتطوان — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-39",
+      "city": "tetouan",
+      "category": "Neighborhoods",
+      "name": {
+        "fr": "Place El Feddan",
+        "en": "El Feddan Square",
+        "ar": "ساحة الفدان"
+      },
+      "description": {
+        "fr": "Vaste esplanade panoramique reliant la médina de Tétouan au Palais Royal avec vue sur les sommets du Rif.",
+        "en": "Broad panoramic terrace square linking Tétouan's medina to the Royal Palace overlooking the Rif peaks.",
+        "ar": "ساحة بانورامية واسعة تربط المدينة العتيقة لتطوان بالقصر الملكي وتطل على قمم جبال الريف."
+      },
+      "lat": 35.5707,
+      "lng": -5.3662,
+      "price": 0,
+      "duration": 45,
+      "hours": "10:00–19:00",
+      "popularity": 78,
+      "images": [
+        "/images/places/place-39-a.webp",
+        "/images/places/place-39-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Place El Feddan — vue principale",
+          "en": "El Feddan Square — main view",
+          "ar": "ساحة الفدان — المنظر الرئيسي"
+        },
+        {
+          "fr": "Place El Feddan — détail du site",
+          "en": "El Feddan Square — site detail",
+          "ar": "ساحة الفدان — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-40",
+      "city": "el-jadida",
+      "category": "Monuments",
+      "name": {
+        "fr": "Citerne Portugaise",
+        "en": "Portuguese Cistern",
+        "ar": "المسقاة البرتغالية"
+      },
+      "description": {
+        "fr": "Salle voûtée du XVIe siècle soutenue par vingt-cinq piliers dont le miroir d'eau reflète la lumière zénithale.",
+        "en": "16th-century vaulted chamber supported by twenty-five stone pillars whose shallow water reflects overhead light.",
+        "ar": "قاعة مقببة من القرن السادس عشر تستند إلى خمسة وعشرين عمودًا وتعكس مياهها الضوء الساقط من السقف."
+      },
+      "lat": 33.2557,
+      "lng": -8.5023,
+      "price": 70,
+      "duration": 45,
+      "hours": "10:00–19:00",
+      "popularity": 77,
+      "images": [
+        "/images/places/place-40-a.webp",
+        "/images/places/place-40-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Citerne Portugaise — vue principale",
+          "en": "Portuguese Cistern — main view",
+          "ar": "المسقاة البرتغالية — المنظر الرئيسي"
+        },
+        {
+          "fr": "Citerne Portugaise — détail du site",
+          "en": "Portuguese Cistern — site detail",
+          "ar": "المسقاة البرتغالية — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-41",
+      "city": "el-jadida",
+      "category": "Neighborhoods",
+      "name": {
+        "fr": "Cité Portugaise de Mazagan",
+        "en": "Mazagan Citadel & Ramparts",
+        "ar": "الحي البرتغالي مازاغان"
+      },
+      "description": {
+        "fr": "Quartier fortifié classé à l'UNESCO où bastions atlantiques, églises anciennes et ruelles paisibles se côtoient.",
+        "en": "UNESCO-listed fortified quarter pairing Atlantic bastions and stone ramparts with quiet residential lanes.",
+        "ar": "حي تاريخي محصن مصنف ضمن التراث العالمي يجمع بين الأبراج المطلة على الأطلسي والأزقة الهادئة."
+      },
+      "lat": 33.2568,
+      "lng": -8.5015,
+      "price": 0,
+      "duration": 75,
+      "hours": "09:00–18:00",
+      "popularity": 75,
+      "images": [
+        "/images/places/place-41-a.webp",
+        "/images/places/place-41-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Cité Portugaise de Mazagan — vue principale",
+          "en": "Mazagan Citadel & Ramparts — main view",
+          "ar": "الحي البرتغالي مازاغان — المنظر الرئيسي"
+        },
+        {
+          "fr": "Cité Portugaise de Mazagan — détail du site",
+          "en": "Mazagan Citadel & Ramparts — site detail",
+          "ar": "الحي البرتغالي مازاغان — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-42",
+      "city": "el-jadida",
+      "category": "Monuments",
+      "name": {
+        "fr": "Phare de Sidi Bouafi",
+        "en": "Sidi Bouafi Lighthouse",
+        "ar": "منارة سيدي بوافي"
+      },
+      "description": {
+        "fr": "Phare maritime érigé au début du XXe siècle sur la côte d'El Jadida, veillant sur l'entrée du port et les falaises.",
+        "en": "Early 20th-century coastal lighthouse rising above El Jadida's shoreline and harbor entrance.",
+        "ar": "منارة بحرية شُيدت مطلع القرن العشرين على ساحل الجديدة وتطل على مدخل الميناء."
+      },
+      "lat": 33.2502,
+      "lng": -8.5169,
+      "price": 0,
+      "duration": 45,
+      "hours": "10:00–19:00",
+      "popularity": 74,
+      "images": [
+        "/images/places/place-42-a.webp",
+        "/images/places/place-42-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Phare de Sidi Bouafi — vue principale",
+          "en": "Sidi Bouafi Lighthouse — main view",
+          "ar": "منارة سيدي بوافي — المنظر الرئيسي"
+        },
+        {
+          "fr": "Phare de Sidi Bouafi — détail du site",
+          "en": "Sidi Bouafi Lighthouse — site detail",
+          "ar": "منارة سيدي بوافي — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-43",
+      "city": "ifrane",
+      "category": "Monuments",
+      "name": {
+        "fr": "Lion d'Ifrane",
+        "en": "Lion of Ifrane",
+        "ar": "أسد إفران"
+      },
+      "description": {
+        "fr": "Sculpture emblématique taillée dans la pierre en hommage au lion de l'Atlas, au centre des jardins d'Ifrane.",
+        "en": "Iconic stone sculpture carved in tribute to the extinct Atlas lion at the heart of Ifrane's gardens.",
+        "ar": "تمثال حجري شهير نُحت تكريمًا لأسد الأطلس في قلب حدائق مدينة إفران."
+      },
+      "lat": 33.5262,
+      "lng": -5.1112,
+      "price": 0,
+      "duration": 30,
+      "hours": "10:00–19:00",
+      "popularity": 72,
+      "images": [
+        "/images/places/place-43-a.webp",
+        "/images/places/place-43-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Lion d'Ifrane — vue principale",
+          "en": "Lion of Ifrane — main view",
+          "ar": "أسد إفران — المنظر الرئيسي"
+        },
+        {
+          "fr": "Lion d'Ifrane — détail du site",
+          "en": "Lion of Ifrane — site detail",
+          "ar": "أسد إفران — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-44",
+      "city": "ifrane",
+      "category": "Activities",
+      "name": {
+        "fr": "Forêt de cèdres d'Azrou",
+        "en": "Azrou Cedar Forest",
+        "ar": "غابة أرز أزرو"
+      },
+      "description": {
+        "fr": "Vaste cédraie millénaire du Moyen Atlas où vivent les macaques de Barbarie parmi les cèdres centenaires.",
+        "en": "Ancient Middle Atlas cedar forest famous for century-old trees and wild Barbary macaques.",
+        "ar": "غابة أرز عريقة في الأطلس المتوسط تشتهر بأشجارها المعمرة وبقردة المكاك البربري."
+      },
+      "lat": 33.4184,
+      "lng": -5.1801,
+      "price": 0,
+      "duration": 90,
+      "hours": "10:00–19:00",
+      "popularity": 71,
+      "images": [
+        "/images/places/place-44-a.webp",
+        "/images/places/place-44-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Forêt de cèdres d'Azrou — vue principale",
+          "en": "Azrou Cedar Forest — main view",
+          "ar": "غابة أرز أزرو — المنظر الرئيسي"
+        },
+        {
+          "fr": "Forêt de cèdres d'Azrou — détail du site",
+          "en": "Azrou Cedar Forest — site detail",
+          "ar": "غابة أرز أزرو — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-45",
+      "city": "ifrane",
+      "category": "Activities",
+      "name": {
+        "fr": "Sources d'Ain Vittel",
+        "en": "Ain Vittel Springs",
+        "ar": "شلالات عين فيتال"
+      },
+      "description": {
+        "fr": "Sentier ombragé longeant des cascades fraîches, ruisseaux et sous-bois à la lisière d'Ifrane.",
+        "en": "Shaded valley trail following cool mountain waterfalls, clear streams, and woodland clearings outside Ifrane.",
+        "ar": "مسار طبيعي ظليل يمتد بمحاذاة الشلالات العذبة والجداول المائية على أطراف إفران."
+      },
+      "lat": 33.5416,
+      "lng": -5.1137,
+      "price": 0,
+      "duration": 60,
+      "hours": "09:00–18:00",
+      "popularity": 69,
+      "images": [
+        "/images/places/place-45-a.webp",
+        "/images/places/place-45-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Sources d'Ain Vittel — vue principale",
+          "en": "Ain Vittel Springs — main view",
+          "ar": "شلالات عين فيتال — المنظر الرئيسي"
+        },
+        {
+          "fr": "Sources d'Ain Vittel — détail du site",
+          "en": "Ain Vittel Springs — site detail",
+          "ar": "شلالات عين فيتال — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-46",
+      "city": "chefchaouen",
+      "category": "Activities",
+      "name": {
+        "fr": "Cascade de Ras El Maa",
+        "en": "Ras El Maa Waterfall",
+        "ar": "شلال رأس الماء"
+      },
+      "description": {
+        "fr": "Source de montagne à la sortie est de Chefchaouen où les cascades rafraîchissent lavoirs traditionnels et terrasses.",
+        "en": "Mountain spring at Chefchaouen's eastern gate where cool cascades flow past stone wash houses and shaded cafés.",
+        "ar": "منبع مائي جبلي عند المدخل الشرقي لشفشاون تتدفق فيه الشلالات قرب المغاسل التقليدية والمقاهي."
+      },
+      "lat": 35.1699,
+      "lng": -5.2573,
+      "price": 0,
+      "duration": 45,
+      "hours": "10:00–19:00",
+      "popularity": 68,
+      "images": [
+        "/images/places/place-46-a.webp",
+        "/images/places/place-46-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Cascade de Ras El Maa — vue principale",
+          "en": "Ras El Maa Waterfall — main view",
+          "ar": "شلال رأس الماء — المنظر الرئيسي"
+        },
+        {
+          "fr": "Cascade de Ras El Maa — détail du site",
+          "en": "Ras El Maa Waterfall — site detail",
+          "ar": "شلال رأس الماء — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-47",
+      "city": "casablanca",
+      "category": "Neighborhoods",
+      "name": {
+        "fr": "Quartier des Habous",
+        "en": "Habous Quarter",
+        "ar": "حي الأحباس"
+      },
+      "description": {
+        "fr": "Nouvelle médina conçue dans les années 1920 autour d'arcades en pierre, librairies, pâtisseries et la Mahkama du Pacha.",
+        "en": "1920s planned medina known for stone arcades, traditional bakeries, bookshops, and the ornate Mahkama du Pacha.",
+        "ar": "مدينة عتيقة حديثة أُنشئت في عشرينيات القرن الماضي بأقواسها الحجرية ومكتباتها ومبنى محكمة الباشا."
+      },
+      "lat": 33.5784,
+      "lng": -7.6064,
+      "price": 0,
+      "duration": 75,
+      "hours": "10:00–19:00",
+      "popularity": 66,
+      "images": [
+        "/images/places/place-47-a.webp",
+        "/images/places/place-47-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Quartier des Habous — vue principale",
+          "en": "Habous Quarter — main view",
+          "ar": "حي الأحباس — المنظر الرئيسي"
+        },
+        {
+          "fr": "Quartier des Habous — détail du site",
+          "en": "Habous Quarter — site detail",
+          "ar": "حي الأحباس — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-48",
+      "city": "rabat",
+      "category": "Monuments",
+      "name": {
+        "fr": "Nécropole du Chellah",
+        "en": "Chellah Necropolis",
+        "ar": "موقع شالة الأثري"
+      },
+      "description": {
+        "fr": "Site archéologique réunissant vestiges romains de Sala Colonia, tombeaux mérinides et jardins peuplés de cigognes.",
+        "en": "Archaeological site uniting Roman ruins of Sala Colonia, Marinid tombs, and stork-inhabited gardens.",
+        "ar": "موقع أثري يجمع بين أطلال سالا كولونيا الرومانية والأضرحة المرينية والحدائق التي تسكنها طيور اللقلق."
+      },
+      "lat": 34.0068,
+      "lng": -6.8203,
+      "price": 70,
+      "duration": 75,
+      "hours": "10:00–19:00",
+      "popularity": 65,
+      "images": [
+        "/images/places/place-48-a.webp",
+        "/images/places/place-48-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Nécropole du Chellah — vue principale",
+          "en": "Chellah Necropolis — main view",
+          "ar": "موقع شالة الأثري — المنظر الرئيسي"
+        },
+        {
+          "fr": "Nécropole du Chellah — détail du site",
+          "en": "Chellah Necropolis — site detail",
+          "ar": "موقع شالة الأثري — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-49",
+      "city": "meknes",
+      "category": "Monuments",
+      "name": {
+        "fr": "Site antique de Volubilis",
+        "en": "Volubilis Roman Ruins",
+        "ar": "الموقع الأثري وليلي"
+      },
+      "description": {
+        "fr": "Ancienne cité romaine classée à l'UNESCO près de Meknès, réputée pour son arc de triomphe et ses mosaïques conservées.",
+        "en": "UNESCO-listed Roman city near Meknès noted for its triumphal arch, basilica ruins, and preserved floor mosaics.",
+        "ar": "مدينة رومانية قديمة مصنفة ضمن التراث العالمي قرب مكناس، تشتهر بقوس النصر ولوحات الفسيفساء."
+      },
+      "lat": 34.0734,
+      "lng": -5.5544,
+      "price": 70,
+      "duration": 120,
+      "hours": "09:00–18:00",
+      "popularity": 63,
+      "images": [
+        "/images/places/place-49-a.webp",
+        "/images/places/place-49-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Site antique de Volubilis — vue principale",
+          "en": "Volubilis Roman Ruins — main view",
+          "ar": "الموقع الأثري وليلي — المنظر الرئيسي"
+        },
+        {
+          "fr": "Site antique de Volubilis — détail du site",
+          "en": "Volubilis Roman Ruins — site detail",
+          "ar": "الموقع الأثري وليلي — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-50",
+      "city": "tangier",
+      "category": "Activities",
+      "name": {
+        "fr": "Grottes d'Hercule",
+        "en": "Hercules Caves",
+        "ar": "مغارة هرقل"
+      },
+      "description": {
+        "fr": "Cavité calcaire ouverte sur l'océan Atlantique au cap Spartel, célèbre pour sa fenêtre naturelle découpée sur la mer.",
+        "en": "Limestone sea cave at Cape Spartel famous for its natural rock opening overlooking the Atlantic Ocean.",
+        "ar": "مغارة طبيعية مطلة على المحيط الأطلسي عند رأس سبارتيل، تشتهر بفتحتها الصخرية المطلة على البحر."
+      },
+      "lat": 35.7603,
+      "lng": -5.939,
+      "price": 60,
+      "duration": 60,
+      "hours": "10:00–19:00",
+      "popularity": 62,
+      "images": [
+        "/images/places/place-50-a.webp",
+        "/images/places/place-50-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Grottes d'Hercule — vue principale",
+          "en": "Hercules Caves — main view",
+          "ar": "مغارة هرقل — المنظر الرئيسي"
+        },
+        {
+          "fr": "Grottes d'Hercule — détail du site",
+          "en": "Hercules Caves — site detail",
+          "ar": "مغارة هرقل — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-51",
+      "city": "tiznit",
+      "category": "Activities",
+      "name": {
+        "fr": "Plage d'Aglou",
+        "en": "Aglou Beach",
+        "ar": "شاطئ أكلو"
+      },
+      "description": {
+        "fr": "Grande plage atlantique à quinze kilomètres de Tiznit, connue pour ses falaises sculptées, ses barques et son front de mer paisible.",
+        "en": "Expansive Atlantic beach fifteen kilometers from Tiznit, known for dramatic coastal cliffs, fishing boats, and quiet promenades.",
+        "ar": "شاطئ أطلسي واسع يبعد خمسة عشر كيلومترًا عن تيزنيت، يشتهر بجروفه الصخرية وقوارب الصيد وكورنيشه الهادئ."
+      },
+      "lat": 29.8058,
+      "lng": -9.8253,
+      "price": 0,
+      "duration": 120,
+      "hours": "10:00–19:00",
+      "popularity": 60,
+      "images": [
+        "/images/places/place-51-a.webp",
+        "/images/places/place-51-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Plage d'Aglou — vue principale",
+          "en": "Aglou Beach — main view",
+          "ar": "شاطئ أكلو — المنظر الرئيسي"
+        },
+        {
+          "fr": "Plage d'Aglou — détail du site",
+          "en": "Aglou Beach — site detail",
+          "ar": "شاطئ أكلو — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-52",
+      "city": "tiznit",
+      "category": "Neighborhoods",
+      "name": {
+        "fr": "Remparts & Médina de Tiznit",
+        "en": "Tiznit Ramparts & Medina",
+        "ar": "أسوار والمدينة العتيقة لتيزنيت"
+      },
+      "description": {
+        "fr": "Enceinte en pisé rouge percée de portes monumentales entourant les ruelles anciennes et placettes du vieux Tiznit.",
+        "en": "Red-earth ramparts punctuated by historic gates framing the quiet alleys and squares of old Tiznit.",
+        "ar": "أسوار طينية حمراء تتخللها أبواب تاريخية تحيط بأزقة وساحات المدينة العتيقة بتيزنيت."
+      },
+      "lat": 29.6974,
+      "lng": -9.7316,
+      "price": 0,
+      "duration": 75,
+      "hours": "10:00–19:00",
+      "popularity": 59,
+      "images": [
+        "/images/places/place-52-a.webp",
+        "/images/places/place-52-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Remparts & Médina de Tiznit — vue principale",
+          "en": "Tiznit Ramparts & Medina — main view",
+          "ar": "أسوار والمدينة العتيقة لتيزنيت — المنظر الرئيسي"
+        },
+        {
+          "fr": "Remparts & Médina de Tiznit — détail du site",
+          "en": "Tiznit Ramparts & Medina — site detail",
+          "ar": "أسوار والمدينة العتيقة لتيزنيت — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-53",
+      "city": "tiznit",
+      "category": "Neighborhoods",
+      "name": {
+        "fr": "Place El Mechouar",
+        "en": "El Mechouar Square",
+        "ar": "ساحة المشور بتيزنيت"
+      },
+      "description": {
+        "fr": "Grande esplanade au cœur de Tiznit bordée d'arcades, de jardins ombragés et de terrasses de thé.",
+        "en": "Central plaza in Tiznit bordered by traditional arcades, palm gardens, and sunlit tea cafés.",
+        "ar": "الساحة الرئيسية في قلب تيزنيت، تحيط بها الأقواس والحدائق الظليلة ومقاهي الشاي."
+      },
+      "lat": 29.6989,
+      "lng": -9.7339,
+      "price": 0,
+      "duration": 45,
+      "hours": "09:00–18:00",
+      "popularity": 57,
+      "images": [
+        "/images/places/place-53-a.webp",
+        "/images/places/place-53-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Place El Mechouar — vue principale",
+          "en": "El Mechouar Square — main view",
+          "ar": "ساحة المشور بتيزنيت — المنظر الرئيسي"
+        },
+        {
+          "fr": "Place El Mechouar — détail du site",
+          "en": "El Mechouar Square — site detail",
+          "ar": "ساحة المشور بتيزنيت — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-54",
+      "city": "tiznit",
+      "category": "Neighborhoods",
+      "name": {
+        "fr": "Souk de l'Argent",
+        "en": "Silver Artisans Souk",
+        "ar": "سوق الفضة بتيزنيت"
+      },
+      "description": {
+        "fr": "Marché couvert renommé pour le travail traditionnel des bijoux amazighs en argent filigrané et émaillé.",
+        "en": "Covered craft market renowned for traditional Amazigh silverwork, filigree bracelets, and fibulae.",
+        "ar": "سوق تقليدي مشهور بصياغة الحلي الأمازيغية الفضية والنقوش الدقيقة."
+      },
+      "lat": 29.6982,
+      "lng": -9.7327,
+      "price": 0,
+      "duration": 60,
+      "hours": "10:00–19:00",
+      "popularity": 56,
+      "images": [
+        "/images/places/place-54-a.webp",
+        "/images/places/place-54-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Souk de l'Argent — vue principale",
+          "en": "Silver Artisans Souk — main view",
+          "ar": "سوق الفضة بتيزنيت — المنظر الرئيسي"
+        },
+        {
+          "fr": "Souk de l'Argent — détail du site",
+          "en": "Silver Artisans Souk — site detail",
+          "ar": "سوق الفضة بتيزنيت — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-55",
+      "city": "al-hoceima",
+      "category": "Activities",
+      "name": {
+        "fr": "Plage Quemado",
+        "en": "Quemado Beach",
+        "ar": "شاطئ كيمادو"
+      },
+      "description": {
+        "fr": "Anse de sable doré abritée par les falaises d'Al Hoceïma face à une eau claire et calme de la Méditerranée.",
+        "en": "Sheltered golden-sand cove beneath Al Hoceïma's dramatic cliffs overlooking clear Mediterranean waters.",
+        "ar": "خليج رملي ذهبي محمي بمنحدرات الحسيمة يطل على مياه البحر الأبيض المتوسط الصافية."
+      },
+      "lat": 35.2469,
+      "lng": -3.9278,
+      "price": 0,
+      "duration": 120,
+      "hours": "10:00–19:00",
+      "popularity": 54,
+      "images": [
+        "/images/places/place-55-a.webp",
+        "/images/places/place-55-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Plage Quemado — vue principale",
+          "en": "Quemado Beach — main view",
+          "ar": "شاطئ كيمادو — المنظر الرئيسي"
+        },
+        {
+          "fr": "Plage Quemado — détail du site",
+          "en": "Quemado Beach — site detail",
+          "ar": "شاطئ كيمادو — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-56",
+      "city": "al-hoceima",
+      "category": "Activities",
+      "name": {
+        "fr": "Parc National d'Al Hoceïma",
+        "en": "Al Hoceïma National Park",
+        "ar": "المنتزه الوطني للحسيمة"
+      },
+      "description": {
+        "fr": "Réserve côtière et marine protégeant criques sauvages, sentiers rifains et falaises plongeant dans la mer.",
+        "en": "Coastal and marine reserve protecting rugged Rif headlands, hiking trails, and secluded coves.",
+        "ar": "محمية ساحلية وبحرية تحفظ الخلجان البرية والمسارات الجبلية بالريف."
+      },
+      "lat": 35.2083,
+      "lng": -4.0833,
+      "price": 0,
+      "duration": 150,
+      "hours": "10:00–19:00",
+      "popularity": 53,
+      "images": [
+        "/images/places/place-56-a.webp",
+        "/images/places/place-56-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Parc National d'Al Hoceïma — vue principale",
+          "en": "Al Hoceïma National Park — main view",
+          "ar": "المنتزه الوطني للحسيمة — المنظر الرئيسي"
+        },
+        {
+          "fr": "Parc National d'Al Hoceïma — détail du site",
+          "en": "Al Hoceïma National Park — site detail",
+          "ar": "المنتزه الوطني للحسيمة — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-57",
+      "city": "al-hoceima",
+      "category": "Activities",
+      "name": {
+        "fr": "Baie de Cala Iris",
+        "en": "Cala Iris Bay",
+        "ar": "خليج كالا إيريس"
+      },
+      "description": {
+        "fr": "Baie méditerranéenne paisible ponctuée d'îlots rocheux et de barques colorées à l'ouest d'Al Hoceïma.",
+        "en": "Tranquil Mediterranean bay dotted with rocky islets and colorful fishing boats west of Al Hoceïma.",
+        "ar": "خليج متوسطي هادئ تتناثر فيه الجزر الصخرية وقوارب الصيد غرب الحسيمة."
+      },
+      "lat": 35.146,
+      "lng": -4.364,
+      "price": 0,
+      "duration": 90,
+      "hours": "09:00–18:00",
+      "popularity": 51,
+      "images": [
+        "/images/places/place-57-a.webp",
+        "/images/places/place-57-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Baie de Cala Iris — vue principale",
+          "en": "Cala Iris Bay — main view",
+          "ar": "خليج كالا إيريس — المنظر الرئيسي"
+        },
+        {
+          "fr": "Baie de Cala Iris — détail du site",
+          "en": "Cala Iris Bay — site detail",
+          "ar": "خليج كالا إيريس — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-58",
+      "city": "taroudant",
+      "category": "Monuments",
+      "name": {
+        "fr": "Remparts de Taroudant",
+        "en": "Taroudant Ramparts",
+        "ar": "أسوار تارودانت"
+      },
+      "description": {
+        "fr": "Murailles saadiennes du XVIe siècle flanquées de bastions crénelés ceinturant entièrement la médina.",
+        "en": "16th-century Saadian rammed-earth city walls reinforced by crenellated bastions circling the entire medina.",
+        "ar": "أسوار سعدية من القرن السادس عشر مدعمة بأبراج دفاعية تحيط بالمدينة العتيقة كاملة."
+      },
+      "lat": 30.4712,
+      "lng": -8.8768,
+      "price": 0,
+      "duration": 60,
+      "hours": "10:00–19:00",
+      "popularity": 50,
+      "images": [
+        "/images/places/place-58-a.webp",
+        "/images/places/place-58-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Remparts de Taroudant — vue principale",
+          "en": "Taroudant Ramparts — main view",
+          "ar": "أسوار تارودانت — المنظر الرئيسي"
+        },
+        {
+          "fr": "Remparts de Taroudant — détail du site",
+          "en": "Taroudant Ramparts — site detail",
+          "ar": "أسوار تارودانت — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-59",
+      "city": "taroudant",
+      "category": "Food",
+      "name": {
+        "fr": "Place Assarag & Souks",
+        "en": "Assarag Square & Souks",
+        "ar": "ساحة أسراك والأسواق"
+      },
+      "description": {
+        "fr": "Carrefour vivant de Taroudant où l'on découvre épices du Souss, babouches, huile d'argan et spécialités locales.",
+        "en": "Lively heart of Taroudant where visitors browse Souss spices, leatherwork, argan oil, and local street food.",
+        "ar": "القلب النابض لتارودانت حيث تتنوع متاجر التوابل والجلد وزيت الأركان والمأكولات المحلية."
+      },
+      "lat": 30.4701,
+      "lng": -8.878,
+      "price": 40,
+      "duration": 75,
+      "hours": "10:00–19:00",
+      "popularity": 48,
+      "images": [
+        "/images/places/place-59-a.webp",
+        "/images/places/place-59-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Place Assarag & Souks — vue principale",
+          "en": "Assarag Square & Souks — main view",
+          "ar": "ساحة أسراك والأسواق — المنظر الرئيسي"
+        },
+        {
+          "fr": "Place Assarag & Souks — détail du site",
+          "en": "Assarag Square & Souks — site detail",
+          "ar": "ساحة أسراك والأسواق — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-60",
+      "city": "taroudant",
+      "category": "Activities",
+      "name": {
+        "fr": "Oasis de Tiout",
+        "en": "Tiout Oasis & Kasbah",
+        "ar": "واحة وقصبة تيوت"
+      },
+      "description": {
+        "fr": "Palmeraie verdoyante irriguée par d'anciens canaux au pied de l'Anti-Atlas, dominée par sa kasbah perchée.",
+        "en": "Lush date-palm oasis fed by traditional irrigation channels at the foot of the Anti-Atlas beneath a hilltop kasbah.",
+        "ar": "واحة نخيل خضراء ترويها السواقي التقليدية عند سفح الأطلس الصغير وتطل عليها قصبة مرتفعة."
+      },
+      "lat": 30.3886,
+      "lng": -8.7014,
+      "price": 20,
+      "duration": 120,
+      "hours": "10:00–19:00",
+      "popularity": 47,
+      "images": [
+        "/images/places/place-60-a.webp",
+        "/images/places/place-60-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Oasis de Tiout — vue principale",
+          "en": "Tiout Oasis & Kasbah — main view",
+          "ar": "واحة وقصبة تيوت — المنظر الرئيسي"
+        },
+        {
+          "fr": "Oasis de Tiout — détail du site",
+          "en": "Tiout Oasis & Kasbah — site detail",
+          "ar": "واحة وقصبة تيوت — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-61",
+      "city": "asilah",
+      "category": "Neighborhoods",
+      "name": {
+        "fr": "Médina & Fresques d'Asilah",
+        "en": "Asilah Medina & Murals",
+        "ar": "المدينة العتيقة وجداريات أصيلة"
+      },
+      "description": {
+        "fr": "Ruelles blanches aux volets bleus et verts ornées chaque été de grandes peintures murales d'artistes internationaux.",
+        "en": "Whitewashed lanes with blue and green shutters painted each summer with vivid murals by international artists.",
+        "ar": "أزقة بيضاء بنوافذ زرقاء وخضراء تتزين كل صيف بجداريات فنية عالمية."
+      },
+      "lat": 35.4658,
+      "lng": -6.0365,
+      "price": 0,
+      "duration": 90,
+      "hours": "09:00–18:00",
+      "popularity": 45,
+      "images": [
+        "/images/places/place-61-a.webp",
+        "/images/places/place-61-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Médina & Fresques d'Asilah — vue principale",
+          "en": "Asilah Medina & Murals — main view",
+          "ar": "المدينة العتيقة وجداريات أصيلة — المنظر الرئيسي"
+        },
+        {
+          "fr": "Médina & Fresques d'Asilah — détail du site",
+          "en": "Asilah Medina & Murals — site detail",
+          "ar": "المدينة العتيقة وجداريات أصيلة — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-62",
+      "city": "asilah",
+      "category": "Monuments",
+      "name": {
+        "fr": "Borj Al-Kamra & Remparts",
+        "en": "Al-Kamra Tower & Sea Walls",
+        "ar": "برج الكمرة وأسوار أصيلة"
+      },
+      "description": {
+        "fr": "Bastion portugais face à l'océan Atlantique offrant une promenade panoramique sur les vagues et le coucher du soleil.",
+        "en": "Portuguese coastal tower overlooking the Atlantic waves with a sweeping sunset promenade along the sea walls.",
+        "ar": "برج برتغالي يطل على المحيط الأطلسي ويوفر ممشى بانوراميًا رائعًا عند غروب الشمس."
+      },
+      "lat": 35.4666,
+      "lng": -6.0383,
+      "price": 0,
+      "duration": 60,
+      "hours": "10:00–19:00",
+      "popularity": 44,
+      "images": [
+        "/images/places/place-62-a.webp",
+        "/images/places/place-62-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Borj Al-Kamra & Remparts — vue principale",
+          "en": "Al-Kamra Tower & Sea Walls — main view",
+          "ar": "برج الكمرة وأسوار أصيلة — المنظر الرئيسي"
+        },
+        {
+          "fr": "Borj Al-Kamra & Remparts — détail du site",
+          "en": "Al-Kamra Tower & Sea Walls — site detail",
+          "ar": "برج الكمرة وأسوار أصيلة — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-63",
+      "city": "asilah",
+      "category": "Activities",
+      "name": {
+        "fr": "Plage de Rmilat (Grottes)",
+        "en": "Asilah Caves Beach",
+        "ar": "شاطئ المغارات بأصيلة"
+      },
+      "description": {
+        "fr": "Vaste plage sauvage au sud d'Asilah bordée de falaises sculptées par la marée et accessibles à pied.",
+        "en": "Sweeping wild beach south of Asilah framed by tide-carved rock cliffs and coastal trails.",
+        "ar": "شاطئ طبيعي واسع جنوب أصيلة تحيط به الجروف الصخرية المنحوتة بالأمواج."
+      },
+      "lat": 35.424,
+      "lng": -6.053,
+      "price": 0,
+      "duration": 90,
+      "hours": "10:00–19:00",
+      "popularity": 42,
+      "images": [
+        "/images/places/place-63-a.webp",
+        "/images/places/place-63-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Plage de Rmilat (Grottes) — vue principale",
+          "en": "Asilah Caves Beach — main view",
+          "ar": "شاطئ المغارات بأصيلة — المنظر الرئيسي"
+        },
+        {
+          "fr": "Plage de Rmilat (Grottes) — détail du site",
+          "en": "Asilah Caves Beach — site detail",
+          "ar": "شاطئ المغارات بأصيلة — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-64",
+      "city": "oujda",
+      "category": "Neighborhoods",
+      "name": {
+        "fr": "Médina & Bab Sidi Abdelwahab",
+        "en": "Oujda Medina & Bab Sidi Abdelwahab",
+        "ar": "المدينة العتيقة وباب سيدي عبد الوهاب"
+      },
+      "description": {
+        "fr": "Cœur historique millénaire d'Oujda franchi par sa porte emblématique menant aux souks couverts.",
+        "en": "Thousand-year-old medina of Oujda entered through its signature gateway opening onto bustling covered souks.",
+        "ar": "القلب التاريخي العريق لوجدة وتُدخله عبر بابه الشهير المؤدي إلى الأسواق التقليدية."
+      },
+      "lat": 34.682,
+      "lng": -1.912,
+      "price": 0,
+      "duration": 75,
+      "hours": "10:00–19:00",
+      "popularity": 41,
+      "images": [
+        "/images/places/place-64-a.webp",
+        "/images/places/place-64-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Médina & Bab Sidi Abdelwahab — vue principale",
+          "en": "Oujda Medina & Bab Sidi Abdelwahab — main view",
+          "ar": "المدينة العتيقة وباب سيدي عبد الوهاب — المنظر الرئيسي"
+        },
+        {
+          "fr": "Médina & Bab Sidi Abdelwahab — détail du site",
+          "en": "Oujda Medina & Bab Sidi Abdelwahab — site detail",
+          "ar": "المدينة العتيقة وباب سيدي عبد الوهاب — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-65",
+      "city": "oujda",
+      "category": "Museums",
+      "name": {
+        "fr": "Parc Lalla Meriem & Dar Sebti",
+        "en": "Lalla Meriem Park & Dar Sebti",
+        "ar": "منتزه للا مريم ودار السبتي"
+      },
+      "description": {
+        "fr": "Grand parc arboré au centre d'Oujda jouxtant le palais Dar Sebti, haut lieu de la musique gharnati.",
+        "en": "Leafy central city park in Oujda adjoining the Dar Sebti palace cultural center, home to Andalusian Gharnati heritage.",
+        "ar": "منتزه حضري واسع وسط وجدة يجاور قصر دار السبتي المخصص للتراث الأندلسي والغرناطي."
+      },
+      "lat": 34.6805,
+      "lng": -1.9035,
+      "price": 0,
+      "duration": 60,
+      "hours": "09:00–18:00",
+      "popularity": 39,
+      "images": [
+        "/images/places/place-65-a.webp",
+        "/images/places/place-65-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Parc Lalla Meriem & Dar Sebti — vue principale",
+          "en": "Lalla Meriem Park & Dar Sebti — main view",
+          "ar": "منتزه للا مريم ودار السبتي — المنظر الرئيسي"
+        },
+        {
+          "fr": "Parc Lalla Meriem & Dar Sebti — détail du site",
+          "en": "Lalla Meriem Park & Dar Sebti — site detail",
+          "ar": "منتزه للا مريم ودار السبتي — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-66",
+      "city": "oujda",
+      "category": "Activities",
+      "name": {
+        "fr": "Gorges de Zegzel",
+        "en": "Zegzel Gorges",
+        "ar": "مضائق زكزل"
+      },
+      "description": {
+        "fr": "Vallée verdoyante des monts des Béni Snassen réputée pour ses vergers de néfliers, ruisseaux et la grotte du Chameau.",
+        "en": "Lush mountain valley in the Béni Snassen range known for loquat orchards, clear streams, and Camel Cave.",
+        "ar": "وادي أخضر في جبال بني يزناسن يشتهر ببساتينه وجداوله المائية ومغارة الجمل."
+      },
+      "lat": 34.8325,
+      "lng": -2.352,
+      "price": 0,
+      "duration": 120,
+      "hours": "10:00–19:00",
+      "popularity": 38,
+      "images": [
+        "/images/places/place-66-a.webp",
+        "/images/places/place-66-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Gorges de Zegzel — vue principale",
+          "en": "Zegzel Gorges — main view",
+          "ar": "مضائق زكزل — المنظر الرئيسي"
+        },
+        {
+          "fr": "Gorges de Zegzel — détail du site",
+          "en": "Zegzel Gorges — site detail",
+          "ar": "مضائق زكزل — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-67",
+      "city": "ouarzazate",
+      "category": "Activities",
+      "name": {
+        "fr": "Gorges du Todra",
+        "en": "Todra Gorges",
+        "ar": "مضائق تودغى"
+      },
+      "description": {
+        "fr": "Canyon spectaculaire aux parois calcaires hautes de 300 mètres traversé par une rivière cristalline dans la région de Tinghir.",
+        "en": "Dramatic limestone canyon with 300-meter vertical walls carved by a crystal-clear river near Tinghir.",
+        "ar": "مضيق صخري مهيب يصل ارتفاع جدرانه إلى ٣٠٠ متر يشقه نهر صافٍ بمنطقة تنغير."
+      },
+      "lat": 31.588,
+      "lng": -5.596,
+      "price": 0,
+      "duration": 120,
+      "hours": "10:00–19:00",
+      "popularity": 36,
+      "images": [
+        "/images/places/place-67-a.webp",
+        "/images/places/place-67-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Gorges du Todra — vue principale",
+          "en": "Todra Gorges — main view",
+          "ar": "مضائق تودغى — المنظر الرئيسي"
+        },
+        {
+          "fr": "Gorges du Todra — détail du site",
+          "en": "Todra Gorges — site detail",
+          "ar": "مضائق تودغى — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-68",
+      "city": "ouarzazate",
+      "category": "Activities",
+      "name": {
+        "fr": "Vallée du Dadès",
+        "en": "Dadès Valley & Gorges",
+        "ar": "وادي ومضائق دادس"
+      },
+      "description": {
+        "fr": "Route panoramique serpentant entre falaises rouges, kasbahs en pisé et la vallée des roses de Kelaat M'Gouna.",
+        "en": "Scenic highland road winding past crimson rock formations, earthen kasbahs, and the rose-growing valley of Kelaat M'Gouna.",
+        "ar": "طريق جبلي بانورامي يمتد بين الصخور الحمراء والقصبات الطينية ووادي الورود بقلعة مكونة."
+      },
+      "lat": 31.529,
+      "lng": -5.922,
+      "price": 0,
+      "duration": 150,
+      "hours": "10:00–19:00",
+      "popularity": 35,
+      "images": [
+        "/images/places/place-68-a.webp",
+        "/images/places/place-68-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Vallée du Dadès — vue principale",
+          "en": "Dadès Valley & Gorges — main view",
+          "ar": "وادي ومضائق دادس — المنظر الرئيسي"
+        },
+        {
+          "fr": "Vallée du Dadès — détail du site",
+          "en": "Dadès Valley & Gorges — site detail",
+          "ar": "وادي ومضائق دادس — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-69",
+      "city": "marrakech",
+      "category": "Monuments",
+      "name": {
+        "fr": "Tombeaux Saadiens",
+        "en": "Saadian Tombs",
+        "ar": "قبور السعديين"
+      },
+      "description": {
+        "fr": "Nécropole royale du XVIe siècle ornée de colonnes de marbre de Carrare, d'arcades en stuc et de coupoles dorées.",
+        "en": "16th-century royal necropolis adorned with Carrara marble columns, carved stucco arches, and gilded cedar domes.",
+        "ar": "ضريح ملكي من القرن السادس عشر يزدان بأعمدة رخام كرارا وأقواس الجبس المنحوت والقباب المذهبة."
+      },
+      "lat": 31.6177,
+      "lng": -7.9888,
+      "price": 70,
+      "duration": 60,
+      "hours": "09:00–18:00",
+      "popularity": 33,
+      "images": [
+        "/images/places/place-69-a.webp",
+        "/images/places/place-69-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Tombeaux Saadiens — vue principale",
+          "en": "Saadian Tombs — main view",
+          "ar": "قبور السعديين — المنظر الرئيسي"
+        },
+        {
+          "fr": "Tombeaux Saadiens — détail du site",
+          "en": "Saadian Tombs — site detail",
+          "ar": "قبور السعديين — تفاصيل الموقع"
+        }
+      ]
+    },
+    {
+      "id": "place-70",
+      "city": "fes",
+      "category": "Activities",
+      "name": {
+        "fr": "Jardin Jnan Sbil",
+        "en": "Jnan Sbil Gardens",
+        "ar": "حدائق جنان السبيل"
+      },
+      "description": {
+        "fr": "Jardin historique du XVIIIe siècle reliant Fès el-Bali à Fès el-Jdid entre bassins, bambouseraies et noria.",
+        "en": "18th-century historic garden linking Fès el-Bali and Fès el-Jdid with tranquil fountains, bamboo groves, and waterwheels.",
+        "ar": "حديقة تاريخية من القرن الثامن عشر تربط فاس البالي بفاس الجديد بين النافورات وأشجار الخيزران والناعورة."
+      },
+      "lat": 34.0603,
+      "lng": -4.9873,
+      "price": 0,
+      "duration": 60,
+      "hours": "10:00–19:00",
+      "popularity": 32,
+      "images": [
+        "/images/places/place-70-a.webp",
+        "/images/places/place-70-b.webp"
+      ],
+      "imageAlts": [
+        {
+          "fr": "Jardin Jnan Sbil — vue principale",
+          "en": "Jnan Sbil Gardens — main view",
+          "ar": "حدائق جنان السبيل — المنظر الرئيسي"
+        },
+        {
+          "fr": "Jardin Jnan Sbil — détail du site",
+          "en": "Jnan Sbil Gardens — site detail",
+          "ar": "حدائق جنان السبيل — تفاصيل الموقع"
+        }
+      ]
+    }
+  ]
+}

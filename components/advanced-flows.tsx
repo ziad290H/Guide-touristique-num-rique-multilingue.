@@ -10,6 +10,15 @@ import { categoryNames, featureCopy } from "@/lib/feature-copy"
 import { haversineKm, nearestNeighborRoute, summarizeRoute } from "@/lib/itinerary.mjs"
 import { formatDistance, googleDirectionsUrl, wazeUrl } from "@/lib/geo.mjs"
 import { readStored, removeStored, writeStored } from "@/lib/storage"
+import {
+  deleteItineraryFromBackend,
+  fetchContributionsFromBackend,
+  fetchItinerariesFromBackend,
+  moderateContributionInBackend,
+  renameItineraryInBackend,
+  saveItineraryToBackend,
+  submitContributionToBackend,
+} from "@/lib/backend-client"
 import { useTranslations } from "next-intl"
 import { Listbox } from "./ui/listbox"
 import { Dialog } from "./ui/primitives"
@@ -47,7 +56,15 @@ function readContributions(): Contribution[] {
 function writeContributions(items: Contribution[]) { writeStored(STORE_KEY, items) }
 function useContributions() {
   const [items, setItems] = useState<Contribution[]>([])
-  useEffect(() => setItems(readContributions()), [])
+  useEffect(() => {
+    setItems(readContributions())
+    void fetchContributionsFromBackend<Contribution>().then((remote) => {
+      if (remote && remote.length > 0) {
+        setItems(remote)
+        writeContributions(remote)
+      }
+    })
+  }, [])
   const update = (next: Contribution[]) => { setItems(next); writeContributions(next) }
   return [items, update] as const
 }
@@ -68,7 +85,15 @@ export function ItineraryPlanner({ t, locale, initialPlaceId }: { t: Record<stri
   const [saved, setSaved] = useState(false)
   const [savedTrips, setSavedTrips] = useState<Array<{ id: string; name?: string; city: string; days: number; hours: number; budget: number; ids: string[]; savedAt: string }>>([])
   const [notice, setNotice] = useState("")
-  useEffect(() => setSavedTrips(readStored("maroc-itineraries", [])), [])
+  useEffect(() => {
+    setSavedTrips(readStored("maroc-itineraries", []))
+    void fetchItinerariesFromBackend<(typeof savedTrips)[number]>().then((remote) => {
+      if (remote && remote.length > 0) {
+        setSavedTrips(remote)
+        writeStored("maroc-itineraries", remote)
+      }
+    })
+  }, [])
   const candidates = useMemo(() => places.filter((place) => place.city === city), [city])
   const suggestions = useMemo(() => candidates.filter((place) => place.city === city && place.duration <= hours * 60 && place.price <= budget).slice(0, 8), [candidates, city, hours, budget])
   const selectedPlaces = selected.map((id) => places.find((place) => place.id === id)).filter((place): place is Place => Boolean(place))
@@ -104,12 +129,18 @@ export function ItineraryPlanner({ t, locale, initialPlaceId }: { t: Record<stri
     event.preventDefault()
     if (!dialog) return
     const name = dialog.value.trim()
-    if (dialog.kind === "delete") persistTrips(savedTrips.filter((item) => item.id !== dialog.tripId))
-    else {
+    if (dialog.kind === "delete") {
+      persistTrips(savedTrips.filter((item) => item.id !== dialog.tripId))
+      if (dialog.tripId) void deleteItineraryFromBackend(dialog.tripId)
+    } else {
       if (!name) return
-      if (dialog.kind === "rename") persistTrips(savedTrips.map((item) => item.id === dialog.tripId ? { ...item, name } : item))
-      else {
-        persistTrips([{ id: `trip-${Date.now()}`, name, city, days, hours, budget, ids: route.map((place) => place.id), savedAt: new Date().toISOString() }, ...savedTrips])
+      if (dialog.kind === "rename") {
+        persistTrips(savedTrips.map((item) => item.id === dialog.tripId ? { ...item, name } : item))
+        if (dialog.tripId) void renameItineraryInBackend(dialog.tripId, name)
+      } else {
+        const trip = { id: `trip-${Date.now()}`, name, city, days, hours, budget, ids: route.map((place) => place.id), savedAt: new Date().toISOString() }
+        persistTrips([trip, ...savedTrips])
+        void saveItineraryToBackend(trip)
         setSaved(true)
         setNotice(text.tripSaved)
       }
@@ -298,6 +329,7 @@ export function ContributorWorkspace({ t, locale }: { t: Record<string, string>;
       lat: location.lat, lng: location.lng, createdAt: new Date().toISOString(),
     }
     updateItems([contribution, ...items])
+    void submitContributionToBackend(contribution)
     setMessage(t.created)
     removeStored("maroc-contribution-draft")
     event.currentTarget.reset()
@@ -360,12 +392,14 @@ export function ModerationDashboard({ t, locale }: { t: Record<string, string>; 
     if (!selected) return
     if (decision === "rejected" && !comment.trim()) { setError(text.requiredComment); return }
     updateItems(items.map((item) => item.id === selected.id ? { ...item, status: decision, comment: comment.trim() } : item))
+    void moderateContributionInBackend(selected.id, decision, comment.trim())
     setSelectedId(""); setComment(""); setError("")
   }
   const bulkDecide = (decision: "approved" | "rejected") => {
     const bulkComment = decision === "rejected" ? window.prompt(text.rejectReason, "")?.trim() || "" : ""
     if (decision === "rejected" && !bulkComment) { setError(text.requiredComment); return }
     updateItems(items.map((item) => selectedIds.includes(item.id) && item.status === "pending" ? { ...item, status: decision, comment: bulkComment } : item))
+    for (const id of selectedIds) void moderateContributionInBackend(id, decision, bulkComment)
     setSelectedIds([]); setError("")
   }
   return <div className="page-shell"><div className="page-heading"><div><p className="eyebrow">ESPACE ÉQUIPE</p><h1>{t.admin}</h1><p className="muted">{t.moderation}</p></div></div>
