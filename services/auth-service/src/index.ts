@@ -155,20 +155,11 @@ app.post("/login", async (req, reply) => {
 
   if (!email || !password) return reply.code(400).send({ error: "Email and password required" })
   const { rows } = await pool.query("SELECT * FROM users WHERE email = $1", [email.toLowerCase()])
-  let user = rows[0]
-  if (!user) {
-    const id = `user-${Date.now()}`
-    const created = await pool.query(
-      `INSERT INTO users (id, name, email, password_hash, role, status, last_login)
-       VALUES ($1,$2,$3,$4,'contributor','active',NOW()) RETURNING id, name, email, role, status`,
-      [id, email.split("@")[0] || "Traveler", email.toLowerCase(), hashPassword(password)],
-    )
-    user = created.rows[0]
-  } else if (!verifyPassword(password, user.password_hash)) {
+  const user = rows[0]
+  if (!user || !verifyPassword(password, user.password_hash)) {
     return reply.code(401).send({ error: "Invalid credentials" })
-  } else {
-    await pool.query("UPDATE users SET last_login = NOW() WHERE id = $1", [user.id])
   }
+  await pool.query("UPDATE users SET last_login = NOW() WHERE id = $1", [user.id])
 
   const safeUser = { id: user.id, name: user.name, email: user.email, role: user.role, status: user.status }
   const token = signToken({ sub: safeUser.id, email: safeUser.email, name: safeUser.name, role: safeUser.role })

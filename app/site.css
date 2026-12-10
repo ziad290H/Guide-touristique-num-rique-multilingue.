@@ -95,6 +95,9 @@ h1,h2,h3{font-family:var(--font-serif);font-weight:600;letter-spacing:-.02em;lin
 .a11y-toggle{display:flex;align-items:center;gap:10px;font-size:.9rem;cursor:pointer}
 .a11y-toggle input,.tool-check input,.check-field input{width:18px;height:18px;accent-color:var(--brand-solid)}
 .role-group{display:grid;gap:4px;padding-top:12px;border-top:1px solid var(--line)}
+.account-identity{display:grid;gap:2px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.account-identity strong{font-size:.95rem;color:var(--ink)}
+.account-identity small{font-size:.8rem;word-break:break-word}
 .role-option{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:var(--r-md);font-size:.9rem;font-weight:600;color:var(--ink-2);text-align:start}
 .role-option:hover{background:var(--bg-soft)}
 .role-option.is-active{background:var(--blue-soft);color:var(--blue)}

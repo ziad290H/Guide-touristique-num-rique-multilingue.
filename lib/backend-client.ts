@@ -3,7 +3,15 @@
 import { readStored, writeStored, type Role } from "./storage"
 
 const TOKEN_KEY = "maroc-auth-token"
+const USER_KEY = "maroc-auth-user"
 const CLIENT_ID_KEY = "maroc-client-id"
+
+export interface AuthUser {
+  id: string
+  email: string
+  name: string
+  role: Role
+}
 
 function getClientId(): string {
   const existing = readStored<string>(CLIENT_ID_KEY, "")
@@ -21,8 +29,29 @@ export function setAuthToken(token: string) {
   writeStored(TOKEN_KEY, token)
 }
 
-async function apiRequest<T>(url: string, init: RequestInit = {}): Promise<T | null> {
-  if (typeof window === "undefined") return null
+export function getStoredUser(): AuthUser | null {
+  return readStored<AuthUser | null>(USER_KEY, null)
+}
+
+export function setStoredUser(user: AuthUser | null) {
+  writeStored(USER_KEY, user)
+}
+
+export function clearAuth() {
+  writeStored(TOKEN_KEY, "")
+  writeStored(USER_KEY, null)
+}
+
+interface ApiResult<T> {
+  ok: boolean
+  status: number
+  data: T | null
+  error?: string
+  offline?: boolean
+}
+
+async function apiRequestDetailed<T>(url: string, init: RequestInit = {}): Promise<ApiResult<T>> {
+  if (typeof window === "undefined") return { ok: false, status: 0, data: null, offline: true }
   try {
     const headers = new Headers(init.headers)
     if (!headers.has("content-type") && init.body) headers.set("content-type", "application/json")
@@ -30,29 +59,56 @@ async function apiRequest<T>(url: string, init: RequestInit = {}): Promise<T | n
     if (token) headers.set("authorization", `Bearer ${token}`)
     headers.set("x-client-id", getClientId())
     const response = await fetch(url, { ...init, headers })
-    if (!response.ok) return null
-    return (await response.json()) as T
+    let body: any = null
+    try {
+      body = await response.json()
+    } catch {
+      body = null
+    }
+    if (!response.ok) {
+      return {
+        ok: false,
+        status: response.status,
+        data: null,
+        error: typeof body?.error === "string" ? body.error : undefined,
+        offline: response.status >= 502,
+      }
+    }
+    return { ok: true, status: response.status, data: body as T }
   } catch {
-    return null
+    return { ok: false, status: 0, data: null, offline: true }
   }
 }
 
+async function apiRequest<T>(url: string, init: RequestInit = {}): Promise<T | null> {
+  const result = await apiRequestDetailed<T>(url, init)
+  return result.ok ? result.data : null
+}
+
 export async function loginWithBackend(input: { email?: string; password?: string; demoRole?: Role }) {
-  const res = await apiRequest<{ user: { id: string; email: string; name: string; role: Role }; token: string }>("/api/auth/login", {
+  const res = await apiRequestDetailed<{ user: AuthUser; token: string }>("/api/auth/login", {
     method: "POST",
     body: JSON.stringify(input),
   })
-  if (res?.token) setAuthToken(res.token)
-  return res
+  if (res.ok && res.data?.token && res.data?.user) {
+    setAuthToken(res.data.token)
+    setStoredUser(res.data.user)
+    return { ok: true as const, status: res.status, user: res.data.user }
+  }
+  return { ok: false as const, status: res.status, user: null, error: res.error, offline: res.offline }
 }
 
 export async function registerWithBackend(input: { name: string; email: string; password: string }) {
-  const res = await apiRequest<{ user: { id: string; email: string; name: string; role: Role }; token: string }>("/api/auth/register", {
+  const res = await apiRequestDetailed<{ user: AuthUser; token: string }>("/api/auth/register", {
     method: "POST",
     body: JSON.stringify(input),
   })
-  if (res?.token) setAuthToken(res.token)
-  return res
+  if (res.ok && res.data?.token && res.data?.user) {
+    setAuthToken(res.data.token)
+    setStoredUser(res.data.user)
+    return { ok: true as const, status: res.status, user: res.data.user }
+  }
+  return { ok: false as const, status: res.status, user: null, error: res.error, offline: res.offline }
 }
 
 export async function syncFavoritesFromBackend(): Promise<string[] | null> {
