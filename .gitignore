@@ -43,3 +43,66 @@ next-env.d.ts
 .idea/
 .DS_Store
 Thumbs.db
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
+secrets/
+*.secret
+*.secrets.yaml
+credentials.json
+service-account*.json
+
+# Kubernetes secrets (commit only a *.example.yaml with placeholders)
+k8s/secret.yaml
+k8s/*secret*.yaml
+!k8s/*secret*.example.yaml
+
+# Docker local overrides and data
+docker-compose.override.yml
+pgdata/
+*.sql.dump
+*.dump
+*.sqlite
+*.db
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Logs and debug
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+
+# Vercel / deployment
+.vercel/
+.turbo/
+
+# Tests and coverage
+coverage/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
