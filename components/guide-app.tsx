@@ -177,81 +177,95 @@ function Home({ t, locale, setView, openCity, openSearch, openNearby, openPlace,
     }, 2000)
     return () => window.clearInterval(timer)
   }, [heroPaused])
-  const activeCity = cities[slide] || cities[0]
-  const previousCity = cities[prevSlide] || cities[0]
+  const bentoSlots = [
+    { offset: 0, isMain: true },
+    { offset: 1, isMain: false },
+    { offset: 2, isMain: false },
+  ]
   const cityDistances = useMemo(() => new Map(position ? withDistance(position, cities).map(({ item, km }) => [item.id, km]) : []), [position])
   const mustSee = useMemo(() => [...places].sort((a, b) => b.popularity - a.popularity).slice(0, 6), [])
   return (
     <>
       <section className="hero">
         <div className="hero-pattern" aria-hidden="true" />
-        <div className="hero-copy">
-          <div className="eyebrow light"><span className="eyebrow-line" />{copy.heroEyebrow}</div>
-          <h1>{t.discover.split(",")[0]}<br /><em>{t.discover.includes(",") ? t.discover.split(",")[1] : ""}</em></h1>
-          <p>{t.sub}</p>
-          <form className="search-box" onSubmit={submit}>
-            <label className="search-input"><Search aria-hidden="true" /><input value={term} onChange={(event) => setTerm(event.target.value)} placeholder={t.search} aria-label={t.search} /></label>
-            <div className="city-input">
-              <MapPin aria-hidden="true" />
-              <Listbox
-                value={selected}
-                onChange={setSelected}
-                ariaLabel={t.city}
-                options={[{ value: "", label: t.city }, ...cities.map((city) => ({ value: city.id, label: locale === "ar" ? city.arabic : city.name }))]}
-              />
+        <div className="hero-inner">
+          <div className="hero-copy">
+            <div className="eyebrow light"><span className="eyebrow-line" />{copy.heroEyebrow}</div>
+            <h1>{t.discover.split(",")[0]}<br /><em>{t.discover.includes(",") ? t.discover.split(",")[1] : ""}</em></h1>
+            <p>{t.sub}</p>
+            <form className="search-box" onSubmit={submit}>
+              <label className="search-input"><Search aria-hidden="true" /><input value={term} onChange={(event) => setTerm(event.target.value)} placeholder={t.search} aria-label={t.search} /></label>
+              <div className="city-input">
+                <MapPin aria-hidden="true" />
+                <Listbox
+                  value={selected}
+                  onChange={setSelected}
+                  ariaLabel={t.city}
+                  options={[{ value: "", label: t.city }, ...cities.map((city) => ({ value: city.id, label: locale === "ar" ? city.arabic : city.name }))]}
+                />
+              </div>
+              <button className="search-submit" type="submit" aria-label={t.browse}><ArrowRight aria-hidden="true" className="flip-rtl" /></button>
+            </form>
+            <div className="hero-chips">
+              <NearMeButton onReady={openNearby} className="on-dark" />
+              {categories.slice(0, 4).map((category) => (
+                <button key={category} type="button" className="hero-chip" onClick={() => openSearch({ category })}>{categoryNames[category][locale]}</button>
+              ))}
             </div>
-            <button className="search-submit" type="submit" aria-label={t.browse}><ArrowRight aria-hidden="true" className="flip-rtl" /></button>
-          </form>
-          <div className="hero-chips">
-            <NearMeButton onReady={openNearby} className="on-dark" />
-            {categories.slice(0, 4).map((category) => (
-              <button key={category} type="button" className="hero-chip" onClick={() => openSearch({ category })}>{categoryNames[category][locale]}</button>
-            ))}
+            <div className="hero-note"><span className="note-line" /> {copy.destinationsNote}</div>
           </div>
-          <div className="hero-note"><span className="note-line" /> {copy.destinationsNote}</div>
-        </div>
-        <div
-          className="hero-photo"
-          onMouseEnter={() => setHeroPaused(true)}
-          onMouseLeave={() => setHeroPaused(false)}
-        >
-          <button
-            type="button"
-            className="arch arch-trigger"
-            onClick={() => openCity(activeCity.id)}
-            aria-label={activeCity.imageAlt[locale] || copy.heroAlt}
+          <div
+            className="hero-bento"
+            onMouseEnter={() => setHeroPaused(true)}
+            onMouseLeave={() => setHeroPaused(false)}
           >
-            {prevSlide !== slide && (
-              <Image
-                key={`prev-${previousCity.id}`}
-                src={previousCity.image}
-                alt=""
-                aria-hidden="true"
-                width={1200}
-                height={800}
-                sizes="(max-width: 900px) 90vw, 44vw"
-                className="hero-slide is-prev"
-              />
-            )}
-            <Image
-              key={`curr-${activeCity.id}`}
-              src={activeCity.image}
-              alt={activeCity.imageAlt[locale] || copy.heroAlt}
-              width={1200}
-              height={800}
-              priority
-              sizes="(max-width: 900px) 90vw, 44vw"
-              placeholder="blur"
-              blurDataURL={cityBlur[activeCity.imageKey] || cityBlur.marrakech}
-              className="hero-slide is-current"
-            />
-          </button>
-          <div className="photo-caption">
-            <span>{`${String(slide + 1).padStart(2, "0")} / ${String(cities.length).padStart(2, "0")}`}</span>
-            <strong>{slide === 0 ? copy.heroCaption : (locale === "ar" ? activeCity.arabic : activeCity.name)}</strong>
+            {bentoSlots.map(({ offset, isMain }) => {
+              const cityIndex = (slide + offset) % cities.length
+              const prevCityIndex = (prevSlide + offset) % cities.length
+              const city = cities[cityIndex] || cities[0]
+              const prevCity = cities[prevCityIndex] || cities[0]
+              const cityTitle = cityIndex === 0 && isMain ? copy.heroCaption : (locale === "ar" ? city.arabic : city.name)
+              return (
+                <button
+                  key={offset}
+                  type="button"
+                  className={`hero-bento-card${isMain ? " hero-bento-main" : " hero-bento-side"}`}
+                  onClick={() => openCity(city.id)}
+                  aria-label={city.imageAlt[locale] || cityTitle}
+                >
+                  {prevSlide !== slide && (
+                    <Image
+                      key={`prev-${offset}-${prevCity.id}`}
+                      src={prevCity.image}
+                      alt=""
+                      aria-hidden="true"
+                      width={1200}
+                      height={800}
+                      sizes={isMain ? "(max-width: 900px) 92vw, 28vw" : "(max-width: 900px) 45vw, 20vw"}
+                      className="hero-slide is-prev"
+                    />
+                  )}
+                  <Image
+                    key={`curr-${offset}-${city.id}`}
+                    src={city.image}
+                    alt={city.imageAlt[locale] || copy.heroAlt}
+                    width={1200}
+                    height={800}
+                    priority={offset === 0}
+                    sizes={isMain ? "(max-width: 900px) 92vw, 28vw" : "(max-width: 900px) 45vw, 20vw"}
+                    placeholder="blur"
+                    blurDataURL={cityBlur[city.imageKey] || cityBlur.marrakech}
+                    className="hero-slide is-current"
+                  />
+                  <div className="hero-bento-caption">
+                    {isMain && <span>{`${String(cityIndex + 1).padStart(2, "0")} / ${String(cities.length).padStart(2, "0")}`}</span>}
+                    <strong>{cityTitle}</strong>
+                  </div>
+                </button>
+              )
+            })}
           </div>
         </div>
-        <div className="hero-stamp" aria-hidden="true"><Compass /><span>{t.stamp}</span></div>
       </section>
 
       <section className="stats-strip" aria-label="Maroc Guide">
