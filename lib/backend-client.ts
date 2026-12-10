@@ -1,6 +1,6 @@
 "use client"
 
-import { readStored, writeStored, type Role } from "./storage"
+import { readStored, removeStored, writeStored, type Role } from "./storage"
 
 const TOKEN_KEY = "maroc-auth-token"
 const USER_KEY = "maroc-auth-user"
@@ -21,8 +21,34 @@ function getClientId(): string {
   return generated
 }
 
+function readSession<T>(key: string): T | null {
+  if (typeof window === "undefined") return null
+  try {
+    const raw = window.sessionStorage.getItem(key)
+    return raw ? (JSON.parse(raw) as T) : null
+  } catch {
+    return null
+  }
+}
+
+function persistAuth(token: string, user: AuthUser, rememberMe = true) {
+  if (typeof window === "undefined") return
+  if (rememberMe) {
+    try { window.sessionStorage.removeItem(TOKEN_KEY); window.sessionStorage.removeItem(USER_KEY) } catch {}
+    writeStored(TOKEN_KEY, token)
+    writeStored(USER_KEY, user)
+  } else {
+    removeStored(TOKEN_KEY)
+    removeStored(USER_KEY)
+    try {
+      window.sessionStorage.setItem(TOKEN_KEY, JSON.stringify(token))
+      window.sessionStorage.setItem(USER_KEY, JSON.stringify(user))
+    } catch {}
+  }
+}
+
 export function getAuthToken(): string {
-  return readStored<string>(TOKEN_KEY, "")
+  return readSession<string>(TOKEN_KEY) ?? readStored<string>(TOKEN_KEY, "")
 }
 
 export function setAuthToken(token: string) {
@@ -30,7 +56,7 @@ export function setAuthToken(token: string) {
 }
 
 export function getStoredUser(): AuthUser | null {
-  return readStored<AuthUser | null>(USER_KEY, null)
+  return readSession<AuthUser>(USER_KEY) ?? readStored<AuthUser | null>(USER_KEY, null)
 }
 
 export function setStoredUser(user: AuthUser | null) {
@@ -38,8 +64,14 @@ export function setStoredUser(user: AuthUser | null) {
 }
 
 export function clearAuth() {
-  writeStored(TOKEN_KEY, "")
-  writeStored(USER_KEY, null)
+  removeStored(TOKEN_KEY)
+  removeStored(USER_KEY)
+  if (typeof window !== "undefined") {
+    try {
+      window.sessionStorage.removeItem(TOKEN_KEY)
+      window.sessionStorage.removeItem(USER_KEY)
+    } catch {}
+  }
 }
 
 interface ApiResult<T> {
@@ -85,30 +117,81 @@ async function apiRequest<T>(url: string, init: RequestInit = {}): Promise<T | n
   return result.ok ? result.data : null
 }
 
-export async function loginWithBackend(input: { email?: string; password?: string; demoRole?: Role }) {
+export async function loginWithBackend(input: { email?: string; password?: string; demoRole?: Role; rememberMe?: boolean }) {
   const res = await apiRequestDetailed<{ user: AuthUser; token: string }>("/api/auth/login", {
     method: "POST",
     body: JSON.stringify(input),
   })
   if (res.ok && res.data?.token && res.data?.user) {
-    setAuthToken(res.data.token)
-    setStoredUser(res.data.user)
+    persistAuth(res.data.token, res.data.user, input.rememberMe ?? true)
     return { ok: true as const, status: res.status, user: res.data.user }
   }
   return { ok: false as const, status: res.status, user: null, error: res.error, offline: res.offline }
 }
 
-export async function registerWithBackend(input: { name: string; email: string; password: string }) {
+export async function registerWithBackend(input: { name: string; email: string; password: string; rememberMe?: boolean }) {
   const res = await apiRequestDetailed<{ user: AuthUser; token: string }>("/api/auth/register", {
     method: "POST",
     body: JSON.stringify(input),
   })
   if (res.ok && res.data?.token && res.data?.user) {
-    setAuthToken(res.data.token)
-    setStoredUser(res.data.user)
+    persistAuth(res.data.token, res.data.user, input.rememberMe ?? true)
     return { ok: true as const, status: res.status, user: res.data.user }
   }
   return { ok: false as const, status: res.status, user: null, error: res.error, offline: res.offline }
+}
+
+export async function requestPasswordReset(email: string) {
+  const res = await apiRequestDetailed<{ ok: boolean; expiresInMinutes?: number; devResetCode?: string }>("/api/auth/forgot-password", {
+    method: "POST",
+    body: JSON.stringify({ email }),
+  })
+  return {
+    ok: res.ok,
+    status: res.status,
+    devResetCode: res.data?.devResetCode,
+    expiresInMinutes: res.data?.expiresInMinutes,
+    error: res.error,
+    offline: res.offline,
+  }
+}
+
+export async function resetPasswordWithBackend(input: { email: string; code: string; newPassword: string }) {
+  const res = await apiRequestDetailed<{ ok: boolean; user?: AuthUser; token?: string }>("/api/auth/reset-password", {
+    method: "POST",
+    body: JSON.stringify(input),
+  })
+  if (res.ok && res.data?.token && res.data?.user) {
+    persistAuth(res.data.token, res.data.user, true)
+    return { ok: true as const, status: res.status, user: res.data.user }
+  }
+  return { ok: false as const, status: res.status, user: null, error: res.error, offline: res.offline }
+}
+
+export async function changePasswordWithBackend(input: { currentPassword: string; newPassword: string }) {
+  const res = await apiRequestDetailed<{ ok: boolean }>("/api/auth/change-password", {
+    method: "POST",
+    body: JSON.stringify(input),
+  })
+  return { ok: res.ok, status: res.status, error: res.error, offline: res.offline }
+}
+
+export async function verifySessionWithBackend(): Promise<{ valid: boolean; user: AuthUser | null; offline?: boolean }> {
+  const token = getAuthToken()
+  if (!token) return { valid: false, user: null }
+  const res = await apiRequestDetailed<{ user: AuthUser }>("/api/auth/me")
+  if (res.ok && res.data?.user) {
+    setStoredUser(res.data.user)
+    return { valid: true, user: res.data.user }
+  }
+  if (res.offline) {
+    return { valid: true, user: getStoredUser(), offline: true }
+  }
+  if (res.status === 401) {
+    clearAuth()
+    return { valid: false, user: null }
+  }
+  return { valid: false, user: getStoredUser() }
 }
 
 export async function syncFavoritesFromBackend(): Promise<string[] | null> {

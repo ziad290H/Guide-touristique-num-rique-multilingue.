@@ -28,9 +28,9 @@ function b64url(input: Buffer | string): string {
   return Buffer.from(input).toString("base64url")
 }
 
-function signToken(payload: Record<string, unknown>): string {
+function signToken(payload: Record<string, unknown>, ttlSeconds = 60 * 60 * 24 * 7): string {
   const header = b64url(JSON.stringify({ alg: "HS256", typ: "JWT" }))
-  const exp = Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 7
+  const exp = Math.floor(Date.now() / 1000) + ttlSeconds
   const body = b64url(JSON.stringify({ ...payload, exp }))
   const sig = crypto.createHmac("sha256", JWT_SECRET).update(`${header}.${body}`).digest("base64url")
   return `${header}.${body}.${sig}`
@@ -69,8 +69,12 @@ async function waitForDbAndSeed() {
       role TEXT NOT NULL DEFAULT 'visitor',
       status TEXT NOT NULL DEFAULT 'active',
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-      last_login TIMESTAMPTZ
+      last_login TIMESTAMPTZ,
+      reset_code TEXT,
+      reset_expires_at TIMESTAMPTZ
     );
+    ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_code TEXT;
+    ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_expires_at TIMESTAMPTZ;
   `)
 
   const { rows } = await pool.query<{ count: string }>("SELECT COUNT(*)::text AS count FROM users")
@@ -94,12 +98,29 @@ const registerSchema = z.object({
   name: z.string().trim().min(2).max(80),
   email: z.string().trim().email(),
   password: z.string().min(6).max(128),
+  rememberMe: z.boolean().optional(),
 })
 
 const loginSchema = z.object({
   email: z.string().trim().email().optional(),
   password: z.string().min(6).max(128).optional(),
   demoRole: z.enum(["visitor", "contributor", "administrator"]).optional(),
+  rememberMe: z.boolean().optional(),
+})
+
+const forgotPasswordSchema = z.object({
+  email: z.string().trim().email(),
+})
+
+const resetPasswordSchema = z.object({
+  email: z.string().trim().email(),
+  code: z.string().trim().min(6).max(12),
+  newPassword: z.string().min(6).max(128),
+})
+
+const changePasswordSchema = z.object({
+  currentPassword: z.string().min(6).max(128),
+  newPassword: z.string().min(6).max(128),
 })
 
 const app = Fastify({ logger: true })
@@ -119,7 +140,7 @@ app.get("/health", async () => {
 app.post("/register", async (req, reply) => {
   const parsed = registerSchema.safeParse(req.body)
   if (!parsed.success) return reply.code(400).send({ error: parsed.error.flatten() })
-  const { name, email, password } = parsed.data
+  const { name, email, password, rememberMe } = parsed.data
   const id = `user-${Date.now()}`
   try {
     const { rows } = await pool.query(
@@ -128,7 +149,8 @@ app.post("/register", async (req, reply) => {
       [id, name, email.toLowerCase(), hashPassword(password)],
     )
     const user = rows[0]
-    const token = signToken({ sub: user.id, email: user.email, name: user.name, role: user.role })
+    const ttl = rememberMe === false ? 60 * 60 * 12 : 60 * 60 * 24 * 7
+    const token = signToken({ sub: user.id, email: user.email, name: user.name, role: user.role }, ttl)
     return reply.code(201).send({ user, token, servedBy: HOSTNAME })
   } catch (error: any) {
     if (error?.code === "23505") return reply.code(409).send({ error: "Email already exists" })
@@ -139,7 +161,7 @@ app.post("/register", async (req, reply) => {
 app.post("/login", async (req, reply) => {
   const parsed = loginSchema.safeParse(req.body)
   if (!parsed.success) return reply.code(400).send({ error: parsed.error.flatten() })
-  const { email, password, demoRole } = parsed.data
+  const { email, password, demoRole, rememberMe } = parsed.data
 
   if (demoRole) {
     const { rows } = await pool.query(
@@ -162,8 +184,59 @@ app.post("/login", async (req, reply) => {
   await pool.query("UPDATE users SET last_login = NOW() WHERE id = $1", [user.id])
 
   const safeUser = { id: user.id, name: user.name, email: user.email, role: user.role, status: user.status }
-  const token = signToken({ sub: safeUser.id, email: safeUser.email, name: safeUser.name, role: safeUser.role })
+  const ttl = rememberMe === false ? 60 * 60 * 12 : 60 * 60 * 24 * 7
+  const token = signToken({ sub: safeUser.id, email: safeUser.email, name: safeUser.name, role: safeUser.role }, ttl)
   return { user: safeUser, token, servedBy: HOSTNAME }
+})
+
+app.post("/forgot-password", async (req, reply) => {
+  const parsed = forgotPasswordSchema.safeParse(req.body)
+  if (!parsed.success) return reply.code(400).send({ error: parsed.error.flatten() })
+  const email = parsed.data.email.toLowerCase()
+  const { rows } = await pool.query("SELECT id FROM users WHERE email = $1", [email])
+  const user = rows[0]
+  if (!user) {
+    return { ok: true, expiresInMinutes: 15, servedBy: HOSTNAME }
+  }
+  const code = String(crypto.randomInt(100000, 999999))
+  await pool.query(
+    "UPDATE users SET reset_code = $1, reset_expires_at = NOW() + INTERVAL '15 minutes' WHERE id = $2",
+    [hashPassword(code), user.id],
+  )
+  return { ok: true, expiresInMinutes: 15, devResetCode: code, servedBy: HOSTNAME }
+})
+
+app.post("/reset-password", async (req, reply) => {
+  const parsed = resetPasswordSchema.safeParse(req.body)
+  if (!parsed.success) return reply.code(400).send({ error: parsed.error.flatten() })
+  const email = parsed.data.email.toLowerCase()
+  const { rows } = await pool.query("SELECT * FROM users WHERE email = $1", [email])
+  const user = rows[0]
+  const validExpiry = user?.reset_expires_at && new Date(user.reset_expires_at).getTime() > Date.now()
+  if (!user || !user.reset_code || !validExpiry || !verifyPassword(parsed.data.code, user.reset_code)) {
+    return reply.code(400).send({ error: "Invalid or expired reset code" })
+  }
+  await pool.query(
+    "UPDATE users SET password_hash = $1, reset_code = NULL, reset_expires_at = NULL, last_login = NOW() WHERE id = $2",
+    [hashPassword(parsed.data.newPassword), user.id],
+  )
+  const safeUser = { id: user.id, name: user.name, email: user.email, role: user.role, status: user.status }
+  const token = signToken({ sub: safeUser.id, email: safeUser.email, name: safeUser.name, role: safeUser.role })
+  return { ok: true, user: safeUser, token, servedBy: HOSTNAME }
+})
+
+app.post("/change-password", async (req, reply) => {
+  const claims = verifyToken(req.headers.authorization)
+  if (!claims) return reply.code(401).send({ error: "Unauthorized" })
+  const parsed = changePasswordSchema.safeParse(req.body)
+  if (!parsed.success) return reply.code(400).send({ error: parsed.error.flatten() })
+  const { rows } = await pool.query("SELECT * FROM users WHERE id = $1", [claims.sub])
+  const user = rows[0]
+  if (!user || !verifyPassword(parsed.data.currentPassword, user.password_hash)) {
+    return reply.code(401).send({ error: "Current password is incorrect" })
+  }
+  await pool.query("UPDATE users SET password_hash = $1 WHERE id = $2", [hashPassword(parsed.data.newPassword), user.id])
+  return { ok: true, servedBy: HOSTNAME }
 })
 
 app.get("/me", async (req, reply) => {

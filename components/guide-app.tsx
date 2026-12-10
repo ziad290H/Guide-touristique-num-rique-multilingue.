@@ -10,7 +10,7 @@ import { categories, cities, cityById, places, type Locale } from "@/lib/api"
 import { cityBlur } from "@/lib/image-data"
 import { formatDistance, withDistance } from "@/lib/geo.mjs"
 import { readStored, writeStored } from "@/lib/storage"
-import { clearAuth, getStoredUser, loginWithBackend, pushFavoritesToBackend, registerWithBackend, submitFeedbackToBackend, syncFavoritesFromBackend, type AuthUser } from "@/lib/backend-client"
+import { clearAuth, getStoredUser, loginWithBackend, pushFavoritesToBackend, submitFeedbackToBackend, syncFavoritesFromBackend, verifySessionWithBackend, type AuthUser } from "@/lib/backend-client"
 import { hasPermission } from "@/lib/permissions"
 import { useTheme } from "@/lib/preferences"
 import { usePathname, useRouter } from "@/i18n/navigation"
@@ -18,6 +18,7 @@ import TravelToolkit from "./travel-toolkit"
 import { toolkitCopy } from "@/lib/toolkit-copy"
 import { homeCopy, regionNames } from "@/lib/home-copy"
 import { categoryNames } from "@/lib/feature-copy"
+import { AuthScreen, ChangePasswordDialog } from "./auth-screen"
 import { ContributorWorkspace, EnhancedPlaceDetail, ItineraryPlanner, MyContributions, PracticalTips } from "./advanced-flows"
 import { SearchPanel } from "./search-panel"
 import { AdminAccessDenied, AdministratorConsole } from "./admin-console"
@@ -41,8 +42,6 @@ const commonBundles: Record<Locale, Record<string, string>> = {
 }
 
 type Role = "visitor" | "contributor" | "administrator"
-const loginSchema = z.object({ email: z.email(), password: z.string().min(6).max(128) })
-const registerFormSchema = z.object({ name: z.string().trim().min(2).max(80), email: z.email(), password: z.string().min(6).max(128) })
 const searchFormSchema = z.object({ query: z.string().max(120), city: z.string().max(80) })
 const footerFeedbackSchema = z.object({ email: z.email(), message: z.string().trim().min(4).max(500) })
 
@@ -419,81 +418,6 @@ function Favorites({ t, locale, saved, toggleSave, open, setView }: {
   )
 }
 
-function Login({ t, setView, onAuthenticated }: { t: Record<string, string>; setView: (view: string) => void; onAuthenticated: (user: AuthUser) => void }) {
-  const [register, setRegister] = useState(false)
-  const [error, setError] = useState("")
-  const [pending, setPending] = useState(false)
-  return (
-    <div className="login-wrap">
-      <form
-        className="login-card"
-        onSubmit={async (e) => {
-          e.preventDefault()
-          if (pending) return
-          const f = new FormData(e.currentTarget)
-          const name = String(f.get("name") || "").trim()
-          const email = String(f.get("email") || "").trim()
-          const password = String(f.get("password") || "")
-          if (register) {
-            if (!registerFormSchema.safeParse({ name, email, password }).success) {
-              setError(t.invalid)
-              return
-            }
-          } else if (!loginSchema.safeParse({ email, password }).success) {
-            setError(t.invalid)
-            return
-          }
-          setPending(true)
-          setError("")
-          try {
-            const result = register
-              ? await registerWithBackend({ name, email, password })
-              : await loginWithBackend({ email, password })
-            if (result.ok && result.user) {
-              onAuthenticated(result.user)
-              setView("home")
-              return
-            }
-            if (result.offline) {
-              onAuthenticated({
-                id: `offline-${Date.now()}`,
-                name: name || email.split("@")[0] || "Traveler",
-                email,
-                role: "contributor",
-              })
-              setView("home")
-              return
-            }
-            if (result.status === 401) {
-              setError(t.invalidCredentials)
-              return
-            }
-            if (result.status === 409) {
-              setError(t.emailTaken)
-              return
-            }
-            setError(t.invalid)
-          } finally {
-            setPending(false)
-          }
-        }}
-      >
-        <span className="brand-mark large-mark">م</span>
-        <p className="eyebrow">MAROC GUIDE</p>
-        <h1>{t.loginTitle}</h1>
-        <p className="muted">{register ? t.registerSub : t.loginSub}</p>
-        {register && <label>{t.fullName}<input name="name" type="text" required minLength={2} maxLength={80} placeholder="Amine El Fassi" /></label>}
-        <label>{t.email}<input name="email" type="email" required placeholder="vous@exemple.com" /></label>
-        <label>{t.password}<input name="password" type="password" required minLength={6} placeholder="••••••••" /></label>
-        {error && <p className="form-error" role="alert">{error}</p>}
-        <button className="primary-button" type="submit" disabled={pending}>{register ? t.register : t.login}</button>
-        <button type="button" className="text-link center-link" onClick={() => { setRegister(!register); setError("") }}>{register ? t.login : t.register}</button>
-        <p className="demo-note">{t.demoLoginNote}</p>
-      </form>
-    </div>
-  )
-}
-
 function Empty({ t, setView }: { t: Record<string, string>; setView?: (view: string) => void }) {
   return (
     <EmptyState
@@ -528,6 +452,7 @@ function GuideShell({ initialLocale = "fr", initialView }: { initialLocale?: Loc
   const [initialPlaceId, setInitialPlaceId] = useState("")
   const [toastMessage, setToastMessage] = useState("")
   const [paletteOpen, setPaletteOpen] = useState(false)
+  const [passwordDialogOpen, setPasswordDialogOpen] = useState(false)
   const [searchSync, setSearchSync] = useState(0)
   const mainRef = useRef<HTMLElement>(null)
   const defaultTitle = useRef("")
@@ -552,12 +477,12 @@ function GuideShell({ initialLocale = "fr", initialView }: { initialLocale?: Loc
     })
   }
 
-  const handleAuthenticated = (loggedUser: AuthUser) => {
+  const handleAuthenticated = (loggedUser: AuthUser, customToast?: string) => {
     setUser(loggedUser)
     setRole(loggedUser.role)
     writeStored("maroc-demo-role", loggedUser.role)
     refreshSaved()
-    setToastMessage(t.authWelcome.replace("{name}", loggedUser.name))
+    setToastMessage(customToast || t.authWelcome.replace("{name}", loggedUser.name))
   }
 
   const handleLogout = () => {
@@ -647,13 +572,22 @@ function GuideShell({ initialLocale = "fr", initialView }: { initialLocale?: Loc
     applyUrl()
     setSaved(readStored("maroc-favorites", []))
     setUser(getStoredUser())
+    setRole(readStored<Role>("maroc-demo-role", "visitor"))
+    void verifySessionWithBackend().then((session) => {
+      if (!session.valid && !session.offline) {
+        setUser(null)
+      } else if (session.user) {
+        setUser(session.user)
+        setRole(session.user.role)
+        writeStored("maroc-demo-role", session.user.role)
+      }
+    })
     void syncFavoritesFromBackend().then((remote) => {
       if (remote && remote.length > 0) {
         setSaved(remote)
         writeStored("maroc-favorites", remote)
       }
     })
-    setRole(readStored<Role>("maroc-demo-role", "visitor"))
     const onPopState = () => { applyUrl(); window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior }) }
     const onOpen = (event: Event) => openPlace((event as CustomEvent<string>).detail)
     const onKey = (event: KeyboardEvent) => {
@@ -724,7 +658,7 @@ function GuideShell({ initialLocale = "fr", initialView }: { initialLocale?: Loc
   return (
     <div className="app" dir={rtl ? "rtl" : "ltr"}>
       <a className="skip-link" href="#main" onClick={(event) => { event.preventDefault(); mainRef.current?.focus() }}>{u("skip")}</a>
-      <Header locale={locale} setLocale={localeChange} view={view} setView={navigateView} role={role} user={user} setRole={updateRole} onLogout={handleLogout} t={t} savedCount={saved.length} onOpenSearch={() => setPaletteOpen(true)} />
+      <Header locale={locale} setLocale={localeChange} view={view} setView={navigateView} role={role} user={user} setRole={updateRole} onLogout={handleLogout} onChangePassword={() => setPasswordDialogOpen(true)} t={t} savedCount={saved.length} onOpenSearch={() => setPaletteOpen(true)} />
       {maintenanceMode && view !== "admin" && <div className="maintenance-banner" role="status">{t.maintenanceBanner}</div>}
       <main id="main" ref={mainRef} tabIndex={-1}>
         {view === "home" ? home : view === "search" ? (
@@ -742,7 +676,7 @@ function GuideShell({ initialLocale = "fr", initialView }: { initialLocale?: Loc
         ) : view === "favorites" ? (
           <Favorites t={t} locale={locale} saved={saved} toggleSave={toggleSave} open={openPlace} setView={navigateView} />
         ) : view === "login" ? (
-          <Login t={t} setView={navigateView} onAuthenticated={handleAuthenticated} />
+          <AuthScreen t={t} setView={navigateView} onAuthenticated={handleAuthenticated} />
         ) : view === "contribute" && hasPermission(role, "contributions", "create") ? (
           <ContributorWorkspace t={t} locale={locale} />
         ) : view === "contributions" && hasPermission(role, "contributions", "read") && role !== "visitor" ? (
@@ -772,6 +706,13 @@ function GuideShell({ initialLocale = "fr", initialView }: { initialLocale?: Loc
         onNearMe={openNearby}
         onLocale={localeChange}
         onTheme={theme.set}
+      />
+      <ChangePasswordDialog
+        open={passwordDialogOpen}
+        onOpenChange={setPasswordDialogOpen}
+        t={t}
+        closeLabel={t.dismiss}
+        onSuccess={(message) => setToastMessage(message)}
       />
       <Toast message={toastMessage} onClose={() => setToastMessage("")} dismissLabel={t.dismiss} />
     </div>
