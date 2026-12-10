@@ -11,7 +11,6 @@ import {
   resetPasswordWithBackend,
   type AuthUser,
 } from "@/lib/backend-client"
-import type { Role } from "@/lib/storage"
 import { Dialog } from "./ui/primitives"
 
 const loginSchema = z.object({ email: z.email(), password: z.string().min(6).max(128) })
@@ -163,29 +162,6 @@ export function AuthScreen({
     setDevPreviewCode("")
     setError("")
     setInfo("")
-  }
-
-  const handleDemoQuickLogin = async (demoRole: Role) => {
-    if (pending) return
-    setPending(true)
-    setError("")
-    try {
-      const res = await loginWithBackend({ demoRole, rememberMe })
-      if (res.ok && res.user) {
-        onAuthenticated(res.user)
-        setView("home")
-        return
-      }
-      onAuthenticated({
-        id: `demo-${demoRole}`,
-        name: demoRole === "administrator" ? "Youssef Alaoui" : demoRole === "contributor" ? "Amine El Fassi" : "Lina Benali",
-        email: `${demoRole}@example.com`,
-        role: demoRole,
-      })
-      setView("home")
-    } finally {
-      setPending(false)
-    }
   }
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -488,28 +464,11 @@ export function AuthScreen({
                 : t.login}
         </button>
 
-        {mode === "forgot" ? (
+        {mode === "forgot" && (
           <button type="button" className="text-link center-link" onClick={() => switchMode("login")}>
             <ArrowLeft size={14} aria-hidden="true" className="flip-rtl" />
             <span>{t.backToLogin}</span>
           </button>
-        ) : (
-          <div className="auth-demo-box">
-            <p className="popover-label">{t.quickDemoTitle}</p>
-            <div className="auth-demo-chips">
-              {(["visitor", "contributor", "administrator"] as Role[]).map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  className="demo-role-pill"
-                  disabled={pending}
-                  onClick={() => handleDemoQuickLogin(r)}
-                >
-                  {t[r]}
-                </button>
-              ))}
-            </div>
-          </div>
         )}
 
         <p className="demo-note">{t.demoLoginNote}</p>

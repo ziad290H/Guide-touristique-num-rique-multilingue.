@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, useState } from "react"
 import { useTranslations } from "next-intl"
-import { Check, ChevronDown, KeyRound, Languages, LogIn, LogOut, Menu, Monitor, Moon, Search, Sun, UserRound, X } from "lucide-react"
+import { ChevronDown, KeyRound, Languages, LogIn, LogOut, Menu, Monitor, Moon, Search, Sun, UserRound, X } from "lucide-react"
 import type { Locale } from "@/lib/api"
 import type { AuthUser } from "@/lib/backend-client"
 import { hasPermission } from "@/lib/permissions"
@@ -13,60 +13,54 @@ import { AccessibilityControls } from "./accessibility-controls"
 import { LocationMenu } from "./location-control"
 import { useDismiss } from "./ui/use-dismiss"
 
-const roles: Role[] = ["visitor", "contributor", "administrator"]
-
-function AccountMenu({ t, role, user, setRole, onLogin, onLogout, onChangePassword }: { t: Record<string, string>; role: Role; user: AuthUser | null; setRole: (role: Role) => void; onLogin: () => void; onLogout: () => void; onChangePassword: () => void }) {
+function AccountMenu({ t, user, onLogin, onLogout, onChangePassword }: { t: Record<string, string>; user: AuthUser | null; onLogin: () => void; onLogout: () => void; onChangePassword: () => void }) {
   const u = useTranslations("ui")
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const close = useCallback(() => setOpen(false), [])
   useDismiss(ref, open, close)
   const roleLabel: Record<Role, string> = { visitor: t.visitor, contributor: t.contributor, administrator: t.administrator }
-  const buttonLabel = user ? user.name : role === "visitor" ? t.login : roleLabel[role]
+
+  if (!user) {
+    return (
+      <div className="menu-anchor">
+        <button type="button" className="account-button" aria-label={t.login} onClick={onLogin}>
+          <LogIn size={17} aria-hidden="true" />
+          <span className="account-label">{t.login}</span>
+        </button>
+      </div>
+    )
+  }
+
   return (
     <div className="menu-anchor" ref={ref}>
       <button type="button" className="account-button" aria-expanded={open} aria-label={u("account")} onClick={() => setOpen((value) => !value)}>
         <UserRound size={17} aria-hidden="true" />
-        <span className="account-label">{buttonLabel}</span>
+        <span className="account-label">{user.name}</span>
         <ChevronDown size={14} aria-hidden="true" className="account-caret" />
       </button>
       {open && (
         <div className="popover account-popover" role="group" aria-label={u("account")}>
-          {user ? (
-            <>
-              <div className="account-identity">
-                <p className="popover-label">{t.signedInAs} · {roleLabel[user.role]}</p>
-                <strong>{user.name}</strong>
-                <small className="muted">{user.email}</small>
-              </div>
-              <button type="button" className="outline-button full-button" onClick={() => { close(); onChangePassword() }}><KeyRound size={16} aria-hidden="true" />{t.changePassword}</button>
-              <button type="button" className="outline-button full-button" onClick={() => { close(); onLogout() }}><LogOut size={16} aria-hidden="true" />{t.logout}</button>
-            </>
-          ) : (
-            <button type="button" className="primary-button full-button" onClick={() => { close(); onLogin() }}><LogIn size={16} aria-hidden="true" />{t.login}</button>
-          )}
-          <div className="role-group" role="radiogroup" aria-label={u("demoPreview")}>
-            <p className="popover-label">{u("demoPreview")} · {t.demoOnly}</p>
-            {roles.map((item) => (
-              <button key={item} type="button" role="radio" aria-checked={role === item} className={`role-option${role === item ? " is-active" : ""}`} onClick={() => setRole(item)}>
-                <span>{roleLabel[item]}</span>{role === item && <Check size={15} aria-hidden="true" />}
-              </button>
-            ))}
+          <div className="account-identity">
+            <p className="popover-label">{t.signedInAs} · {roleLabel[user.role]}</p>
+            <strong>{user.name}</strong>
+            <small className="muted">{user.email}</small>
           </div>
+          <button type="button" className="outline-button full-button" onClick={() => { close(); onChangePassword() }}><KeyRound size={16} aria-hidden="true" />{t.changePassword}</button>
+          <button type="button" className="outline-button full-button" onClick={() => { close(); onLogout() }}><LogOut size={16} aria-hidden="true" />{t.logout}</button>
         </div>
       )}
     </div>
   )
 }
 
-export function Header({ locale, setLocale, view, setView, role, user, setRole, onLogout, onChangePassword, t, savedCount, onOpenSearch }: {
+export function Header({ locale, setLocale, view, setView, role, user, onLogout, onChangePassword, t, savedCount, onOpenSearch }: {
   locale: Locale
   setLocale: (locale: Locale) => void
   view: string
   setView: (view: string) => void
   role: Role
   user: AuthUser | null
-  setRole: (role: Role) => void
   onLogout: () => void
   onChangePassword: () => void
   t: Record<string, string>
@@ -121,7 +115,7 @@ export function Header({ locale, setLocale, view, setView, role, user, setRole, 
             <option value="ar">عربي</option>
           </select>
         </label>
-        <AccountMenu t={t} role={role} user={user} setRole={setRole} onLogin={() => navigate("login")} onLogout={onLogout} onChangePassword={onChangePassword} />
+        <AccountMenu t={t} user={user} onLogin={() => navigate("login")} onLogout={onLogout} onChangePassword={onChangePassword} />
         <button type="button" className="mobile-menu" aria-label={menu ? t.closeMenu : t.openMenu} aria-expanded={menu} aria-controls="primary-navigation" onClick={() => setMenu((value) => !value)}>
           {menu ? <X size={20} /> : <Menu size={20} />}
         </button>

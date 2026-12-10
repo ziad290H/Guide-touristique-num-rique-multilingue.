@@ -160,9 +160,14 @@ h1,h2,h3{font-family:var(--font-serif);font-weight:600;letter-spacing:-.02em;lin
 .hero-note{display:flex;align-items:center;gap:12px;font-size:.8125rem;color:rgba(255,255,255,.7)}
 .note-line{width:32px;height:1px;background:rgba(255,255,255,.4)}
 .hero-photo{position:relative;justify-self:center;width:min(100%,520px)}
-.arch{position:relative;aspect-ratio:4/5;max-height:620px;margin-inline:auto;border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:0 0 0 8px rgba(255,255,255,.08),0 0 0 9px color-mix(in srgb,var(--gold) 45%,transparent),var(--shadow-lg)}
+.arch{position:relative;display:block;width:100%;aspect-ratio:4/5;max-height:620px;margin-inline:auto;border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:0 0 0 8px rgba(255,255,255,.08),0 0 0 9px color-mix(in srgb,var(--gold) 45%,transparent),var(--shadow-lg)}
+.arch-trigger{cursor:pointer}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.photo-caption{position:absolute;inset-inline:0;bottom:0;display:flex;flex-direction:column;gap:2px;padding:56px 28px 26px;background:linear-gradient(transparent,rgba(5,8,26,.78));color:#fff}
+.hero-slide{position:absolute;inset:0}
+.hero-slide.is-prev{z-index:0}
+.hero-slide.is-current{z-index:1;animation:heroFade .65s var(--ease) both}
+@keyframes heroFade{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:scale(1)}}
+.photo-caption{position:absolute;inset-inline:0;bottom:0;z-index:2;pointer-events:none;display:flex;flex-direction:column;gap:2px;padding:56px 28px 26px;background:linear-gradient(transparent,rgba(5,8,26,.78));color:#fff}
 .photo-caption span{font-size:.75rem;letter-spacing:.14em;opacity:.8}
 .photo-caption strong{font-family:var(--font-serif);font-weight:500;font-size:1.25rem}
 .hero-stamp{position:absolute;inset-inline-end:clamp(18px,4vw,56px);bottom:clamp(24px,4vw,48px);display:grid;place-items:center;gap:2px;width:104px;height:104px;border-radius:50%;background:rgba(14,19,50,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);text-align:center;font-size:.625rem;letter-spacing:.1em;text-transform:uppercase;padding:14px;color:#fff;align-content:center}

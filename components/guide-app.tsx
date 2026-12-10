@@ -10,7 +10,7 @@ import { categories, cities, cityById, places, type Locale } from "@/lib/api"
 import { cityBlur } from "@/lib/image-data"
 import { formatDistance, withDistance } from "@/lib/geo.mjs"
 import { readStored, writeStored } from "@/lib/storage"
-import { clearAuth, getStoredUser, loginWithBackend, pushFavoritesToBackend, submitFeedbackToBackend, syncFavoritesFromBackend, verifySessionWithBackend, type AuthUser } from "@/lib/backend-client"
+import { clearAuth, getStoredUser, pushFavoritesToBackend, submitFeedbackToBackend, syncFavoritesFromBackend, verifySessionWithBackend, type AuthUser } from "@/lib/backend-client"
 import { hasPermission } from "@/lib/permissions"
 import { useTheme } from "@/lib/preferences"
 import { usePathname, useRouter } from "@/i18n/navigation"
@@ -122,7 +122,7 @@ function Footer({ t, locale, setView, onNotify }: { t: Record<string, string>; l
           <li>{ft("creditsOsm")}</li>
           <li>{ft("creditsWeather")}</li>
           <li>{ft("creditsUnsplash")}</li>
-          <li>Wikimedia Commons (CC BY / CC BY-SA / CC0 / PD): Schorle (Marrakech), Yair Haklai (Fès), Mark Fischer (Chefchaouen), Nabil Elminaoui (Casablanca), Alllexxxis (Rabat), Dahbi fatima zahrae (Essaouira), Travel4Brews (Tangier), Jerzy Strzelecki (Meknès &amp; Taroudant), C messier (Ouarzazate &amp; Marrakech), Csörföly D (Agadir), Snowmanstudios / Johannes K Becker / Withkarim (Merzouga), Nomadz / Lärchenholz / Bachir khalfi / Rossella Piccinno (Dakhla), Ideophagous / Maciej Poltorak / Degeefe (Tétouan), Sharon Hahn Darlin / R Prazeres / M.Rais / Mustang Joe (El Jadida &amp; Fès), Anass Sedrati / Bouffi omar / JopkeB / Rachidourkia / Younesmahrach (Ifrane, Tiznit &amp; Aglou), Boudra2015 / Houssain tork / Abdou3622 (Al Hoceïma), Bjørn Christian Tørrissen / Hamza Izourane / Patrik Kunec / Adville (Taroudant &amp; Todra), August Dominus / Buiobuione / RACHID BAYA / Pedro Lozano (Asilah), Brahim FARAJI / Iznassen (Oujda), Gail Hampshire (Todra &amp; Dadès).</li>
+          <li>Wikimedia Commons (CC BY / CC BY-SA / CC0 / PD): Csörföly D (Agadir &amp; Marrakech), Yair Haklai (Fès), Mark Fischer (Chefchaouen), Nabil Elminaoui (Casablanca), Alllexxxis (Rabat), Dahbi fatima zahrae (Essaouira), Travel4Brews (Tangier), Jerzy Strzelecki (Meknès &amp; Taroudant), C messier (Ouarzazate &amp; Marrakech), Snowmanstudios / Johannes K Becker / Withkarim (Merzouga), Nomadz / Lärchenholz / Bachir khalfi / Rossella Piccinno (Dakhla), Ideophagous / Maciej Poltorak / Degeefe (Tétouan), Sharon Hahn Darlin / R Prazeres / M.Rais / Mustang Joe (El Jadida &amp; Fès), Anass Sedrati / Bouffi omar / JopkeB / Rachidourkia / Younesmahrach (Ifrane, Tiznit &amp; Aglou), Boudra2015 / Houssain tork / Abdou3622 (Al Hoceïma), Bjørn Christian Tørrissen / Hamza Izourane / Patrik Kunec / Adville (Taroudant &amp; Todra), August Dominus / Buiobuione / RACHID BAYA / Pedro Lozano (Asilah), Brahim FARAJI / Iznassen (Oujda), Gail Hampshire (Todra &amp; Dadès).</li>
         </ul>
       </Dialog>
 
@@ -155,6 +155,9 @@ function Home({ t, locale, setView, openCity, openSearch, openNearby, openPlace,
   const { position, nearestCity } = useLocation()
   const [term, setTerm] = useState("")
   const [selected, setSelected] = useState("")
+  const [slide, setSlide] = useState(0)
+  const [prevSlide, setPrevSlide] = useState(0)
+  const [heroPaused, setHeroPaused] = useState(false)
   const copy = homeCopy[locale]
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -162,6 +165,20 @@ function Home({ t, locale, setView, openCity, openSearch, openNearby, openPlace,
     if (!result.success) return
     openSearch({ q: result.data.query, city: result.data.city })
   }
+  useEffect(() => {
+    if (heroPaused || cities.length < 2) return
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-motion")
+    if (reduced) return
+    const timer = window.setInterval(() => {
+      setSlide((current) => {
+        setPrevSlide(current)
+        return (current + 1) % cities.length
+      })
+    }, 2000)
+    return () => window.clearInterval(timer)
+  }, [heroPaused])
+  const activeCity = cities[slide] || cities[0]
+  const previousCity = cities[prevSlide] || cities[0]
   const cityDistances = useMemo(() => new Map(position ? withDistance(position, cities).map(({ item, km }) => [item.id, km]) : []), [position])
   const mustSee = useMemo(() => [...places].sort((a, b) => b.popularity - a.popularity).slice(0, 6), [])
   return (
@@ -193,11 +210,46 @@ function Home({ t, locale, setView, openCity, openSearch, openNearby, openPlace,
           </div>
           <div className="hero-note"><span className="note-line" /> {copy.destinationsNote}</div>
         </div>
-        <div className="hero-photo">
-          <div className="arch">
-            <Image src="/images/cities/marrakech.webp" alt={cityById("marrakech")?.imageAlt[locale] || copy.heroAlt} width={1200} height={800} priority sizes="(max-width: 900px) 90vw, 44vw" placeholder="blur" blurDataURL={cityBlur.marrakech} />
+        <div
+          className="hero-photo"
+          onMouseEnter={() => setHeroPaused(true)}
+          onMouseLeave={() => setHeroPaused(false)}
+        >
+          <button
+            type="button"
+            className="arch arch-trigger"
+            onClick={() => openCity(activeCity.id)}
+            aria-label={activeCity.imageAlt[locale] || copy.heroAlt}
+          >
+            {prevSlide !== slide && (
+              <Image
+                key={`prev-${previousCity.id}`}
+                src={previousCity.image}
+                alt=""
+                aria-hidden="true"
+                width={1200}
+                height={800}
+                sizes="(max-width: 900px) 90vw, 44vw"
+                className="hero-slide is-prev"
+              />
+            )}
+            <Image
+              key={`curr-${activeCity.id}`}
+              src={activeCity.image}
+              alt={activeCity.imageAlt[locale] || copy.heroAlt}
+              width={1200}
+              height={800}
+              priority
+              sizes="(max-width: 900px) 90vw, 44vw"
+              placeholder="blur"
+              blurDataURL={cityBlur[activeCity.imageKey] || cityBlur.marrakech}
+              className="hero-slide is-current"
+            />
+          </button>
+          <div className="photo-caption">
+            <span>{`${String(slide + 1).padStart(2, "0")} / ${String(cities.length).padStart(2, "0")}`}</span>
+            <strong>{slide === 0 ? copy.heroCaption : (locale === "ar" ? activeCity.arabic : activeCity.name)}</strong>
           </div>
-          <div className="photo-caption"><span>{`01 / ${String(cities.length).padStart(2, "0")}`}</span><strong>{copy.heroCaption}</strong></div>
         </div>
         <div className="hero-stamp" aria-hidden="true"><Compass /><span>{t.stamp}</span></div>
       </section>
@@ -446,8 +498,8 @@ function GuideShell({ initialLocale = "fr", initialView }: { initialLocale?: Loc
   const [query, setQuery] = useState("")
   const [searchSort, setSearchSort] = useState("")
   const [detail, setDetail] = useState("")
-  const [role, setRole] = useState<Role>("visitor")
   const [user, setUser] = useState<AuthUser | null>(null)
+  const role: Role = user?.role ?? "visitor"
   const [saved, setSaved] = useState<string[]>([])
   const [initialPlaceId, setInitialPlaceId] = useState("")
   const [toastMessage, setToastMessage] = useState("")
@@ -466,21 +518,8 @@ function GuideShell({ initialLocale = "fr", initialView }: { initialLocale?: Loc
     })
   }, [])
 
-  const updateRole = (next: Role) => {
-    setRole(next)
-    writeStored("maroc-demo-role", next)
-    void loginWithBackend({ demoRole: next }).then((res) => {
-      if (res.ok && res.user) {
-        setUser(res.user)
-        refreshSaved()
-      }
-    })
-  }
-
   const handleAuthenticated = (loggedUser: AuthUser, customToast?: string) => {
     setUser(loggedUser)
-    setRole(loggedUser.role)
-    writeStored("maroc-demo-role", loggedUser.role)
     refreshSaved()
     setToastMessage(customToast || t.authWelcome.replace("{name}", loggedUser.name))
   }
@@ -488,8 +527,6 @@ function GuideShell({ initialLocale = "fr", initialView }: { initialLocale?: Loc
   const handleLogout = () => {
     clearAuth()
     setUser(null)
-    setRole("visitor")
-    writeStored("maroc-demo-role", "visitor")
     refreshSaved()
     setToastMessage(t.signedOut)
   }
@@ -572,14 +609,11 @@ function GuideShell({ initialLocale = "fr", initialView }: { initialLocale?: Loc
     applyUrl()
     setSaved(readStored("maroc-favorites", []))
     setUser(getStoredUser())
-    setRole(readStored<Role>("maroc-demo-role", "visitor"))
     void verifySessionWithBackend().then((session) => {
       if (!session.valid && !session.offline) {
         setUser(null)
       } else if (session.user) {
         setUser(session.user)
-        setRole(session.user.role)
-        writeStored("maroc-demo-role", session.user.role)
       }
     })
     void syncFavoritesFromBackend().then((remote) => {
@@ -658,7 +692,7 @@ function GuideShell({ initialLocale = "fr", initialView }: { initialLocale?: Loc
   return (
     <div className="app" dir={rtl ? "rtl" : "ltr"}>
       <a className="skip-link" href="#main" onClick={(event) => { event.preventDefault(); mainRef.current?.focus() }}>{u("skip")}</a>
-      <Header locale={locale} setLocale={localeChange} view={view} setView={navigateView} role={role} user={user} setRole={updateRole} onLogout={handleLogout} onChangePassword={() => setPasswordDialogOpen(true)} t={t} savedCount={saved.length} onOpenSearch={() => setPaletteOpen(true)} />
+      <Header locale={locale} setLocale={localeChange} view={view} setView={navigateView} role={role} user={user} onLogout={handleLogout} onChangePassword={() => setPasswordDialogOpen(true)} t={t} savedCount={saved.length} onOpenSearch={() => setPaletteOpen(true)} />
       {maintenanceMode && view !== "admin" && <div className="maintenance-banner" role="status">{t.maintenanceBanner}</div>}
       <main id="main" ref={mainRef} tabIndex={-1}>
         {view === "home" ? home : view === "search" ? (

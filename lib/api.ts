@@ -52,9 +52,9 @@ const citiesData: Array<{
       ar: "مدينة إمبراطورية عند سفح الأطلس الكبير، تشتهر بمدينتها العتيقة ومسجد الكتبية وساحة جامع الفنا.",
     },
     imageAlt: {
-      fr: "Minaret de la mosquée Koutoubia dominant les toits de Marrakech",
-      en: "Minaret of the Koutoubia Mosque rising above Marrakech rooftops",
-      ar: "صومعة مسجد الكتبية تطل على أسطح مدينة مراكش",
+      fr: "Minaret de la mosquée Koutoubia entouré de palmiers et d’une fontaine en zellige à Marrakech",
+      en: "Koutoubia Mosque minaret framed by palm gardens and a blue zellige fountain in Marrakech",
+      ar: "صومعة مسجد الكتبية وسط حدائق النخيل ونافورة الزليج الأزرق في مراكش",
     },
   },
   {
