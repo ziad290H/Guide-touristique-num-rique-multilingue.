@@ -120,7 +120,7 @@ const contributionSchema = z.object({
   lat: z.number().min(-90).max(90),
   lng: z.number().min(-180).max(180),
 })
-const moderationSchema = z.object({ status: z.enum(["pending", "approved", "rejected"]), comment: z.string().max(1000).optional() })
+const moderationSchema = z.object({ status: z.enum(["pending", "approved", "rejected", "changes-requested"]), comment: z.string().max(1000).optional() })
 const feedbackSchema = z.object({ email: z.string().email(), message: z.string().trim().min(4).max(500) })
 
 const mapContribution = (r: any) => ({

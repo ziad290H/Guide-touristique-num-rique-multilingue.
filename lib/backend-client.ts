@@ -245,11 +245,68 @@ export async function submitContributionToBackend<T>(payload: Record<string, unk
   return res?.contribution ?? null
 }
 
-export async function moderateContributionInBackend(id: string, status: "approved" | "rejected", comment?: string): Promise<void> {
+export async function moderateContributionInBackend(
+  id: string,
+  status: "pending" | "approved" | "rejected" | "changes-requested",
+  comment?: string,
+): Promise<void> {
   await apiRequest(`/api/community/contributions/${encodeURIComponent(id)}`, {
     method: "PATCH",
     body: JSON.stringify({ status, comment }),
   })
+}
+
+export async function fetchAdminPlacesFromBackend<T>(): Promise<T[] | null> {
+  const res = await apiRequest<{ places: T[] }>("/api/catalog/places?all=1")
+  return res?.places ?? null
+}
+
+export async function createPlaceInBackend<T>(payload: Record<string, unknown>): Promise<T | null> {
+  const res = await apiRequest<{ place: T }>("/api/catalog/places", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  })
+  return res?.place ?? null
+}
+
+export async function updatePlaceInBackend<T>(id: string, payload: Record<string, unknown>): Promise<T | null> {
+  const res = await apiRequest<{ place: T }>(`/api/catalog/places/${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  })
+  return res?.place ?? null
+}
+
+export async function deletePlaceInBackend(id: string): Promise<boolean> {
+  const res = await apiRequestDetailed(`/api/catalog/places/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+  })
+  return res.ok
+}
+
+export async function fetchUsersFromBackend<T>(): Promise<T[] | null> {
+  const res = await apiRequest<{ users: T[] }>("/api/auth/users")
+  return res?.users ?? null
+}
+
+export async function updateUserInBackend<T>(id: string, payload: Record<string, unknown>) {
+  return apiRequestDetailed<{ user: T }>(`/api/auth/users/${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  })
+}
+
+export async function deleteUserInBackend(id: string) {
+  return apiRequestDetailed<{ deleted: string }>(`/api/auth/users/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+  })
+}
+
+export async function adminResetUserPasswordInBackend(id: string) {
+  return apiRequestDetailed<{ ok: boolean; email: string; devResetCode: string; expiresInMinutes: number }>(
+    `/api/auth/users/${encodeURIComponent(id)}/reset-password`,
+    { method: "POST", body: JSON.stringify({}) },
+  )
 }
 
 export async function submitFeedbackToBackend(email: string, message: string): Promise<void> {

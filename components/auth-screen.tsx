@@ -273,6 +273,10 @@ export function AuthScreen({
         setView("home")
         return
       }
+      if (result.status === 403) {
+        setError(t.accountSuspended)
+        return
+      }
       setError(result.status === 401 ? t.invalidCredentials : t.invalid)
     } finally {
       setPending(false)

@@ -88,6 +88,7 @@
     "fullName": "Full name",
     "logout": "Sign out",
     "invalidCredentials": "Invalid email or password.",
+    "accountSuspended": "This account is suspended. Please contact an administrator.",
     "emailTaken": "An account already exists with this email.",
     "signedInAs": "Signed in",
     "authWelcome": "Welcome, {name}!",

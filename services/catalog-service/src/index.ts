@@ -137,7 +137,10 @@ const placeInputSchema = z.object({
   price: z.number().int().min(0).default(0),
   duration: z.number().int().min(1).default(60),
   hours: z.string().default("09:00–18:00"),
+  status: z.enum(["draft", "pending", "published", "archived"]).optional(),
 })
+
+const placePatchSchema = placeInputSchema.partial()
 
 const app = Fastify({ logger: true })
 await app.register(cors, { origin: true })
@@ -172,8 +175,8 @@ app.get<{ Params: { id: string } }>("/cities/:id", async (req, reply) => {
   return { city: mapCity(rows[0]), servedBy: HOSTNAME }
 })
 
-app.get<{ Querystring: { city?: string; category?: string; q?: string; budget?: string } }>("/places", async (req) => {
-  const { city, category, q, budget } = req.query
+app.get<{ Querystring: { city?: string; category?: string; q?: string; budget?: string; all?: string } }>("/places", async (req) => {
+  const { city, category, q, budget, all } = req.query
   const { rows } = await pool.query("SELECT * FROM places ORDER BY popularity DESC, id ASC")
   const { rows: cityRows } = await pool.query("SELECT id, name, arabic FROM cities")
   const cityMap = new Map(cityRows.map((c: any) => [c.id, c]))
@@ -181,6 +184,7 @@ app.get<{ Querystring: { city?: string; category?: string; q?: string; budget?: 
   const maxBudget = budget !== undefined && budget !== "" ? Number(budget) : undefined
 
   const filtered = rows.map(mapPlace).filter((p) => {
+    if (all !== "1" && p.status !== "published") return false
     if (city && p.city !== city) return false
     if (category && p.category !== category) return false
     if (maxBudget !== undefined && Number.isFinite(maxBudget) && p.price > maxBudget) return false
@@ -207,10 +211,37 @@ app.post("/places", async (req, reply) => {
   const imageAlts = [d.name, d.name]
   const { rows } = await pool.query(
     `INSERT INTO places (id, city, category, name, description, lat, lng, price, duration, hours, images, image_alts, popularity, status)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,60,'published') RETURNING *`,
-    [id, d.city, d.category, JSON.stringify(d.name), JSON.stringify(d.description), d.lat, d.lng, d.price, d.duration, d.hours, JSON.stringify(images), JSON.stringify(imageAlts)],
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,60,$13) RETURNING *`,
+    [id, d.city, d.category, JSON.stringify(d.name), JSON.stringify(d.description), d.lat, d.lng, d.price, d.duration, d.hours, JSON.stringify(images), JSON.stringify(imageAlts), d.status || "published"],
   )
   return reply.code(201).send({ place: mapPlace(rows[0]), servedBy: HOSTNAME })
+})
+
+app.patch<{ Params: { id: string } }>("/places/:id", async (req, reply) => {
+  const parsed = placePatchSchema.safeParse(req.body)
+  if (!parsed.success) return reply.code(400).send({ error: parsed.error.flatten() })
+  const { rows: existingRows } = await pool.query("SELECT * FROM places WHERE id = $1", [req.params.id])
+  const existing = existingRows[0]
+  if (!existing) return reply.code(404).send({ error: "Place not found" })
+  const d = parsed.data
+  const { rows } = await pool.query(
+    `UPDATE places SET city = $1, category = $2, name = $3, description = $4, lat = $5, lng = $6, price = $7, duration = $8, hours = $9, status = $10
+     WHERE id = $11 RETURNING *`,
+    [
+      d.city ?? existing.city,
+      d.category ?? existing.category,
+      JSON.stringify(d.name ?? existing.name),
+      JSON.stringify(d.description ?? existing.description),
+      d.lat ?? existing.lat,
+      d.lng ?? existing.lng,
+      d.price ?? existing.price,
+      d.duration ?? existing.duration,
+      d.hours ?? existing.hours,
+      d.status ?? existing.status,
+      req.params.id,
+    ],
+  )
+  return { place: mapPlace(rows[0]), servedBy: HOSTNAME }
 })
 
 app.delete<{ Params: { id: string } }>("/places/:id", async (req, reply) => {

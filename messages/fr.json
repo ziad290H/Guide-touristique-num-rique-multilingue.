@@ -88,6 +88,7 @@
     "fullName": "Nom complet",
     "logout": "Déconnexion",
     "invalidCredentials": "E-mail ou mot de passe incorrect.",
+    "accountSuspended": "Ce compte est suspendu. Veuillez contacter un administrateur.",
     "emailTaken": "Un compte existe déjà avec cet e-mail.",
     "signedInAs": "Connecté",
     "authWelcome": "Bienvenue, {name} !",

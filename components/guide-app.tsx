@@ -513,6 +513,7 @@ function GuideShell({ initialLocale = "fr", initialView }: { initialLocale?: Loc
   const [searchSort, setSearchSort] = useState("")
   const [detail, setDetail] = useState("")
   const [user, setUser] = useState<AuthUser | null>(null)
+  const [authChecked, setAuthChecked] = useState(false)
   const role: Role = user?.role ?? "visitor"
   const [saved, setSaved] = useState<string[]>([])
   const [initialPlaceId, setInitialPlaceId] = useState("")
@@ -623,6 +624,7 @@ function GuideShell({ initialLocale = "fr", initialView }: { initialLocale?: Loc
     applyUrl()
     setSaved(readStored("maroc-favorites", []))
     setUser(getStoredUser())
+    setAuthChecked(true)
     void verifySessionWithBackend().then((session) => {
       if (!session.valid && !session.offline) {
         setUser(null)
@@ -660,7 +662,8 @@ function GuideShell({ initialLocale = "fr", initialView }: { initialLocale?: Loc
     if (!defaultTitle.current) return
     const labels: Record<string, string> = { search: t.browse, city: cityById(selectedCity)?.name ?? "", map: t.map, favorites: t.favorites, itinerary: t.itinerary, toolkit: toolkitCopy[locale].tools, login: t.login, contribute: t.contribute, contributions: t.mySubmissions, admin: t.admin }
     const label = view === "detail" ? places.find((p) => p.id === detail)?.name[locale] : labels[view]
-    document.title = label ? `${label} · Maroc Guide` : defaultTitle.current
+    const homeTitle = defaultTitle.current.startsWith("Administration") ? `Maroc Guide — ${t.discover}` : defaultTitle.current
+    document.title = label ? `${label} · Maroc Guide` : homeTitle
   }, [view, detail, selectedCity, locale, t])
 
   const localeChange = (next: Locale) => {
@@ -729,8 +732,10 @@ function GuideShell({ initialLocale = "fr", initialView }: { initialLocale?: Loc
           <ContributorWorkspace t={t} locale={locale} />
         ) : view === "contributions" && hasPermission(role, "contributions", "read") && role !== "visitor" ? (
           <MyContributions t={t} locale={locale} />
+        ) : view === "admin" && !authChecked ? (
+          <div className="admin-loading" dir={rtl ? "rtl" : "ltr"}>{t.admin}…</div>
         ) : view === "admin" && role === "administrator" ? (
-          <AdministratorConsole locale={locale} onHome={leaveAdmin} />
+          <AdministratorConsole locale={locale} onHome={leaveAdmin} currentUser={user} />
         ) : view === "admin" ? (
           <AdminAccessDenied locale={locale} onHome={leaveAdmin} />
         ) : home}

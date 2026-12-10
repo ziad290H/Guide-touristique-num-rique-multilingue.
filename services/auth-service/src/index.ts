@@ -123,6 +123,13 @@ const changePasswordSchema = z.object({
   newPassword: z.string().min(6).max(128),
 })
 
+const adminUpdateUserSchema = z.object({
+  name: z.string().trim().min(2).max(80).optional(),
+  email: z.string().trim().email().optional(),
+  role: z.enum(["visitor", "contributor", "administrator"]).optional(),
+  status: z.enum(["active", "suspended"]).optional(),
+})
+
 const app = Fastify({ logger: true })
 await app.register(cors, { origin: true })
 
@@ -180,6 +187,9 @@ app.post("/login", async (req, reply) => {
   const user = rows[0]
   if (!user || !verifyPassword(password, user.password_hash)) {
     return reply.code(401).send({ error: "Invalid credentials" })
+  }
+  if (user.status === "suspended") {
+    return reply.code(403).send({ error: "Account suspended" })
   }
   await pool.query("UPDATE users SET last_login = NOW() WHERE id = $1", [user.id])
 
@@ -242,14 +252,105 @@ app.post("/change-password", async (req, reply) => {
 app.get("/me", async (req, reply) => {
   const claims = verifyToken(req.headers.authorization)
   if (!claims) return reply.code(401).send({ error: "Unauthorized" })
-  return { user: { id: claims.sub, email: claims.email, name: claims.name, role: claims.role }, servedBy: HOSTNAME }
+  const { rows } = await pool.query("SELECT id, email, name, role, status FROM users WHERE id = $1", [claims.sub])
+  const user = rows[0]
+  if (!user || user.status === "suspended") return reply.code(401).send({ error: "Unauthorized" })
+  return { user: { id: user.id, email: user.email, name: user.name, role: user.role }, servedBy: HOSTNAME }
 })
 
 app.get("/users", async (req, reply) => {
   const claims = verifyToken(req.headers.authorization)
-  if (claims && claims.role !== "administrator") return reply.code(403).send({ error: "Forbidden" })
+  if (!claims || claims.role !== "administrator") return reply.code(403).send({ error: "Forbidden" })
   const { rows } = await pool.query("SELECT id, name, email, role, status, created_at, last_login FROM users ORDER BY id ASC")
-  return { users: rows, servedBy: HOSTNAME }
+  return {
+    users: rows.map((u: any) => ({
+      id: u.id,
+      name: u.name,
+      email: u.email,
+      role: u.role,
+      status: u.status,
+      joinedAt: u.created_at ? new Date(u.created_at).toISOString().slice(0, 10) : "",
+      lastLogin: u.last_login ? new Date(u.last_login).toISOString() : "",
+    })),
+    servedBy: HOSTNAME,
+  }
+})
+
+app.patch<{ Params: { id: string } }>("/users/:id", async (req, reply) => {
+  const claims = verifyToken(req.headers.authorization)
+  if (!claims || claims.role !== "administrator") return reply.code(403).send({ error: "Forbidden" })
+  const parsed = adminUpdateUserSchema.safeParse(req.body)
+  if (!parsed.success) return reply.code(400).send({ error: parsed.error.flatten() })
+  const targetId = req.params.id
+  const { rows: existingRows } = await pool.query("SELECT * FROM users WHERE id = $1", [targetId])
+  const existing = existingRows[0]
+  if (!existing) return reply.code(404).send({ error: "User not found" })
+
+  const nextRole = parsed.data.role ?? existing.role
+  const nextStatus = parsed.data.status ?? existing.status
+  if (claims.sub === targetId && (nextRole !== "administrator" || nextStatus !== "active")) {
+    return reply.code(400).send({ error: "Cannot demote or suspend the current administrator" })
+  }
+  if (existing.role === "administrator" && existing.status === "active" && (nextRole !== "administrator" || nextStatus !== "active")) {
+    const { rows: adminCount } = await pool.query<{ count: string }>("SELECT COUNT(*)::text AS count FROM users WHERE role = 'administrator' AND status = 'active'")
+    if (Number(adminCount[0]?.count || 0) <= 1) {
+      return reply.code(400).send({ error: "Cannot remove or demote the last active administrator" })
+    }
+  }
+
+  try {
+    const { rows } = await pool.query(
+      `UPDATE users SET name = $1, email = $2, role = $3, status = $4 WHERE id = $5
+       RETURNING id, name, email, role, status, created_at, last_login`,
+      [parsed.data.name ?? existing.name, (parsed.data.email ?? existing.email).toLowerCase(), nextRole, nextStatus, targetId],
+    )
+    const u = rows[0]
+    return {
+      user: {
+        id: u.id,
+        name: u.name,
+        email: u.email,
+        role: u.role,
+        status: u.status,
+        joinedAt: u.created_at ? new Date(u.created_at).toISOString().slice(0, 10) : "",
+        lastLogin: u.last_login ? new Date(u.last_login).toISOString() : "",
+      },
+      servedBy: HOSTNAME,
+    }
+  } catch (error: any) {
+    if (error?.code === "23505") return reply.code(409).send({ error: "Email already exists" })
+    throw error
+  }
+})
+
+app.post<{ Params: { id: string } }>("/users/:id/reset-password", async (req, reply) => {
+  const claims = verifyToken(req.headers.authorization)
+  if (!claims || claims.role !== "administrator") return reply.code(403).send({ error: "Forbidden" })
+  const { rows } = await pool.query("SELECT id, email FROM users WHERE id = $1", [req.params.id])
+  if (!rows[0]) return reply.code(404).send({ error: "User not found" })
+  const code = String(crypto.randomInt(100000, 999999))
+  await pool.query(
+    "UPDATE users SET reset_code = $1, reset_expires_at = NOW() + INTERVAL '15 minutes' WHERE id = $2",
+    [hashPassword(code), req.params.id],
+  )
+  return { ok: true, email: rows[0].email, devResetCode: code, expiresInMinutes: 15, servedBy: HOSTNAME }
+})
+
+app.delete<{ Params: { id: string } }>("/users/:id", async (req, reply) => {
+  const claims = verifyToken(req.headers.authorization)
+  if (!claims || claims.role !== "administrator") return reply.code(403).send({ error: "Forbidden" })
+  const targetId = req.params.id
+  if (claims.sub === targetId) return reply.code(400).send({ error: "Cannot delete the current administrator" })
+  const { rows } = await pool.query("SELECT role, status FROM users WHERE id = $1", [targetId])
+  if (!rows[0]) return reply.code(404).send({ error: "User not found" })
+  if (rows[0].role === "administrator" && rows[0].status === "active") {
+    const { rows: adminCount } = await pool.query<{ count: string }>("SELECT COUNT(*)::text AS count FROM users WHERE role = 'administrator' AND status = 'active'")
+    if (Number(adminCount[0]?.count || 0) <= 1) {
+      return reply.code(400).send({ error: "Cannot delete the last active administrator" })
+    }
+  }
+  await pool.query("DELETE FROM users WHERE id = $1", [targetId])
+  return { deleted: targetId, servedBy: HOSTNAME }
 })
 
 await waitForDbAndSeed()
