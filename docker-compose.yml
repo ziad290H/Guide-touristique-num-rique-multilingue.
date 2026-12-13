@@ -2,16 +2,16 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-maroc}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-marocpass}
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER is required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
       POSTGRES_DB: postgres
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./db/init-databases.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U maroc"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -21,7 +21,7 @@ services:
       context: ./services/catalog-service
     environment:
       PORT: 4001
-      DATABASE_URL: postgres://${POSTGRES_USER:-maroc}:${POSTGRES_PASSWORD:-marocpass}@postgres:5432/maroc_catalog
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/maroc_catalog
     ports:
       - "4001:4001"
     depends_on:
@@ -38,8 +38,8 @@ services:
       context: ./services/auth-service
     environment:
       PORT: 4002
-      DATABASE_URL: postgres://${POSTGRES_USER:-maroc}:${POSTGRES_PASSWORD:-marocpass}@postgres:5432/maroc_auth
-      JWT_SECRET: ${JWT_SECRET:-maroc-guide-dev-jwt-secret}
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/maroc_auth
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
     ports:
       - "4002:4002"
     depends_on:
@@ -56,8 +56,8 @@ services:
       context: ./services/community-service
     environment:
       PORT: 4003
-      DATABASE_URL: postgres://${POSTGRES_USER:-maroc}:${POSTGRES_PASSWORD:-marocpass}@postgres:5432/maroc_community
-      JWT_SECRET: ${JWT_SECRET:-maroc-guide-dev-jwt-secret}
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/maroc_community
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
     ports:
       - "4003:4003"
     depends_on:

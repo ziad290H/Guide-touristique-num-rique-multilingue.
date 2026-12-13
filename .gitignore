@@ -65,7 +65,7 @@ service-account*.json
 # Kubernetes secrets (commit only a *.example.yaml with placeholders)
 k8s/secret.yaml
 k8s/*secret*.yaml
-!k8s/*secret*.example.yaml
+!secret.exemple.yaml
 
 # Docker local overrides and data
 docker-compose.override.yml
