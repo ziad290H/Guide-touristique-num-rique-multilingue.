@@ -169,14 +169,6 @@ app.post("/login", async (req, reply) => {
   if (!parsed.success) return reply.code(400).send({ error: parsed.error.flatten() })
   const { email, password, rememberMe } = parsed.data
 
-
-    const user = rows[0]
-    if (!user) return reply.code(404).send({ error: "Demo account not found" })
-    await pool.query("UPDATE users SET last_login = NOW() WHERE id = $1", [user.id])
-    const token = signToken({ sub: user.id, email: user.email, name: user.name, role: user.role })
-    return { user, token, servedBy: HOSTNAME }
-  }
-
   if (!email || !password) return reply.code(400).send({ error: "Email and password required" })
   const { rows } = await pool.query("SELECT * FROM users WHERE email = $1", [email.toLowerCase()])
   const user = rows[0]
