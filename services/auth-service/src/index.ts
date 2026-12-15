@@ -208,7 +208,8 @@ app.post("/forgot-password", async (req, reply) => {
     "UPDATE users SET reset_code = $1, reset_expires_at = NOW() + INTERVAL '15 minutes' WHERE id = $2",
     [hashPassword(code), user.id],
   )
-  return { ok: true, expiresInMinutes: 15, devResetCode: code, servedBy: HOSTNAME }
+  console.log(`[demo] Reset code for ${email}: ${code}`)
+  return { ok: true, expiresInMinutes: 15, servedBy: HOSTNAME }
 })
 
 app.post("/reset-password", async (req, reply) => {
