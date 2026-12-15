@@ -104,7 +104,6 @@ const registerSchema = z.object({
 const loginSchema = z.object({
   email: z.string().trim().email().optional(),
   password: z.string().min(6).max(128).optional(),
-  demoRole: z.enum(["visitor", "contributor", "administrator"]).optional(),
   rememberMe: z.boolean().optional(),
 })
 
@@ -168,13 +167,9 @@ app.post("/register", async (req, reply) => {
 app.post("/login", async (req, reply) => {
   const parsed = loginSchema.safeParse(req.body)
   if (!parsed.success) return reply.code(400).send({ error: parsed.error.flatten() })
-  const { email, password, demoRole, rememberMe } = parsed.data
+  const { email, password, rememberMe } = parsed.data
 
-  if (demoRole) {
-    const { rows } = await pool.query(
-      "SELECT id, name, email, role, status FROM users WHERE role = $1 AND status = 'active' ORDER BY id ASC LIMIT 1",
-      [demoRole],
-    )
+
     const user = rows[0]
     if (!user) return reply.code(404).send({ error: "Demo account not found" })
     await pool.query("UPDATE users SET last_login = NOW() WHERE id = $1", [user.id])
