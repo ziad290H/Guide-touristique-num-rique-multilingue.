@@ -329,7 +329,8 @@ app.post<{ Params: { id: string } }>("/users/:id/reset-password", async (req, re
     "UPDATE users SET reset_code = $1, reset_expires_at = NOW() + INTERVAL '15 minutes' WHERE id = $2",
     [hashPassword(code), req.params.id],
   )
-  return { ok: true, email: rows[0].email, devResetCode: code, expiresInMinutes: 15, servedBy: HOSTNAME }
+  console.log(`[demo] Reset code for ${rows[0].email}: ${code}`)
+  return { ok: true, email: rows[0].email,expiresInMinutes: 15, servedBy: HOSTNAME }
 })
 
 app.delete<{ Params: { id: string } }>("/users/:id", async (req, reply) => {
