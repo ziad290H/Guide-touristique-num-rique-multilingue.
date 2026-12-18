@@ -6,7 +6,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { Pool } from "pg"
 import { z } from "zod"
-
+import { startContributionConsumer } from "./kafka.js" 
 const HOSTNAME = os.hostname()
 const PORT = Number(process.env.PORT || 4001)
 const DATABASE_URL = process.env.DATABASE_URL || "postgres://maroc:marocpass@postgres:5432/maroc_catalog"
@@ -251,4 +251,5 @@ app.delete<{ Params: { id: string } }>("/places/:id", async (req, reply) => {
 })
 
 await waitForDbAndSeed()
-await app.listen({ port: PORT, host: "0.0.0.0" })
+await startContributionConsumer(pool)          // new: start listening to Kafka (returns immediately, keeps listening in the background)
+await app.listen({ port: PORT, host: "0.0.0.0" }) // existing: start the web server
