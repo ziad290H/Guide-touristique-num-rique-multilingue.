@@ -1,13 +1,13 @@
 # Maroc Guide — Multilingual Travel Platform (`FR` / `EN` / `AR`)
 
-A multilingual digital travel guide for Morocco featuring **20 cities**, **70 curated places**, interactive **OpenStreetMap / Leaflet** maps, a travel toolkit (currency, weather, packing, Darija phrasebook, prayer times), itinerary planner, community contributions, user authentication, and a full **Administrator Console** — built on a **Next.js 16** frontend + **3 Node.js/TypeScript Microservices** + **PostgreSQL 16**, containerized with **Docker**, and ready for **Kubernetes** (`replicas: 3` + autoscaling).
+A multilingual digital travel guide for Morocco featuring **20 cities**, **70 curated places**, interactive **OpenStreetMap / Leaflet** maps, a travel toolkit (currenc, weather, packing, Darija phrasebook, prayer times), itinerary planner, community contributions, user authentication, and a full **Administrator Console** — built on a **Next.js 16** frontend + **3 Node.js/TypeScript Microservices** + **PostgreSQL 16**, containerized with **Docker**, and ready for **Kubernetes** (`replicas: 3` + autoscaling).
 
 ---
 ## how to run:
 in your terminale run
 ```text
 cp .env-example
-cp .secret-example.yamle k8s/secret.yaml
+cp k8s/.secret-example.yamle k8s/secret.yaml
 #now execute the docker commandes 
 ```
 [Go to docker commandes](#run-with-docker-compose)
@@ -137,3 +137,18 @@ node .next/standalone/server.js
 ```
 
 Health check endpoint: `http://localhost:3000/api/health`
+
+## kafka is parte 
+#the shape structure of the event
+```
+{
+  "eventId": "uuid",
+  "type": "contribution.approved",
+  "occurredAt": "2026-12-18T10:00:00Z",
+  "data": {
+    "contributionId": "submission-123", "kind": "new", "name": "...", "city": "marrakech",
+    "category": "Food", "descriptions": {"fr": "...", "en": "...", "ar": "..."},
+    "lat": 31.6, "lng": -8.0
+  }
+}
+```
