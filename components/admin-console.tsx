@@ -243,22 +243,8 @@ export function AdministratorConsole({ locale, onHome, currentUser }: { locale: 
     if(decision==="rejected"&&!comment.trim()){setFormError(t.requiredComment);return}
     const reviewer = adminName, now = new Date().toISOString()
     void moderateContributionInBackend(item.id, decision as "pending" | "approved" | "rejected" | "changes-requested", comment.trim() || undefined)
-    let createdRemotePlace: AdminPlace | null = null
-    if (decision === "approved" && !item.placeId) {
-      const desc = item.description || item.descriptions?.fr || item.name
-      createdRemotePlace = await createPlaceInBackend<AdminPlace>({
-        city: item.city || "marrakech",
-        category: item.category || "Monuments",
-        name: { fr: item.name, en: item.name, ar: item.name },
-        description: { fr: item.descriptions?.fr || desc, en: item.descriptions?.en || desc, ar: item.descriptions?.ar || desc },
-        lat: Number(item.lat) || 31.6295,
-        lng: Number(item.lng) || -7.9811,
-        price: 0,
-        duration: 60,
-        hours: "09:00–18:00",
-        status: "published",
-      })
-    } else if (decision === "approved" && item.placeId) {
+
+    if (decision === "approved" && item.placeId) {
       void updatePlaceInBackend(item.placeId, { status: "published" })
     }
     commit(`contribution:${decision}`,item.name,current=>{
@@ -269,9 +255,7 @@ export function AdministratorConsole({ locale, onHome, currentUser }: { locale: 
         }else{
           const fallbackImg = `/images/cities/${item.city || "marrakech"}.webp`
           const name={fr:item.name,en:item.name,ar:item.name}
-          const addedPlace: AdminPlace = createdRemotePlace
-            ? { ...createdRemotePlace, status: "published" }
-            : {id:`place-${crypto.randomUUID()}`,city:item.city,category:item.category,name,description:{fr:item.description,en:item.description,ar:item.description},lat:Number(item.lat)||31.6295,lng:Number(item.lng)||-7.9811,price:0,duration:60,hours:"09:00–18:00",popularity:0,images:[fallbackImg,fallbackImg],status:"published"}
+          const addedPlace: AdminPlace = {id:`place-from-${item.id}`,city:item.city,category:item.category,name,description:{fr:item.description,en:item.description,ar:item.description},lat:Number(item.lat)||31.6295,lng:Number(item.lng)||-7.9811,price:0,duration:60,hours:"09:00–18:00",popularity:0,images:[fallbackImg,fallbackImg],status:"published"}
           next.places=[addedPlace,...next.places]
         }
       }
