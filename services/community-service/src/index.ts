@@ -4,7 +4,9 @@ import crypto from "node:crypto"
 import os from "node:os"
 import { Pool } from "pg"
 import { z } from "zod"
-
+// bring in our 3 Kafka helpers (".js" is required by the project's module settings)
+import { startProducer, publish, TOPIC_CONTRIBUTION_APPROVED } from "./kafka.js" 
+  
 const HOSTNAME = os.hostname()
 const PORT = Number(process.env.PORT || 4003)
 const DATABASE_URL = process.env.DATABASE_URL || "postgres://maroc:marocpass@postgres:5432/maroc_community"
@@ -258,6 +260,31 @@ app.patch<{ Params: { id: string } }>("/contributions/:id", async (req, reply) =
     [parsed.data.status, parsed.data.comment ?? null, req.params.id],
   )
   if (!rows[0]) return reply.code(404).send({ error: "Contribution not found" })
+    // Only when the admin approved (not rejected or "changes requested")
+    if (parsed.data.status === "approved") {
+      const c = mapContribution(rows[0])            // convert the database row into a clean object
+      try {
+        await publish(TOPIC_CONTRIBUTION_APPROVED, c.id, {   // send to the topic, using the contribution id as key
+          eventId: crypto.randomUUID(),             // new unique id for this event
+          type: "contribution.approved",            // event type, as in the contract
+          occurredAt: new Date().toISOString(),     // current time in standard text format
+          data: {                                   // the information catalog needs
+            contributionId: c.id,
+            kind: c.kind,
+            placeId: c.placeId,
+            name: c.name,
+            city: c.city,
+            category: c.category,
+            descriptions: c.descriptions,
+            lat: c.lat,
+            lng: c.lng,
+          },
+        })
+      } catch (err) {
+        // If Kafka is unreachable, do not break the approval: the database is already updated. Just log the problem.
+        app.log.error({ err }, "failed to publish contribution.approved")
+      }
+    }
   return { contribution: mapContribution(rows[0]), servedBy: HOSTNAME }
 })
 
@@ -278,4 +305,5 @@ app.post("/feedback", async (req, reply) => {
 })
 
 await waitForDbAndSeed()
+await startProducer()      // new: connect to Kafka before accepting requests
 await app.listen({ port: PORT, host: "0.0.0.0" })
