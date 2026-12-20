@@ -5,6 +5,7 @@ import Image from "next/image"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { ArrowDownUp, ArrowLeft, ArrowRight, Bookmark, Car, Check, Clock3, Coins, Handshake, Heart, MapPin, MoonStar, Navigation, Printer, Search, Share2, Shirt, ShieldCheck, Sparkles, Wallet, X, type LucideIcon } from "lucide-react"
 import { categories, cities, cityById, places, type Locale, type Place } from "@/lib/api"
+import { usePlaces } from "@/lib/use-places"
 import { placeBlur } from "@/lib/image-data"
 import { categoryNames, featureCopy } from "@/lib/feature-copy"
 import { haversineKm, nearestNeighborRoute, summarizeRoute } from "@/lib/itinerary.mjs"
@@ -201,6 +202,7 @@ export function EnhancedPlaceDetail({ id, locale, t, setView, toggleSave, saved,
   const text = copy(locale)
   const g = useTranslations("geo")
   const { position } = useLocation()
+  const places = usePlaces()
   const place = places.find((item) => item.id === id) || places[0]
   const distanceKm = position ? haversineKm(position, place) : null
   const [lightbox, setLightbox] = useState<number | null>(null)

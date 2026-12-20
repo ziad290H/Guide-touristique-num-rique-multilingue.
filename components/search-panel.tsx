@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { useTranslations } from "next-intl"
 import { ArrowDownUp, Grid2X2, List, LocateFixed, MapPin, Search, X } from "lucide-react"
-import { categories, cities, cityById, getPlaces, places, type Locale, type Place } from "@/lib/api"
+import { categories, cities, cityById, normalizeSearchText, type Locale, type Place } from "@/lib/api"
+import { usePlaces } from "@/lib/use-places"
 import { categoryNames, featureCopy } from "@/lib/feature-copy"
 import { formatDistance } from "@/lib/geo.mjs"
 import { haversineKm } from "@/lib/itinerary.mjs"
@@ -38,6 +39,7 @@ type Props = {
 export function SearchPanel({ t, locale, city, query, category, initialSort, syncKey = 0, setCategory, setCity, setQuery, open, toggleSave, saved, setView }: Props) {
   const text = featureCopy[locale]
   const u = useTranslations("ui")
+  const places = usePlaces()
   const g = useTranslations("geo")
   const { position, request, status } = useLocation()
   const number = useMemo(() => new Intl.NumberFormat(locale), [locale])
@@ -93,14 +95,16 @@ export function SearchPanel({ t, locale, city, query, category, initialSort, syn
   }, [hydrated, syncKey, query, city, category, budget, duration, sort, radius, freeOnly])
 
   useEffect(() => {
-    let cancelled = false
-    setLoading(true)
-    getPlaces({ city: city || undefined, category: category || undefined, query: query || undefined, budget })
-      .then((items) => { if (!cancelled) setResults(items) })
-      .finally(() => { if (!cancelled) setLoading(false) })
+    const tokens = normalizeSearchText(query || "").split(/\s+/).filter(Boolean)
+    const items = places.filter((p) => {
+      const c = cities.find((item) => item.id === p.city)
+      const searchable = normalizeSearchText(`${Object.values(p.name).join(" ")} ${Object.values(p.description).join(" ")} ${c?.name || ""} ${c?.arabic || ""} ${p.category}`)
+      return (!city || p.city === city) && (!category || p.category === category) && p.price <= budget && tokens.every((token) => searchable.includes(token))
+    })
+    setResults(items)
+    setLoading(false)
     setPage(1)
-    return () => { cancelled = true }
-  }, [city, category, query, budget])
+  }, [city, category, query, budget, places])
 
   const selectedCity = cityById(city)
   // Distance is measured from the visitor when known, otherwise from the chosen city's centre.

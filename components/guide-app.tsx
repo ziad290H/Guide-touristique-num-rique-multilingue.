@@ -6,7 +6,8 @@ import { useTranslations } from "next-intl"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { z } from "zod"
 import { ArrowLeft, ArrowRight, Bookmark, Compass, Heart, Map as MapIcon, MapPin, Navigation, Search, Sparkles } from "lucide-react"
-import { categories, cities, cityById, places, type Locale } from "@/lib/api"
+import { categories, cities, cityById, type Locale } from "@/lib/api"
+import { usePlaces } from "@/lib/use-places"
 import { cityBlur } from "@/lib/image-data"
 import { formatDistance, withDistance } from "@/lib/geo.mjs"
 import { readStored, writeStored } from "@/lib/storage"
@@ -159,6 +160,7 @@ function Home({ t, locale, setView, openCity, openSearch, openNearby, openPlace,
   const [prevSlide, setPrevSlide] = useState(0)
   const [heroPaused, setHeroPaused] = useState(false)
   const copy = homeCopy[locale]
+  const places = usePlaces()
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const result = searchFormSchema.safeParse({ query: term, city: selected })
@@ -183,7 +185,7 @@ function Home({ t, locale, setView, openCity, openSearch, openNearby, openPlace,
     { offset: 2, isMain: false },
   ]
   const cityDistances = useMemo(() => new Map(position ? withDistance(position, cities).map(({ item, km }) => [item.id, km]) : []), [position])
-  const mustSee = useMemo(() => [...places].sort((a, b) => b.popularity - a.popularity).slice(0, 6), [])
+  const mustSee = useMemo(() => [...places].sort((a, b) => b.popularity - a.popularity).slice(0, 6), [places])
   return (
     <>
       <section className="hero">
@@ -360,10 +362,11 @@ function CityScreen({ city, locale, t, open, setView, openSearch, toggleSave, sa
   const g = useTranslations("geo")
   const { position } = useLocation()
   const data = cityById(city) || cities[0]
+  const places = usePlaces()
   const list = useMemo(() => {
     const inCity = places.filter((p) => p.city === data.id)
     return position ? withDistance(position, inCity) : inCity.map((item) => ({ item, km: null as number | null }))
-  }, [data.id, position])
+  }, [data.id, position, places])
   const cityKm = position ? withDistance(position, [data])[0].km : null
   return (
     <>
@@ -404,8 +407,9 @@ function MapScreen({ t, locale, open }: { t: Record<string, string>; locale: Loc
   const g = useTranslations("geo")
   const { position } = useLocation()
   const [category, setCategory] = useState("")
+  const places = usePlaces()
   const [focusId, setFocusId] = useState<string | undefined>()
-  const filtered = useMemo(() => places.filter((p) => !category || p.category === category), [category])
+  const filtered = useMemo(() => places.filter((p) => !category || p.category === category), [category, places])
   const closest = useMemo(() => (position ? withDistance(position, filtered).slice(0, 5) : []), [position, filtered])
   return (
     <div className="page-shell map-page">
@@ -460,10 +464,11 @@ function Favorites({ t, locale, saved, toggleSave, open, setView }: {
 }) {
   const g = useTranslations("geo")
   const { position } = useLocation()
+  const places = usePlaces()
   const list = useMemo(() => {
     const picked = places.filter((p) => saved.includes(p.id))
     return position ? withDistance(position, picked) : picked.map((item) => ({ item, km: null as number | null }))
-  }, [saved, position])
+  }, [saved, position, places])
   return (
     <div className="page-shell">
       <div className="page-heading">
@@ -521,6 +526,7 @@ function GuideShell({ initialLocale = "fr", initialView }: { initialLocale?: Loc
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [passwordDialogOpen, setPasswordDialogOpen] = useState(false)
   const [searchSync, setSearchSync] = useState(0)
+  const places = usePlaces()
   const mainRef = useRef<HTMLElement>(null)
   const defaultTitle = useRef("")
 
@@ -664,7 +670,7 @@ function GuideShell({ initialLocale = "fr", initialView }: { initialLocale?: Loc
     const label = view === "detail" ? places.find((p) => p.id === detail)?.name[locale] : labels[view]
     const homeTitle = defaultTitle.current.startsWith("Administration") ? `Maroc Guide — ${t.discover}` : defaultTitle.current
     document.title = label ? `${label} · Maroc Guide` : homeTitle
-  }, [view, detail, selectedCity, locale, t])
+  }, [view, detail, selectedCity, locale, t, places])
 
   const localeChange = (next: Locale) => {
     writeStored("maroc-locale", next)
